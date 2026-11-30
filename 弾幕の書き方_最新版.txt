@@ -333,6 +333,8 @@ tween("変数名", 開始値, 終了値, モード, 時間/ステップ, イー�
   radius      : 弾の見た目のサイズ半径
   hitRadius   : 当たり判定の半径（0にすると無害な飾り弾になる）
   spriteAngle : 画像スプライトの回転角度（`spriteAngle = angle` で進行方向を向く）
+                `spriteAngle = "auto"` または `spriteAuto = 1` で、x/y直接加算や落下を含む
+                「実際の移動方向」に毎フレーム自動追従（例: 上に撃って落下する弾）。`spriteAuto = 0` で解除
   timer       : その弾が生まれてからの経過秒数
   isBounced   : 画面端に反射した瞬間 1 になる
   touchingWall: 壁に接触中 1 になる

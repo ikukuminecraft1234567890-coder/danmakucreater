@@ -371,7 +371,8 @@ const PLAYER_SHIP_SHOT_INTERVALS = {
     snake:   { boss: 0.10, battle: 0.20 },
     knife:   { boss: 0.06, battle: 0.12 },
     wave:    { boss: 0.30, battle: 0.60 },
-    idol:    { boss: 1.00, battle: 1.80 }
+    idol:    { boss: 1.00, battle: 1.80 },
+    butterfly: { boss: 0.08, battle: 0.16 }
 };
 
 function findNearestPlayerEnemyTarget(x, y) {
@@ -702,6 +703,31 @@ function spawnPlayerShipShot(shipType, isBoss) {
         return;
     }
 
+    if (shipType === 'butterfly') {
+        // 蝶型: 超低速・大拡散・小ダメージ多弾。密着時のみ全弾ヒットで最高DPS
+        const speed = isBoss ? 300 : 210;
+        const count = 8;
+        for (let k = 0; k < count; k++) {
+            const spread = (Math.random() - 0.5) * 1.5;
+            const spd = speed * (0.8 + Math.random() * 0.4);
+            const ang = -Math.PI / 2 + spread;
+            bullets.push({
+                x: player.x + (Math.random() - 0.5) * 16,
+                y: player.y - 14,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                radius: 7,
+                hitRadius: 6,
+                team: 'PLAYER',
+                isNormal: true,
+                isButterfly: true,
+                flapSeed: Math.random() * 6.28,
+                age: 0,
+                customDmg: 2.4
+            });
+        }
+        return;
+    }
     // Default: ノーマル型 (Normal: 正面2本＋左右各2本の計6way、1本あたり1/3火力)
     const pSpeed = isBoss ? 2200 : 1100;
     const normalWays = [
@@ -893,6 +919,11 @@ function handleSingleBossUnitDefeated(bossUnit, isBomb) {
         return;
     }
     bossUnit.defeated = true;
+
+    if (window.cardSharedVars && window.cardSharedVars.timeScale !== undefined) {
+        window.cardSharedVars.timeScale = 1;
+    }
+    window.currentTimeScale = 1;
 
     if (areAllBossesDefeated()) {
         handleBossDefeat(isBomb);
@@ -2710,6 +2741,10 @@ function applyAbilityEffect(cardId, owner) {
             if (deathEff || window.customCardClearEffect || (window.spellTransitionTimer && window.spellTransitionTimer > 0)) {
                 return;
             }
+            if (window.cardSharedVars && window.cardSharedVars.timeScale !== undefined) {
+                window.cardSharedVars.timeScale = 1;
+            }
+            window.currentTimeScale = 1;
             // 画面全体の弾消し
             bullets.length = 0;
             magicCircles.length = 0;
@@ -2802,7 +2837,11 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
         let bVx = b.vx || 0;
         let bVy = b.vy || 0;
-        if (bVx === 0 && bVy === 0 && b._autoPrevX !== undefined && b._autoPrevY !== undefined) {
+        if (b._avx !== undefined && b._avy !== undefined) {
+            // 物理ループで計測した実移動速度（x/y直接加算・tween込み）を優先
+            bVx = b._avx;
+            bVy = b._avy;
+        } else if (bVx === 0 && bVy === 0 && b._autoPrevX !== undefined && b._autoPrevY !== undefined) {
             const estVx = (b.x - b._autoPrevX) / stepDt;
             const estVy = (b.y - b._autoPrevY) / stepDt;
             if (Math.abs(estVx) < 2500 && Math.abs(estVy) < 2500) {
@@ -3301,11 +3340,24 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
     return bestCand;
 }
 
+        function getActiveTimeScale() {
+            if (typeof window !== 'undefined' && window.cardSharedVars && window.cardSharedVars.timeScale !== undefined) {
+                const ts = Number(window.cardSharedVars.timeScale);
+                if (!isNaN(ts)) return Math.max(0.05, Math.min(4.0, ts));
+            }
+            return 1;
+        }
+        window.getActiveTimeScale = getActiveTimeScale;
+
         function tickSimulation(dt) {
             // エディタ表示中、またはゲーム中(BATTLE)でない場合はシミュレーションを進めない (裏でのエミッターや弾の暴走を完全にブロック)
             if (!isGameRunning || gameState !== 'BATTLE') {
                 return;
             }
+
+            const _activeTimeScale = getActiveTimeScale();
+            window.currentTimeScale = _activeTimeScale;
+            dt = dt * _activeTimeScale;
 
 
             // バトルエフェクトのタイマー更新
@@ -3677,7 +3729,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     } else {
                         actionTimer -= dt;
                         window.currentCardSecond = (window.currentCardSecond || 0) + dt;
-                        window.currentCardFrame = (window.currentCardFrame || 0) + 1;
+                        const _cardFrameStep = (Math.abs(dt * 60 - 1) < 1e-6) ? 1 : (dt * 60);
+                        window.currentCardFrame = (window.currentCardFrame || 0) + _cardFrameStep;
                     }
 
                     // スペル宣言アニメーションのタイマー更新（ボス戦専用）
@@ -3961,6 +4014,46 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     }
                     if (!b.isHeadDead) {
                         b.x += b.vx * dt; b.y += b.vy * dt;
+                    }
+
+                    // 実移動速度の計測（スクリプトで x/y を直接加算した分も含む）
+                    // → 弾スプライトの自動向き(spriteAuto)とオートよけの弾速予測に使用
+                    if (dt > 0) {
+                        if (b._mpx !== undefined) {
+                            const _mvx = (b.x - b._mpx) / dt, _mvy = (b.y - b._mpy) / dt;
+                            if (Math.abs(_mvx) < 3000 && Math.abs(_mvy) < 3000) {
+                                b._avx = _mvx; b._avy = _mvy;
+                            }
+                        }
+                        b._mpx = b.x; b._mpy = b.y;
+                    }
+                    {
+                        // spriteAngle = "auto" / spriteAuto = 1 : 実移動方向にスプライトを向ける
+                        const _sv = b.bulletState && b.bulletState.variables;
+                        if (_sv) {
+                            let _auto = false;
+                            const _sa = _sv.spriteAngle;
+                            if (typeof _sa === 'string' && _sa.trim().replace(/^['"]|['"]$/g, '').toLowerCase() === 'auto') _auto = true;
+                            else if (_sa !== undefined && _sa !== null && _sa === b._autoSpriteWritten) _auto = true;
+                            if (_sv.spriteAuto !== undefined && _sv.spriteAuto !== null && _sv.spriteAuto !== '') {
+                                _auto = !!Number(_sv.spriteAuto) || _sv.spriteAuto === true || _sv.spriteAuto === 'true';
+                            }
+                            if (_auto) {
+                                let _vx = (b._avx !== undefined) ? b._avx : b.vx;
+                                let _vy = (b._avy !== undefined) ? b._avy : b.vy;
+                                if (Math.abs(_vx) > 1e-3 || Math.abs(_vy) > 1e-3) {
+                                    let _deg = Math.atan2(_vy, _vx) * 180 / Math.PI;
+                                    if (b.bulletState.isPlayerSide) _deg = -_deg;
+                                    _sv.spriteAngle = _deg;
+                                    b._autoSpriteWritten = _deg;
+                                } else if (typeof _sa === 'string') {
+                                    _sv.spriteAngle = (b._autoSpriteWritten !== undefined) ? b._autoSpriteWritten : 90;
+                                    b._autoSpriteWritten = _sv.spriteAngle;
+                                }
+                            } else {
+                                b._autoSpriteWritten = undefined;
+                            }
+                        }
                     }
 
                     let isOff = (b.x < 0 || b.x > PLAY_WIDTH || b.y < 0 || b.y > canvas.height);
@@ -4816,6 +4909,10 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
                 // actionTimer が切れた時の処理
                 if (actionTimer <= 0 && !customCardDeathEffect && !window.customCardClearEffect) {
+                    if (window.cardSharedVars && window.cardSharedVars.timeScale !== undefined) {
+                        window.cardSharedVars.timeScale = 1;
+                    }
+                    window.currentTimeScale = 1;
                     if (window.isBossMode) {
                         let currentCardObj = (typeof activeCards !== 'undefined' && activeCards && activeCards[0]) ? activeCards[0] : null;
                         let isNonSpell = !currentCardObj || !currentCardObj.name || !currentCardObj.name.trim();
@@ -5192,7 +5289,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     const _isAdditive = isBulletAdditive(b);
                     const _isSpecial = b.isBeam || b.isLaser || b.isWarningLaser || b.isCustomBeam ||
                                        b.isGungnir || b.isStar || b.isBombPiece || b.isTrail ||
-                                       b.isSweeper || b.isMissile || b.isSlash || b.isKnife || b.isWave || b.isIdol || _hasDynImg || b.isNormal || _hasAspect || _hasTrans || _isAdditive;
+                                       b.isSweeper || b.isMissile || b.isSlash || b.isKnife || b.isWave || b.isButterfly || b.isIdol || _hasDynImg || b.isNormal || _hasAspect || _hasTrans || _isAdditive;
 
                     // 光弾かつ変形なし・透明度なしの場合、光弾コア専用バッチで1回のfill()に集約して超高速化
                     const _isSimpleLight = (b.bulletImage === 'light') && !_hasAspect && !_hasTrans && !_isAdditive &&
@@ -5868,6 +5965,25 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
                     ctx.fillStyle = '#a855f7';
                     ctx.fillRect(-3, 4, 6, 2);
+                    ctx.restore();
+                } else if (b.isButterfly && b.team === 'PLAYER') {
+                    b.age = (b.age || 0) + 0.016;
+                    const flap = 0.55 + Math.abs(Math.sin(b.age * 14 + (b.flapSeed || 0))) * 0.45;
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.rotate(Math.atan2(b.vy, b.vx) + Math.PI / 2);
+                    ctx.fillStyle = 'rgba(244, 114, 182, 0.85)';
+                    ctx.beginPath();
+                    ctx.ellipse(-5 * flap, -2, 5.5 * flap, 4.5, -0.5, 0, Math.PI * 2);
+                    ctx.ellipse(5 * flap, -2, 5.5 * flap, 4.5, 0.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = 'rgba(251, 207, 232, 0.9)';
+                    ctx.beginPath();
+                    ctx.ellipse(-3.5 * flap, 3, 3.5 * flap, 3, 0.4, 0, Math.PI * 2);
+                    ctx.ellipse(3.5 * flap, 3, 3.5 * flap, 3, -0.4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(-1, -5, 2, 11);
                     ctx.restore();
                 } else if (b.isWave && b.team === 'PLAYER') {
                     const pulse = 1 + Math.sin((b.age || 0) * 28) * 0.12;
@@ -7020,6 +7136,24 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 } else {
                     // 自作弾幕テストプレイ中の上部バナー表示を非表示にする
                 }
+                ctx.restore();
+            }
+
+            // スローモーション演出（timeScale < 1 の間、白銀・蒼白のフォーカスフィルターを薄く重ねる）
+            if (typeof window.currentTimeScale === 'number' && window.currentTimeScale < 0.99) {
+                const slowStrength = Math.min(1, Math.max(0, (1 - window.currentTimeScale) / 0.7));
+                const playBottom = canvas.height - 24;
+                ctx.save();
+                ctx.fillStyle = `rgba(170, 225, 255, ${(0.14 * slowStrength).toFixed(3)})`;
+                ctx.fillRect(0, 0, PLAY_WIDTH, playBottom);
+                const vig = ctx.createRadialGradient(
+                    PLAY_WIDTH * 0.5, playBottom * 0.5, PLAY_WIDTH * 0.22,
+                    PLAY_WIDTH * 0.5, playBottom * 0.5, PLAY_WIDTH * 0.72
+                );
+                vig.addColorStop(0, 'rgba(180, 235, 255, 0)');
+                vig.addColorStop(1, `rgba(10, 30, 55, ${(0.32 * slowStrength).toFixed(3)})`);
+                ctx.fillStyle = vig;
+                ctx.fillRect(0, 0, PLAY_WIDTH, playBottom);
                 ctx.restore();
             }
 
@@ -9047,6 +9181,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             } else {
                 window.cardSharedConstVars.clear();
             }
+            window.currentTimeScale = 1;
         }
         window.resetCardSharedVars = resetCardSharedVars;
 
