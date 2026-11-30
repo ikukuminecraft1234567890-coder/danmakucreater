@@ -471,9 +471,19 @@
                 accent: '#fde68a',
                 stats: { power: 92, range: 90, area: 100 },
                 desc: '1秒ごとにゆっくり飛びながら回転する巨大な偶像弾（埴輪）を前方に放ち、着弾時に広範囲へ大ダメージを与える。'
+            },
+            butterfly: {
+                id: 'butterfly',
+                name: '蝶型',
+                shortName: '蝶',
+                tag: '超低速・拡散・密着高DPS',
+                color: '#f472b6',
+                accent: '#fbcfe8',
+                stats: { power: 88, range: 35, area: 80 },
+                desc: '極端に遅い蝶弾を広範囲にばら撒く。DPSは高いが拡散が大きく、最大火力は敵に密着しないと出ない。'
             }
         };
-        const PLAYER_SHIP_ORDER = ['normal', 'missile', 'slash', 'snake', 'knife', 'wave', 'idol'];
+        const PLAYER_SHIP_ORDER = ['normal', 'missile', 'slash', 'snake', 'knife', 'wave', 'idol', 'butterfly'];
         window.PLAYER_SHIPS = PLAYER_SHIPS;
         window.PLAYER_SHIP_ORDER = PLAYER_SHIP_ORDER;
 
@@ -511,6 +521,16 @@
         window.getPlayerShipSpec = getPlayerShipSpec;
 
         function getPlayerShipPreviewSvg(shipId) {
+            if (shipId === 'butterfly') {
+                return `<svg viewBox="0 0 120 76" class="ship-preview-svg" aria-hidden="true">
+                    <ellipse cx="46" cy="22" rx="14" ry="9" transform="rotate(-25 46 22)" fill="rgba(244,114,182,0.55)" stroke="#f472b6" stroke-width="1.2"/>
+                    <ellipse cx="74" cy="22" rx="14" ry="9" transform="rotate(25 74 22)" fill="rgba(244,114,182,0.55)" stroke="#f472b6" stroke-width="1.2"/>
+                    <ellipse cx="50" cy="34" rx="9" ry="6" transform="rotate(20 50 34)" fill="rgba(251,207,232,0.5)"/>
+                    <ellipse cx="70" cy="34" rx="9" ry="6" transform="rotate(-20 70 34)" fill="rgba(251,207,232,0.5)"/>
+                    <line x1="60" y1="16" x2="60" y2="40" stroke="#ffffff" stroke-width="2"/>
+                    <polygon points="60,54 51,69 69,69" fill="#f472b6" opacity="0.95"/>
+                </svg>`;
+            }
             if (shipId === 'missile') {
                 return `<svg viewBox="0 0 120 76" class="ship-preview-svg" aria-hidden="true">
                     <circle cx="60" cy="24" r="18" fill="rgba(255,140,40,0.2)" stroke="#ff9933" stroke-width="1.5" stroke-dasharray="3 2"/>

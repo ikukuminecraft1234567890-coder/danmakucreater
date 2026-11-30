@@ -62,6 +62,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             if (!state) return;
             
             let isPlayerSide = state.isPlayerSide;
+            const _frameStep = (Math.abs(dt * 60 - 1) < 1e-6) ? 1 : (dt * 60);
 
             // --- tween処理（スムーズ移行）を毎フレーム先に適用 ---
             if (state.tweens && state.tweens.length > 0) {
@@ -114,7 +115,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 isDone = xDone && yDone;
                             }
                         } else {
-                            tw.elapsed += (tw.mode === 'seconds') ? dt : 1;
+                            tw.elapsed += (tw.mode === 'seconds') ? dt : _frameStep;
                             let t = Math.min(1, tw.elapsed / tw.total);
                             let easedT = applyEasing(t, tw.easing);
                             nextX = tw.fromX + (tw.toX - tw.fromX) * easedT;
@@ -144,13 +145,13 @@ function stepEmitter(c, state, attacker, target, dt) {
                         setScriptVariable(state, tw.name, next, false);
                         return true;
                     } else if (tw.mode === 'addOverTime') {
-                        tw.elapsed += (tw.timeMode === 'seconds') ? dt : 1;
+                        tw.elapsed += (tw.timeMode === 'seconds') ? dt : _frameStep;
                         let varVal = Number(getScriptVariable(state.variables, tw.name)) || 0;
                         setScriptVariable(state, tw.name, varVal + tw.stepVal, false);
                         return tw.elapsed < tw.total;
                     } else {
                         // 時間 / フレーム制御の線形補間
-                        tw.elapsed += (tw.mode === 'seconds') ? dt : 1;
+                        tw.elapsed += (tw.mode === 'seconds') ? dt : _frameStep;
                         let t = Math.min(1, tw.elapsed / tw.total);
                         let easedT = applyEasing(t, tw.easing);
                         
@@ -249,7 +250,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             state.variables.partner_xy = `${state.variables.partner_x},${state.variables.partner_y}`;
             if (!state.isParallelThread) {
                 state.variables.second = (Number(state.variables.second) || 0) + dt;
-                state.variables.frame = (Number(state.variables.frame) || 0) + 1;
+                state.variables.frame = (Number(state.variables.frame) || 0) + _frameStep;
                 state.variables.cardSecond = state.variables.second;
                 state.variables.cardFrame = state.variables.frame;
             }
@@ -2017,6 +2018,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             // ── 超軽量化処理：完了済みの弾は b.update を削除して二度と処理しない ──
             // (Reverted to ensure 100% original behavior)
             const _t0 = performance.now();
+            const _frameStep = (Math.abs(dt * 60 - 1) < 1e-6) ? 1 : (dt * 60);
 
             let hasXTween = false;
             let hasYTween = false;
@@ -2073,7 +2075,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 isDone = xDone && yDone;
                             }
                         } else {
-                            tw.elapsed += (tw.mode === 'seconds') ? dt : 1;
+                            tw.elapsed += (tw.mode === 'seconds') ? dt : _frameStep;
                             let t = Math.min(1, tw.elapsed / tw.total);
                             let easedT = applyEasing(t, tw.easing);
                             nextX = tw.fromX + (tw.toX - tw.fromX) * easedT;
@@ -2106,12 +2108,12 @@ function stepEmitter(c, state, attacker, target, dt) {
                             keep = true;
                         }
                     } else if (tw.mode === 'addOverTime') {
-                        tw.elapsed += (tw.timeMode === 'seconds') ? dt : 1;
+                        tw.elapsed += (tw.timeMode === 'seconds') ? dt : _frameStep;
                         let varVal = Number(getScriptVariable(state.variables, tw.name)) || 0;
                         setScriptVariable(state, tw.name, varVal + tw.stepVal, false);
                         keep = tw.elapsed < tw.total;
                     } else {
-                        tw.elapsed += (tw.mode === 'seconds') ? dt : 1;
+                        tw.elapsed += (tw.mode === 'seconds') ? dt : _frameStep;
                         let t = Math.min(1, tw.elapsed / tw.total);
                         let easedT = applyEasing(t, tw.easing);
                         
@@ -2227,7 +2229,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             
             state.variables.timer += dt;
             state.variables.second = (Number(state.variables.second) || 0) + dt;
-            state.variables.frame = (Number(state.variables.frame) || 0) + 1;
+            state.variables.frame = (Number(state.variables.frame) || 0) + _frameStep;
             if (window.currentCardSecond !== undefined) {
                 state.variables.cardSecond = window.currentCardSecond;
                 state.variables.cardFrame = window.currentCardFrame || 0;
