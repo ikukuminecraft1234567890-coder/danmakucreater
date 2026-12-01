@@ -3,7 +3,7 @@
  * TH10 風神録 〜 TH12 星蓮船前半 (7プリセット)
  *   1. youkai_mountain  (風神録3-4面: 妖怪の山 渓谷と九天の滝・紅葉)
  *   2. moriya_shrine    (風神録5-6面: 守矢神社・風神の湖・御柱と注連縄)
- *   3. old_hell         (地霊殿3-5面: 旧都の街並みと太鼓橋・地霊殿地下空間)
+ *   3. chireiden        (地霊殿4面:   地霊殿・深紅市松床と八咫烏紋ステンドグラス窓)
  *   4. mantle           (地霊殿6面:   灼熱地獄跡・核融合炉マントル)
  *   5. haru_no_minato   (星蓮船1面:   春の湊に・残雪と雲海)
  *   6. sky_ruin         (星蓮船2-3面: 雲上のスカイルーイン・高速浮遊遺跡)
@@ -396,116 +396,467 @@
         drawWorldParticles(ctx, cam, t, { count: 36, vx: 22, vy: 26, vz: 0, sway: 22, size: 5, shape: 'diamond', glow: true, rgb: [145, 255, 220], rgb2: [248, 238, 145], alpha: 0.82 });
     }
 
-    // ── 3. old_hell (地霊殿 3面: 蒼い格子窓の旧都通り急俯瞰) ─────────
+    // ── 3. chireiden (地霊殿 4面: 深紅市松床と八咫烏紋ステンドグラス窓・原作完全準拠) ──
 
-    function drawOldHell(ctx, W, H, t) {
-        // 原作地霊殿3面リスペクト：深く暗い地下の石畳通りを急角度で見下ろし、
-        // 左右に高くそびえ立つ鮮烈なコバルトブルーの格子窓の町家と、点々と灯る赤い提灯・白い雪/灰を描く
+    let _chireidenWindowTex = undefined;
+
+    /**
+     * 原作『東方地霊殿』4面床ステンドグラス（2x2格子・モザイク玉ガラス・五方山熊野神社系八咫烏紋）
+     * を192x192のオフスクリーンCanvasへキャッシュ生成します。
+     */
+    function getChireidenWindowTex() {
+        if (_chireidenWindowTex !== undefined) return _chireidenWindowTex;
+        if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
+            _chireidenWindowTex = null;
+            return null;
+        }
+        try {
+            const S = 192;
+            const c = document.createElement('canvas');
+            if (!c || typeof c.getContext !== 'function') {
+                _chireidenWindowTex = null;
+                return null;
+            }
+            c.width = S;
+            c.height = S;
+            const g = c.getContext('2d');
+            if (!g || typeof g.fillRect !== 'function') {
+                _chireidenWindowTex = null;
+                return null;
+            }
+
+            // 1. 強烈な白熱逆光ベース（原作Th11WindowFloorのように下から眩しく透過する白〜淡桃）
+            const bgGrad = g.createRadialGradient(S * 0.5, S * 0.5, S * 0.04, S * 0.5, S * 0.5, S * 0.72);
+            if (bgGrad && typeof bgGrad.addColorStop === 'function') {
+                bgGrad.addColorStop(0, '#ffffff');
+                bgGrad.addColorStop(0.62, '#fff5ec');
+                bgGrad.addColorStop(0.88, '#ffd4de');
+                bgGrad.addColorStop(1, '#c86882');
+            }
+            g.fillStyle = bgGrad;
+            g.fillRect(0, 0, S, S);
+
+            // 2. 原作特有の玉ガラスモザイク（高輝度の白抜き＋極彩色＋中央の八咫烏・五角輪シルエット）
+            const jewelPalette = [
+                [42, 224, 92],   // 鮮烈な翠緑
+                [146, 238, 62],  // 萌黄
+                [255, 228, 48],  // 黄金
+                [255, 146, 38],  // 琥珀橙
+                [246, 72, 168],  // 薔薇桃
+                [172, 86, 250],  // 紫水晶
+                [68, 218, 248]   // 空青
+            ];
+            const cellStep = 6.6;
+            const rows = Math.ceil(S / (cellStep * 0.86));
+            const cols = Math.ceil(S / cellStep);
+
+            for (let r = 0; r <= rows; r++) {
+                const py = r * cellStep * 0.86;
+                const xOff = (r & 1) ? cellStep * 0.5 : 0;
+                for (let col = 0; col <= cols; col++) {
+                    const px = col * cellStep + xOff;
+                    if (px < 1 || px > S - 1 || py < 1 || py > S - 1) continue;
+
+                    const nx = (px / S) * 2 - 1;       // -1..1
+                    const ny = (py / S) * 2 - 1;       // -1..1
+                    const ax = Math.abs(nx);
+                    const dist = Math.hypot(nx, ny);
+                    const ang = Math.atan2(ny, nx);
+                    const h = hashIdx(r * 41 + col, 23);
+
+                    // 原作Th11WindowFloorの紋様シルエット（上向きの冠・広がった両翼・下部の明るい白抜きアーチ・外周の五角環）
+                    const pentMod = 1 + 0.055 * Math.cos(5 * (ang + Math.PI * 0.5));
+                    const ringDist = dist / pentMod;
+
+                    // 外輪：上部〜左右を包む太めの暗紅＋彩光リング（下部中央は白く開く）
+                    const inOuterRing = (ringDist > 0.62 && ringDist < 0.79) && !(ny > 0.36 && ax < 0.42);
+                    // 中央の八咫烏：上部の翠冠〜大きく左右へ丸く張り出す翼・暗紅黒の胴体
+                    const inCrown = (ny < -0.18 && ny > -0.62 && ax < (0.28 - (Math.abs(ny + 0.38) * 0.45)));
+                    const wingArc = Math.hypot((ax - 0.24) * 1.05, (ny - 0.04) * 1.15);
+                    const inMainWing = (wingArc < 0.31) && !(ny > 0.16 && ax < 0.16);
+                    const inCenterCore = Math.hypot(nx * 1.25, (ny + 0.06) * 1.05) < 0.26;
+                    // 下部中央の明るい白抜きアーチ（原作の印象的な逆U字の白い透け抜け）
+                    const inLowerKeyhole = (ny > 0.14 && ny < 0.68 && ax < (0.26 + (ny - 0.14) * 0.22)) &&
+                        Math.hypot(nx, (ny - 0.36) * 0.95) < 0.26;
+
+                    const inBird = (inCrown || inMainWing || inCenterCore) && !inLowerKeyhole;
+
+                    let rgb;
+                    let strokeCol = 'rgba(130, 72, 92, 0.24)';
+
+                    if (inBird) {
+                        // 八咫烏シルエット：深紅〜濃茶黒を核に、頭部・翼内へ鮮やかな翠緑と黄金が煌めく
+                        strokeCol = 'rgba(26, 6, 12, 0.58)';
+                        if (inCrown && h > 0.30) {
+                            rgb = (h > 0.68) ? [88, 224, 112] : [36, 148, 72]; // 頭・冠の翠緑
+                        } else if (wingArc < 0.16 && ny > -0.08 && h > 0.35) {
+                            rgb = (h > 0.66) ? [246, 198, 52] : [58, 178, 86]; // 翼内の黄金＆翠
+                        } else if (ny > -0.02 && ny < 0.24 && ax < 0.15) {
+                            rgb = [28, 14, 38]; // 胴体中央の濃暗紫黒
+                        } else {
+                            rgb = (h > 0.55) ? [142, 26, 38] : [68, 14, 22]; // 深紅シルエット
+                        }
+                    } else if (inOuterRing) {
+                        strokeCol = 'rgba(42, 10, 18, 0.48)';
+                        if (Math.abs(ringDist - 0.705) < 0.045 && h > 0.34) {
+                            rgb = jewelPalette[Math.floor((ang + Math.PI) * 3.8 + h * 2) % jewelPalette.length];
+                        } else {
+                            rgb = (h > 0.48) ? [156, 34, 58] : [86, 18, 34];
+                        }
+                    } else if (inLowerKeyhole || (!inBird && !inOuterRing && dist < 0.64)) {
+                        // 内側の白抜き隙間：原作で最も眩しく光る白熱クリーム＋縁に淡い虹色
+                        if (dist > 0.52 && h > 0.52) {
+                            const jc = jewelPalette[(col + r) % jewelPalette.length];
+                            rgb = [
+                                Math.min(255, Math.floor(jc[0] * 0.45 + 150)),
+                                Math.min(255, Math.floor(jc[1] * 0.45 + 150)),
+                                Math.min(255, Math.floor(jc[2] * 0.45 + 150))
+                            ];
+                        } else {
+                            rgb = (h > 0.45) ? [255, 253, 245] : [255, 242, 232];
+                        }
+                        strokeCol = 'rgba(185, 130, 140, 0.20)';
+                    } else {
+                        // 外周フィールド：四隅の強烈な白熱光＋下辺・側面の極彩色玉ガラス
+                        const cornerBright = (ax > 0.62 && Math.abs(ny) > 0.58);
+                        if (cornerBright || (dist > 0.82 && ny < 0.2 && h > 0.36)) {
+                            rgb = (h > 0.5) ? [255, 254, 248] : [255, 238, 244];
+                            strokeCol = 'rgba(175, 125, 135, 0.18)';
+                        } else if (h > 0.28) {
+                            const jc = jewelPalette[(col * 3 + r * 5 + (h > 0.7 ? 1 : 0)) % jewelPalette.length];
+                            // 逆光透過で明るく鮮やかにリフト
+                            rgb = [
+                                Math.min(255, Math.floor(jc[0] * 0.72 + 78)),
+                                Math.min(255, Math.floor(jc[1] * 0.72 + 78)),
+                                Math.min(255, Math.floor(jc[2] * 0.72 + 78))
+                            ];
+                            strokeCol = 'rgba(92, 36, 56, 0.30)';
+                        } else {
+                            rgb = [255, 246, 238];
+                            strokeCol = 'rgba(165, 120, 130, 0.20)';
+                        }
+                    }
+
+                    const rad = cellStep * (0.45 + h * 0.06);
+                    g.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+                    g.beginPath();
+                    g.arc(px, py, rad, 0, Math.PI * 2);
+                    g.fill();
+
+                    // 玉ガラスの透過ハイライト
+                    if (!inBird || h > 0.55) {
+                        g.fillStyle = 'rgba(255,255,252,0.34)';
+                        g.beginPath();
+                        g.arc(px - rad * 0.2, py - rad * 0.2, rad * 0.38, 0, Math.PI * 2);
+                        g.fill();
+                    }
+
+                    g.strokeStyle = strokeCol;
+                    g.lineWidth = 0.75;
+                    g.stroke();
+                }
+            }
+
+            // 3. 強烈な白熱バックライトブルーム（中心と四隅が発光して見える）
+            const bloom = g.createRadialGradient(S * 0.5, S * 0.5, S * 0.06, S * 0.5, S * 0.5, S * 0.68);
+            if (bloom && typeof bloom.addColorStop === 'function') {
+                bloom.addColorStop(0, 'rgba(255, 252, 240, 0.22)');
+                bloom.addColorStop(0.55, 'rgba(255, 224, 230, 0.10)');
+                bloom.addColorStop(1, 'rgba(42, 8, 16, 0.24)');
+            }
+            g.fillStyle = bloom;
+            g.fillRect(0, 0, S, S);
+
+            // 4. 原作の2x2黒鉄サッシ十字桟と外枠
+            g.fillStyle = 'rgba(20, 6, 10, 0.86)';
+            g.fillRect(S * 0.5 - 1.8, 0, 3.6, S);
+            g.fillRect(0, S * 0.5 - 1.8, S, 3.6);
+            g.strokeStyle = 'rgba(16, 4, 8, 0.94)';
+            g.lineWidth = 4.2;
+            g.strokeRect(1.5, 1.5, S - 3, S - 3);
+            g.fillStyle = 'rgba(255, 232, 226, 0.28)';
+            g.fillRect(S * 0.5 - 0.5, 0, 1.0, S);
+            g.fillRect(0, S * 0.5 - 0.5, S, 1.0);
+
+            _chireidenWindowTex = c;
+        } catch (e) {
+            _chireidenWindowTex = null;
+        }
+        return _chireidenWindowTex;
+    }
+
+    /**
+     * アフィン変換クリップでテクスチャ三角形を正確に透視描画します（重心からの法線方向拡張で対角線シームを完全解消）。
+     */
+    function drawTexturedTri2D(ctx, img, sx0, sy0, sx1, sy1, sx2, sy2, u0, v0, u1, v1, u2, v2) {
+        const du1 = u1 - u0, dv1 = v1 - v0;
+        const du2 = u2 - u0, dv2 = v2 - v0;
+        const det = du1 * dv2 - du2 * dv1;
+        if (Math.abs(det) < 1e-6) return;
+        const invDet = 1 / det;
+
+        const dx1 = sx1 - sx0, dy1 = sy1 - sy0;
+        const dx2 = sx2 - sx0, dy2 = sy2 - sy0;
+
+        const a = (dx1 * dv2 - dx2 * dv1) * invDet;
+        const b = (dy1 * dv2 - dy2 * dv1) * invDet;
+        const c = (dx2 * du1 - dx1 * du2) * invDet;
+        const d = (dy2 * du1 - dy1 * du2) * invDet;
+        const e = sx0 - a * u0 - c * v0;
+        const f = sy0 - b * u0 - d * v0;
+        if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) ||
+            !Number.isFinite(d) || !Number.isFinite(e) || !Number.isFinite(f)) return;
+
+        // 重心から外向きへ均等に0.75px拡張してアンチエイリアス由来の対角シームを完全に消す
+        const cx = (sx0 + sx1 + sx2) / 3;
+        const cy = (sy0 + sy1 + sy2) / 3;
+        const expand = (x, y) => {
+            const vx = x - cx, vy = y - cy;
+            const len = Math.hypot(vx, vy) || 1;
+            return [x + (vx / len) * 0.75, y + (vy / len) * 0.75];
+        };
+        const p0 = expand(sx0, sy0);
+        const p1 = expand(sx1, sy1);
+        const p2 = expand(sx2, sy2);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.closePath();
+        ctx.clip();
+        ctx.transform(a, b, c, d, e, f);
+        ctx.drawImage(img, 0, 0);
+        ctx.restore();
+    }
+
+    /**
+     * 床に埋め込まれた2x2ステンドグラス窓を、2x2サブペイン（計8三角形）に分割して
+     * 歪みのない3D透視で描画し、逆光ハローと遠方深紅フォグを合成します。
+     */
+    function drawChireidenFloorWindow3D(ctx, cam, wx0, wz0, size, tex) {
+        const wx1 = wx0 + size;
+        const wz1 = wz0 + size;
+        const wxM = wx0 + size * 0.5;
+        const wzM = wz0 + size * 0.5;
+
+        const g00 = projectWorld(cam, wx0, 0.6, wz0);
+        const g10 = projectWorld(cam, wxM, 0.6, wz0);
+        const g20 = projectWorld(cam, wx1, 0.6, wz0);
+        const g01 = projectWorld(cam, wx0, 0.6, wzM);
+        const g11 = projectWorld(cam, wxM, 0.6, wzM);
+        const g21 = projectWorld(cam, wx1, 0.6, wzM);
+        const g02 = projectWorld(cam, wx0, 0.6, wz1);
+        const g12 = projectWorld(cam, wxM, 0.6, wz1);
+        const g22 = projectWorld(cam, wx1, 0.6, wz1);
+
+        if (!g00 || !g20 || !g02 || !g22 || !g11) return;
+        const minVz = Math.min(g00[3], g20[3], g02[3], g22[3]);
+        const avgVz = g11[3];
+        if (minVz < NEAR_Z || avgVz > cam.maxZ * 0.98) return;
+
+        const minX = Math.min(g00[0], g20[0], g02[0], g22[0]);
+        const maxX = Math.max(g00[0], g20[0], g02[0], g22[0]);
+        const minY = Math.min(g00[1], g20[1], g02[1], g22[1]);
+        const maxY = Math.max(g00[1], g20[1], g02[1], g22[1]);
+        if (maxX < -40 || minX > cam.W + 40 || maxY < -40 || minY > cam.H + 40) return;
+
+        // 発光体としてのフォグ減衰（近〜中距離は眩しく白熱発光を保ち、遠方で血紅闇へ溶ける）
+        const rawFog = clamp(1 - Math.exp(-Math.max(0, avgVz) / (cam.fogDist || 760)), 0, 0.96);
+        const emissiveFog = Math.pow(rawFog, 1.95);
+        const farFade = avgVz > cam.maxZ * 0.70 ? clamp((avgVz - cam.maxZ * 0.70) / (cam.maxZ * 0.30), 0, 1) : 0;
+
+        // 周囲の暗紅市松床を照らし出す温かい逆光ハロー
+        const haloR = clamp(size * 1.55 * g11[2], 20, cam.W * 0.62);
+        const haloA = clamp((1 - emissiveFog) * (1 - farFade) * 0.46, 0, 0.48);
+        if (haloA > 0.015) {
+            drawAtmosphericGlow(ctx, g11[0], g11[1], haloR, [
+                [0, `rgba(255, 240, 224, ${haloA.toFixed(3)})`],
+                [0.38, `rgba(208, 66, 82, ${(haloA * 0.66).toFixed(3)})`],
+                [0.72, `rgba(116, 20, 30, ${(haloA * 0.30).toFixed(3)})`],
+                [1, 'rgba(26, 2, 4, 0)']
+            ], null, { scaleX: 1.18, scaleY: 0.78 });
+        }
+
+        const canTex = tex && typeof ctx.transform === 'function' && typeof ctx.clip === 'function' && typeof ctx.drawImage === 'function';
+        if (canTex && g10 && g01 && g21 && g12) {
+            const S = tex.width;
+            const H = S * 0.5;
+            const grid = [
+                [g00, g10, g20],
+                [g01, g11, g21],
+                [g02, g12, g22]
+            ];
+            for (let r = 0; r < 2; r++) {
+                const v0 = r === 0 ? S : H;
+                const v1 = r === 0 ? H : 0;
+                for (let c = 0; c < 2; c++) {
+                    const u0 = c === 0 ? 0 : H;
+                    const u1 = c === 0 ? H : S;
+                    const pTL = grid[r + 1][c];
+                    const pTR = grid[r + 1][c + 1];
+                    const pBR = grid[r][c + 1];
+                    const pBL = grid[r][c];
+                    drawTexturedTri2D(ctx, tex, pBL[0], pBL[1], pBR[0], pBR[1], pTR[0], pTR[1], u0, v0, u1, v0, u1, v1);
+                    drawTexturedTri2D(ctx, tex, pBL[0], pBL[1], pTR[0], pTR[1], pTL[0], pTL[1], u0, v0, u1, v1, u0, v1);
+                }
+            }
+            // ステンドグラス自体の白熱グレア（窓枠から光が溢れ出す質感）
+            const glareA = clamp((1 - emissiveFog) * (1 - farFade) * 0.24, 0, 0.25);
+            if (glareA > 0.015) {
+                drawAtmosphericGlow(ctx, g11[0], g11[1], haloR * 0.62, [
+                    [0, `rgba(255, 250, 236, ${glareA.toFixed(3)})`],
+                    [0.55, `rgba(255, 214, 218, ${(glareA * 0.48).toFixed(3)})`],
+                    [1, 'rgba(255, 180, 180, 0)']
+                ], null, { scaleX: 1.12, scaleY: 0.78 });
+            }
+            // 遠方デプスフォグ合成（近中景は鮮やかに保ち、上端奥だけ深紅闇へ自然に溶かす）
+            const fogOverlayA = clamp(emissiveFog * 0.88 + farFade * 0.58, 0, 0.97);
+            if (fogOverlayA > 0.02) {
+                ctx.fillStyle = `rgba(${cam.fogRGB[0]},${cam.fogRGB[1]},${cam.fogRGB[2]},${fogOverlayA.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(g00[0], g00[1]);
+                ctx.lineTo(g20[0], g20[1]);
+                ctx.lineTo(g22[0], g22[1]);
+                ctx.lineTo(g02[0], g02[1]);
+                ctx.closePath();
+                ctx.fill();
+            }
+        } else {
+            drawQuad3D(ctx, cam, [wx0, 0.6, wz0], [wx1, 0.6, wz0], [wx1, 0.6, wz1], [wx0, 0.6, wz1], [252, 236, 224], 1, 0.94, [24, 6, 10]);
+            drawLine3D(ctx, cam, [wxM, 1.0, wz0], [wxM, 1.0, wz1], [22, 6, 10], 2.0, 0.9);
+            drawLine3D(ctx, cam, [wx0, 1.0, wzM], [wx1, 1.0, wzM], [22, 6, 10], 2.0, 0.9);
+        }
+    }
+
+    function drawChireiden(ctx, W, H, t) {
+        // 原作『東方地霊殿』4面完全リスペクト：
+        // 画面上端の深い血紅の闇へと吸い込まれる、斜め俯瞰（右下傾斜）の「深紅×漆黒の市松模様タイル床」と、
+        // 床面（2x2タイル分）に4x4周期で埋め込まれ、地下から眩しく白熱・極彩色に透け光る
+        // 「八咫烏・五角輪紋モザイクステンドグラス窓」を原作構図どおりに再現
         const cam = makeCamera(W, H, {
-            x: Math.sin(t * 0.28) * 14,
-            y: 265,
-            z: t * 130,
-            pitch: -0.34,
-            horizonY: H * 0.14,
-            fogRGB: [8, 10, 28],
-            fogDist: 1080,
-            maxZ: 2100
+            x: -18 + Math.sin(t * 0.22) * 24,
+            y: 255,
+            z: t * 116,
+            yaw: 0.14 + Math.sin(t * 0.14) * 0.022,
+            pitch: -0.43,
+            roll: -0.16 + Math.cos(t * 0.17) * 0.015,
+            horizonY: H * 0.35,
+            fogRGB: [26, 2, 4],
+            fogDist: 620,
+            maxZ: 1460
         });
 
+        // 画面上端の深い血紅〜漆黒の闇（原作4面の上部空間）
         drawSkyGrad(ctx, W, H, [
-            [0, '#03040e'],
-            [0.18, '#0b1030'],
-            [0.40, '#080b20'],
-            [1, '#04040c']
+            [0, '#180102'],
+            [0.24, '#240305'],
+            [0.50, '#0d0102'],
+            [1, '#040001']
         ]);
-        drawAtmosphericGlow(ctx, W * 0.5, H * 0.16, W * 0.55, [
-            [0, 'rgba(58, 92, 225, 0.32)'],
-            [0.5, 'rgba(26, 36, 118, 0.14)'],
-            [1, 'rgba(8, 10, 28, 0)']
-        ], null, { scaleX: 1.2, scaleY: 0.65 });
 
-        // 暗い地下旧都の石畳床
-        fillGroundBase(ctx, cam, 0, 1250, [14, 14, 24], 7, {
-            farRGB: [8, 10, 28],
-            material: 'stone_tiles',
-            materialAlpha: 0.28
-        });
+        // 漆黒ベース床（市松の黒タイル兼用）
+        fillGroundBase(ctx, cam, 0, 1650, [5, 1, 1], 6, { farRGB: [26, 2, 4] });
 
-        const spacing = 195;
-        forWorldSlices(cam, spacing, 40, (idx, wz) => {
-            const z0 = wz, z1 = wz + spacing;
-            const zMid = (z0 + z1) * 0.5;
+        const tile = 76;
+        const tex = getChireidenWindowTex();
 
-            // 中央の暗い石畳・階段状大通り（青暗い地下の反射）
-            drawTexturedGroundStrip(ctx, cam, -128, 128, 1, z0, z1, [28, 26, 42], {
-                material: 'stone_tiles', materialAlpha: 0.44,
-                curbRGB: [52, 62, 102], curbWidth: 10,
-                centerRGB: [38, 34, 54], centerWidth: 56, centerMaterial: 'cobblestone', centerMaterialAlpha: 0.30
-            });
-            // 横断する石段ステップ線（地霊殿3面通りのリズム感）
-            for (let st = 0; st < 3; st++) {
-                const sz = lerp(z0, z1, (st + 0.5) / 3);
-                drawLine3D(ctx, cam, [-118, 1.8, sz], [118, 1.8, sz], [72, 84, 138], 1.4, 0.32);
-            }
+        const izMin = Math.floor((cam.z - 180) / tile);
+        const izMax = Math.floor((cam.z + cam.maxZ) / tile);
+        const ixCenter = Math.floor(cam.x / tile);
+        const ixMin = ixCenter - 11;
+        const ixMax = ixCenter + 12;
 
-            // 左右に高くそびえる「鮮烈な青い格子窓」の旧都町家壁面
-            const hL = 265 + (idx % 2) * 32;
-            const hR = 265 + ((idx + 1) % 2) * 32;
-            const xInL = -134, xOutL = -370;
-            const xInR = 134, xOutR = 370;
+        // 1. 深紅（バーガンディ）市松タイルを奥から手前へ描画
+        //    ステンドグラス窓に隣接するタイルは窓からの逆光で鮮やかに照らされ、離れると深い暗がりへ落ちる
+        for (let iz = izMax; iz >= izMin; iz--) {
+            const z0 = iz * tile;
+            const z1 = z0 + tile;
+            const vzApprox = z0 - cam.z;
+            const useTex = vzApprox < 720;
+            const mz = modPos(iz, 4);
 
-            drawBox3D(ctx, cam, xOutL, 0, z0 + 6, xInL, hL, z1 - 6, [18, 24, 58], {
-                material: 'wood_planks', materialAlpha: 0.32, topRGB: [22, 26, 48], strokeRGB: [10, 12, 26], skipBack: true, skipBottom: true
-            });
-            drawBox3D(ctx, cam, xInR, 0, z0 + 6, xOutR, hR, z1 - 6, [18, 24, 58], {
-                material: 'wood_planks', materialAlpha: 0.32, topRGB: [22, 26, 48], strokeRGB: [10, 12, 26], skipBack: true, skipBottom: true
-            });
+            for (let ix = ixMin; ix <= ixMax; ix++) {
+                const mx = modPos(ix, 4);
+                if (mx < 2 && mz < 2) continue;
 
-            // 全面に広がる鮮やかなコバルトブルーの格子スクリーン（原作3面の象徴的テクスチャ）
-            drawQuad3D(ctx, cam,
-                [xInL + 1.5, 16, z0 + 12], [xInL + 1.5, 16, z1 - 12],
-                [xInL + 1.5, 205, z1 - 12], [xInL + 1.5, 205, z0 + 12],
-                [34, 68, 198], 1.0, 0.88, [12, 16, 44], { material: 'shoji', materialAlpha: 0.58 }
-            );
-            drawQuad3D(ctx, cam,
-                [xInR - 1.5, 16, z1 - 12], [xInR - 1.5, 16, z0 + 12],
-                [xInR - 1.5, 205, z0 + 12], [xInR - 1.5, 205, z1 - 12],
-                [34, 68, 198], 1.0, 0.88, [12, 16, 44], { material: 'shoji', materialAlpha: 0.58 }
-            );
-            // 細かい格子桟ラインで青格子を強調
-            for (let g = 1; g <= 4; g++) {
-                const gy = 16 + g * 38;
-                drawLine3D(ctx, cam, [xInL + 2.5, gy, z0 + 12], [xInL + 2.5, gy, z1 - 12], [10, 14, 34], 1.6, 0.82);
-                drawLine3D(ctx, cam, [xInR - 2.5, gy, z0 + 12], [xInR - 2.5, gy, z1 - 12], [10, 14, 34], 1.6, 0.82);
-            }
+                const isRedTile = ((ix + iz) & 1) === 0;
+                const dxW = Math.min(Math.abs(mx + 0.5 - 1.0), 4 - Math.abs(mx + 0.5 - 1.0));
+                const dzW = Math.min(Math.abs(mz + 0.5 - 1.0), 4 - Math.abs(mz + 0.5 - 1.0));
+                const dWin = Math.hypot(dxW, dzW);
+                const winLight = clamp(1.58 - (dWin - 1.02) * 0.92, 0.20, 1.58);
 
-            // 上階の暖色に灯る障子窓（青格子との強烈な色彩対比！）
-            if (modPos(idx, 2) === 0) {
+                if (!isRedTile && winLight < 0.95) continue;
+
+                const x0 = ix * tile;
+                const x1 = x0 + tile;
+                const jitter = 0.88 + hashIdx(ix * 31 + iz * 17, 7) * 0.24;
+                const shade = winLight * jitter;
+
+                const baseRGB = isRedTile ? [104, 24, 30] : [20, 4, 6];
+                const strokeCol = isRedTile ? [12, 2, 4] : null;
                 drawQuad3D(ctx, cam,
-                    [xInL + 2, 214, z0 + 36], [xInL + 2, 214, z1 - 36],
-                    [xInL + 2, 256, z1 - 36], [xInL + 2, 256, z0 + 36],
-                    [252, 196, 98], 1.06, 0.92, [42, 24, 16], { material: 'shoji', materialAlpha: 0.5 }
-                );
-                drawQuad3D(ctx, cam,
-                    [xInR - 2, 214, z1 - 36], [xInR - 2, 214, z0 + 36],
-                    [xInR - 2, 256, z0 + 36], [xInR - 2, 256, z1 - 36],
-                    [252, 196, 98], 1.06, 0.92, [42, 24, 16], { material: 'shoji', materialAlpha: 0.5 }
+                    [x0, 0, z0], [x1, 0, z0],
+                    [x1, 0, z1], [x0, 0, z1],
+                    baseRGB, shade, 0.97, strokeCol,
+                    (isRedTile && useTex) ? { material: 'stone_tiles', materialAlpha: 0.16, materialScale: 1.4 } : undefined
                 );
             }
+        }
 
-            // 軒先に点々と燃えるような赤橙の街灯・提灯
-            if (modPos(idx, 2) === 1) {
-                drawStamp3D(ctx, cam, 'lantern_glow', xInL + 16, 132, zMid, 44, 44, { rgb: [255, 92, 34], alpha: 0.95 });
-                drawStamp3D(ctx, cam, 'lantern_glow', xInR - 16, 132, zMid, 44, 44, { rgb: [255, 92, 34], alpha: 0.95 });
-                // 路面にうっすら落ちる赤い提灯照り返し
-                drawQuad3D(ctx, cam, [-124, 1.5, z0 + 40], [-70, 1.5, z0 + 40], [-70, 1.5, z1 - 40], [-124, 1.5, z1 - 40], [235, 76, 36], 1, 0.14);
-                drawQuad3D(ctx, cam, [70, 1.5, z0 + 40], [124, 1.5, z0 + 40], [124, 1.5, z1 - 40], [70, 1.5, z1 - 40], [235, 76, 36], 1, 0.14);
+        // 2. 市松タイル全体の繊細な目地グリッド
+        const gridX0 = ixMin * tile;
+        const gridX1 = (ixMax + 1) * tile;
+        const gridZ0 = izMin * tile;
+        const gridZ1 = (izMax + 1) * tile;
+        for (let iz = izMin; iz <= izMax; iz++) {
+            const z = iz * tile;
+            drawLine3D(ctx, cam, [gridX0, 0.4, z], [gridX1, 0.4, z], [24, 5, 8], 1.0, 0.42);
+        }
+        for (let ix = ixMin; ix <= ixMax; ix++) {
+            const x = ix * tile;
+            drawLine3D(ctx, cam, [x, 0.4, gridZ0], [x, 0.4, gridZ1], [24, 5, 8], 1.0, 0.42);
+        }
+
+        // 3. 床に埋め込まれた2x2「八咫烏紋ステンドグラス窓」を奥から手前へ描画
+        const bzMin = Math.floor(izMin / 4) - 1;
+        const bzMax = Math.floor(izMax / 4) + 1;
+        const bxMin = Math.floor(ixMin / 4) - 1;
+        const bxMax = Math.floor(ixMax / 4) + 1;
+        for (let bz = bzMax; bz >= bzMin; bz--) {
+            const wz0 = bz * 4 * tile;
+            for (let bx = bxMin; bx <= bxMax; bx++) {
+                const wx0 = bx * 4 * tile;
+                drawChireidenFloorWindow3D(ctx, cam, wx0, wz0, tile * 2, tex);
             }
-        });
+        }
 
-        // 地下の雪・灰と青い怨霊パーティクル
-        drawWorldParticles(ctx, cam, t, { count: 42, vx: 8, vy: -32, vz: 0, sway: 22, size: 3.4, shape: 'diamond', glow: true, rgb: [195, 224, 255], rgb2: [120, 175, 255], alpha: 0.72 });
-        drawWorldParticles(ctx, cam, t + 1.4, { count: 16, vx: -6, vy: 28, vz: 0, sway: 16, size: 5.0, shape: 'circle', glow: true, rgb: [82, 218, 255], alpha: 0.75 });
+        // 4. 原作4面の上端空間：深い血紅の闇へ滑らかに溶け込む上部グラデーション
+        const topMist = ctx.createLinearGradient(0, 0, 0, H * 0.42);
+        if (topMist && typeof topMist.addColorStop === 'function') {
+            topMist.addColorStop(0, 'rgba(28, 2, 4, 0.98)');
+            topMist.addColorStop(0.42, 'rgba(30, 3, 5, 0.72)');
+            topMist.addColorStop(0.76, 'rgba(26, 2, 4, 0.22)');
+            topMist.addColorStop(1, 'rgba(26, 2, 4, 0)');
+        }
+        ctx.fillStyle = topMist;
+        ctx.fillRect(0, 0, W, H * 0.42);
+
+        // 5. 微かに漂う淡紅の光塵パーティクル（原作の静謐な地下空間演出）
+        drawWorldParticles(ctx, cam, t, {
+            count: 14,
+            vx: 5,
+            vy: 14,
+            vz: 0,
+            sway: 10,
+            size: 2.8,
+            shape: 'circle',
+            glow: true,
+            rgb: [255, 196, 182],
+            rgb2: [248, 126, 152],
+            alpha: 0.36
+        });
     }
 
     // ── 4. mantle (地霊殿 6面: 灼熱地獄跡・核融合炉の人工太陽と回転プラズマリング) ──
@@ -981,7 +1332,8 @@
 
     Core.registerRenderer('youkai_mountain', drawYoukaiMountain);
     Core.registerRenderer('moriya_shrine', drawMoriyaShrine);
-    Core.registerRenderer('old_hell', drawOldHell);
+    Core.registerRenderer('chireiden', drawChireiden);
+    Core.registerRenderer('old_hell', drawChireiden); // 旧ID互換エイリアス
     Core.registerRenderer('mantle', drawMantle);
     Core.registerRenderer('haru_no_minato', drawHaruNoMinato);
     Core.registerRenderer('sky_ruin', drawSkyRuin);

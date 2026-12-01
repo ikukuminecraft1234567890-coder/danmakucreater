@@ -17,7 +17,7 @@
         { id: 'fake_moon', label: '偽の月風' },
         { id: 'youkai_mountain', label: '妖怪の山風' },
         { id: 'moriya_shrine', label: '守矢神社風' },
-        { id: 'old_hell', label: '旧地獄風' },
+        { id: 'chireiden', label: '地霊殿風' },
         { id: 'mantle', label: 'マントル風' },
         { id: 'haru_no_minato', label: '春の湊に風' },
         { id: 'sky_ruin', label: 'スカイルーイン風' },
@@ -40,6 +40,7 @@
     for (let i = 0; i < BG3D_PRESETS.length; i++) {
         BG3D_PRESET_MAP[BG3D_PRESETS[i].id] = BG3D_PRESETS[i].label;
     }
+    BG3D_PRESET_MAP['old_hell'] = '地霊殿風';
 
     function getBg3dPresetLabel(id) {
         return BG3D_PRESET_MAP[id] || BG3D_PRESETS[0].label;

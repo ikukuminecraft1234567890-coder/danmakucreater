@@ -484,8 +484,11 @@
             }
         };
         const PLAYER_SHIP_ORDER = ['normal', 'missile', 'slash', 'snake', 'knife', 'wave', 'idol', 'butterfly'];
+        const PLAYER_SHIP_ID_MAP = {};
+        PLAYER_SHIP_ORDER.forEach((id, idx) => { PLAYER_SHIP_ID_MAP[id] = idx + 1; });
         window.PLAYER_SHIPS = PLAYER_SHIPS;
         window.PLAYER_SHIP_ORDER = PLAYER_SHIP_ORDER;
+        window.PLAYER_SHIP_ID_MAP = PLAYER_SHIP_ID_MAP;
 
         window.selectedShipType = 'normal';
         try {
@@ -513,6 +516,12 @@
             return PLAYER_SHIPS[ship] ? ship : 'normal';
         }
         window.getPlayerShipType = getPlayerShipType;
+
+        function getPlayerShotTypeId(shipId) {
+            const id = shipId || getPlayerShipType();
+            return PLAYER_SHIP_ID_MAP[id] || 1;
+        }
+        window.getPlayerShotTypeId = getPlayerShotTypeId;
 
         function getPlayerShipSpec(shipId) {
             const id = shipId || getPlayerShipType();

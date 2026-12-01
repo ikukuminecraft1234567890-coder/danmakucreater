@@ -327,6 +327,10 @@ tween("変数名", 開始値, 終了値, モード, 時間/ステップ, イー�
   dist        : 自機（ターゲット）との直線距離
   tx, ty      : 自機（ターゲット）の現在座標
   ex, ey      : 発射元（ボス）の現在座標
+  shottype    : 自機の機体番号（1〜8。`shotType` でも参照可。例: `if (shottype == 1) { ... }`）
+                1: ノーマル型 (normal) / 2: ミサイル型 (missile) / 3: 斬撃型 (slash) / 4: 蛇型 (snake)
+                5: スローイングナイフ型 (knife) / 6: 波動弾型 (wave) / 7: 偶像型 (idol) / 8: 蝶型 (butterfly)
+  shipType    : 自機の機体ID文字列（`"normal"`, `"missile"`, `"slash"`, `"snake"`, `"knife"`, `"wave"`, `"idol"`, `"butterfly"`。`shottypeName` でも参照可）
 
 【弾専用の変数（bulletScript内）】
   color       : 弾のカラーコード（例: "#ff3344"）

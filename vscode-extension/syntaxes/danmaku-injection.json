@@ -14,7 +14,7 @@
     },
     {
       "name": "variable.language.danmaku",
-      "match": "\\b(angle|speed|x_offset|y_offset|x|y|second|frame|cardSecond|cardFrame|spriteAngle|targetX|targetY|emitter_x|emitter_y|bulletType|color|radius|hitRadius|spread|count|duration|growTime|keepTime|shrinkTime|laserWidth|warningTime|activeTime|effect|delay|turnSpeed)\\b"
+      "match": "\\b(angle|speed|x_offset|y_offset|x|y|second|frame|cardSecond|cardFrame|spriteAngle|targetX|targetY|emitter_x|emitter_y|bulletType|color|radius|hitRadius|spread|count|duration|growTime|keepTime|shrinkTime|laserWidth|warningTime|activeTime|effect|delay|turnSpeed|shottype|shotType|shipType|shottypeName)\\b"
     },
     {
       "name": "constant.language.bulletimage.danmaku",

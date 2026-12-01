@@ -438,10 +438,10 @@ spriteAngle += muki * 2
 },{
     difficulty: "NORMAL",
     name: "風神符「キューカンバードミナンス」",
-    desc: "ヒント：文は無敵だぞ！当たるとショットが無駄になる",
+    desc: "",
     bg: "youkai_mountain",
     bossMode: "double",
-    hp2: 600000000000000000000,
+    hp2: 2000,
     x_offset2: 115,
     y_offset2: 100,
     hp: 1500,
@@ -504,6 +504,409 @@ y += s
 spriteAuto = 1
 toFront()
     `
+},{
+    difficulty: "NORMAL",
+    name: "柱祝「グレイソーオンバシラ」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "moriya_shrine",
+    bossMode: "double",
+    hp2: 2000,
+    x_offset2: 0,
+    y_offset2: 0,
+    hp: 2000,
+    duration: 50,
+    maxMisses: 2,
+    x_offset: -115,
+    y_offset: 0,
+    despawnTime: 10,
+    emitterScript: `
+moveTo(384,400)
+cx = 384
+cy = 400
+R = 300
+while (true) {
+    rot = rand(0, 360)
+    for (let m = 0; m < 5; m++) {
+        a1 = -90 + rot + 144 * m
+        a2 = -90 + rot + 144 * (m + 1)
+        ax = cx + R * cos(a1)
+        ay = cy + R * sin(a1)
+        bx = cx + R * cos(a2)
+        by = cy + R * sin(a2)
+        for (let k = 0; k < 12; k++) {
+            for (let j = 0; j < 3; j++) {
+                n = k * 3 + j
+                bullet({ "type": "normal", "image": "bluenormal", "speed": 0, "angle": frame * 9 + j * 3, "radius": 12, "hitRadius": 4, "isAbsolute": true, "x": ax + (bx - ax) * n / 36, "y": ay + (by - ay) * n / 36, "color": "#66ccff", "destroyResist": true, "kind": 1 })
+            }
+            playSound("shot")
+            wf(1)
+        }
+    }
+    wf(300)
+}
+    `,
+    bulletScript: `
+if (touchColor == #ff3333) {
+    once {
+        wf(30)
+        tween("speed", 0, 200, "seconds", 1)
+        wait(9999)
+    }
+}
+if (frame==60000..90000) {
+    once {
+        tween("speed", 0, 200, "seconds", 1)
+        imageTo("blueknife")
+        radius = 20
+        aimAtTarget()
+        spriteAngle = angle
+        wait(9999)
+    }
+}
+    `,
+    magicCircleScript: ``,
+    emitterScript2: `
+while (true) {
+    for (let i = 0; i < 3; i++) {
+        wf(90)
+        aimAtTarget()
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "radius": 15, "destroyResist": true, "blend": "lighter", "multf": 0 })
+        wf(30)
+        tween("ex", ex, 384 + random(-100,100), "frames", 30, "easeOut")
+        tween("ey", ey, 250 + random(-100,100), "frames", 30, "easeOut")
+    }
+    wf(120)
+    for (let i = 0; i < 10; i++) {
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "angle": 90 + random(-15,15), "radius": 15, "isAbsolute": true, "x": 384 + random(-350,350), "y": random(-200,0), "destroyResist": true, "blend": "lighter", "multf": 0 })
+        wf(6)
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "angle": 0 + random(-15,15), "radius": 15, "isAbsolute": true, "x": random(-200,0), "y": 350 + random(-350,350), "destroyResist": true, "blend": "lighter", "multf": 0 })
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "angle": 180 + random(-15,15), "radius": 15, "isAbsolute": true, "x": 760 + random(0,200), "y": 350 + random(-350,350), "destroyResist": true, "blend": "lighter", "multf": 0 })
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "angle": 0 + random(-15,15), "radius": 15, "isAbsolute": true, "x": random(-200,0), "y": 350 + random(-350,350), "destroyResist": true, "blend": "lighter", "multf": 0 })
+        bullet({ "type": "normal", "image": "redsimple", "speed": 0, "angle": 180 + random(-15,15), "radius": 15, "isAbsolute": true, "x": 760 + random(0,200), "y": 350 + random(-350,350), "destroyResist": true, "blend": "lighter", "multf": 0 })
+    }
+    wf(150)
+}
+    `,
+    bulletScript2: `
+once {
+    tween("multf", 0, 20, "frames", 40)
+    playSound("laser")
+    wf(40)
+    speed = 700
+}
+    `,
+    magicCircleScript2: ``
+},{
+    difficulty: "HARD",
+    name: "無意識「スーパーイド」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "chireiden",
+    bossMode: "double",
+    hp2: 2000,
+    x_offset2: 115,
+    y_offset2: 0,
+    hp: 2000,
+    duration: 150,
+    maxMisses: 2,
+    x_offset: -115,
+    y_offset: 0,
+    despawnTime: 5,
+    emitterScript: `
+while (true) {
+    wf(60)
+    tween("ex", ex, 384 + random(-334,334), "frames", 20, "easeOut")
+    tween("ey", ey, 224 + random(-200,200), "frames", 20, "easeOut")
+    for (let i = 0; i < 10; i++) {
+        wf(20)
+        bullet({ "type": "normal", "image": "redheart", "angle": -frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": 1 })
+        bullet({ "type": "normal", "image": "pinkheart", "angle": frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": -1 })
+    }
+    wf(260)
+    wf(60)
+    tween("ex", ex, 384 + random(-334,334), "frames", 20, "easeOut")
+    tween("ey", ey, 672 + random(-200,200), "frames", 20, "easeOut")
+    for (let i = 0; i < 10; i++) {
+        wf(20)
+        bullet({ "type": "normal", "image": "redheart", "angle": -frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": 1 })
+        bullet({ "type": "normal", "image": "pinkheart", "angle": frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": -1 })
+    }
+    wf(260)
+}
+    `,
+    bulletScript: `
+if (frame == 0..220) {
+    angle += muki * 0.5
+    spriteAngle = angle
+}
+    `,
+    magicCircleScript: ``,
+    emitterScript2: `
+while (true) {
+    wf(60)
+    tween("ex", ex, 384 + random(-100,100), "frames", 20, "easeOut")
+    tween("ey", ey, 448 + random(-100,100), "frames", 20, "easeOut")
+    for (let i = 0; i < 10; i++) {
+        wf(20)
+    }
+    wf(60)
+    for (let i = 0; i < 10; i++) {
+        wf(20)
+        bullet({ "type": "normal", "image": "yellowheart", "angle": -frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": 1 })
+        bullet({ "type": "normal", "image": "blueheart", "angle": frame * 0.2, "radius": 20, "hitRadius": 10, "way": 12, "muki": -1 })
+    }
+}
+    `,
+    bulletScript2: `
+once {
+    advance(600)
+    wf(1)
+    angle += 180
+    angle += muki * -40
+}
+if (frame == 0..190) {
+    angle += muki * 0.45
+    spriteAngle = angle
+}
+if (frame == 200..200) {
+    y = -9999
+}
+    `,
+    magicCircleScript2: ``
+},{
+    difficulty: "NORMAL",
+    name: "想起「千変化の虚構」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "chireiden",
+    hp: 1500,
+    duration: 20,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 0,
+    despawnTime: 1.5,
+    emitterScript: `
+if (shottype == 1) {
+    once {
+        enemyHp = 1000
+        ey = 250
+    }
+    while (true) {
+        bullet({ "type": "normal", "image": "player_normal", "speed": 500 + random(-100,100), "angle": random(0,360), "radius": 12, "hitRadius": 3, "x": random(-150,150), "y": random(-150,150), "way": 36 })
+        wf(15)
+        playSound("shot")
+    }
+}
+if (shottype == 2) {
+    once {
+        enemyHp = 200
+        ey = 300
+    }
+}
+while (true) {
+    if (shottype == 2) {
+        aimAtTarget()
+        bullet({ "type": "life", "image": "tyoudan", "speed": 110, "angle": angle + 180, "radius": 25, "hitRadius": 20, "x": , "y": , "color": "#3388ff", "way": 72, "distance": 270, "health": 100 })
+        bullet({ "type": "life", "image": "player_missile", "speed": 100, "radius": 12, "hitRadius": 3, "x": , "y": , "way": 36, "distance": 90, "health": 100 })
+        wf(180)
+        playSound("shot")
+    }
+}
+while (true) {
+    if (shottype == 2) {
+        bullet({ "type": "normal", "image": "yellowgun", "speed": 300, "angle": random(0,360), "radius": 30, "hitRadius": 20, "x": , "y": , "way": 9 })
+        bullet({ "type": "normal", "image": "yellowgun", "speed": 500, "angle": random(0,360), "radius": 30, "hitRadius": 20, "x": , "y": , "way": 5 })
+        wf(9)
+        playSound("shot")
+    }
+}
+if (shottype == 3) {
+    once {
+        enemyHp = 2000
+        ey = 448
+    }
+    while (true) {
+        wf(30)
+        playSound("shot")
+        bullet({ "type": "trail", "speed": 300, "angle": 0 + random(-10,10), "radius": 9, "hitRadius": 3, "color": "#33ffff", "way": 9, "distance": 10, "distanceType": "step", "growTime": 0.05, "keepTime": 0.01, "shrinkTime": 0.4, "round": true })
+        bullet({ "type": "trail", "speed": 300, "angle": 180 + random(-10,10), "radius": 9, "hitRadius": 3, "color": "#33ffff", "way": 9, "distance": 10, "distanceType": "step", "growTime": 0.05, "keepTime": 0.01, "shrinkTime": 0.4, "round": true })
+    }
+}
+if (shottype == 4) {
+    once {
+        enemyHp = 800
+        ey = 300
+    }
+    while (true) {
+        wf(30)
+        playSound("shot")
+        bullet({ "type": "trail", "speed": 300, "angle": -90 + random(-40,40), "radius": 9, "hitRadius": 3, "color": "#00aa00", "way": 9, "distance": 180, "growTime": 0.04, "keepTime": 0.01, "shrinkTime": 0.6, "round": true })
+        tween("ex", ex, 384 + random(-200,200), "frames", 10, "easeOut")
+        tween("ey", ey, 300 + random(-200,200), "frames", 10, "easeOut")
+    }
+}
+if (shottype == 5) {
+    once {
+        enemyHp = 1000
+    }
+    while (true) {
+        if (cardSecond == 0..14) {
+            wf(30)
+            bullet({ "type": "normal", "image": "player_knife", "speed": 300, "angle": random(0,360), "radius": 20, "hitRadius": 10, "way": 18 })
+            playSound("shot")
+            tween("ex", ex, 768 -50, "frames", 10, "easeOut")
+            tween("ey", ey, 448, "frames", 10, "easeOut")
+            wf(30)
+            bullet({ "type": "normal", "image": "player_knife", "speed": 300, "angle": random(0,360), "radius": 20, "hitRadius": 10, "way": 18 })
+            playSound("shot")
+            tween("ex", ex, 384, "frames", 10, "easeOut")
+            tween("ey", ey, 800, "frames", 10, "easeOut")
+            wf(30)
+            bullet({ "type": "normal", "image": "player_knife", "speed": 300, "angle": random(0,360), "radius": 20, "hitRadius": 10, "way": 18 })
+            playSound("shot")
+            tween("ex", ex, 0 + 50, "frames", 10, "easeOut")
+            tween("ey", ey, 448, "frames", 10, "easeOut")
+            wf(30)
+            bullet({ "type": "normal", "image": "player_knife", "speed": 300, "angle": random(0,360), "radius": 20, "hitRadius": 10, "way": 18 })
+            playSound("shot")
+            tween("ex", ex, 384, "frames", 10, "easeOut")
+            tween("ey", ey, 50, "frames", 10, "easeOut")
+        }
+        if (cardSecond == 16..9999) {
+            bullet({ "type": "normal", "image": "player_knife", "speed": 700 + random(-300,300), "angle": random(0,360), "radius": 20, "hitRadius": 10, "way": 18 })
+            playSound("shot")
+        }
+    }
+}
+if (shottype == 6) {
+    once {
+        enemyHp = 600
+        ey = 300
+    }
+    while (true) {
+        for (let i = 0; i < 5; i++) {
+            wf(30)
+            aimAtTarget()
+            playSound("shot")
+            bullet({ "type": "life", "image": "bluenormal", "speed": 300, "radius": 20, "hitRadius": 10, "color": "#3388ff", "way": 9, "distance": 30, "distanceType": "step", "blend": "lighter", "health": 50 })
+        }
+        tween("ex", ex, 384 + random(-200,200), "frames", 10, "easeOut")
+        tween("ey", ey, 300 + random(-50,50), "frames", 10, "easeOut")
+    }
+}
+if (shottype == 7) {
+    once {
+        enemyHp = 1500
+        ey = 300
+    }
+    while (true) {
+        playSound("shot")
+        bullet({ "type": "life", "image": "haniwa", "speed": 300, "angle": -90 + random(-30,30), "radius": 40, "hitRadius": 30, "way": 12, "distance": 220, "health": 100 })
+        wf(30)
+        playSound("shot")
+        g = 76.8 / 2
+        for (let i = 0; i < 10; i++) {
+            bullet({ "type": "life", "image": "haniwa", "speed": 300, "angle": 90, "radius": 40, "hitRadius": 30, "isAbsolute": true, "x": g, "y": 10, "health": 100, "sss": 1 })
+            g += 76.8
+        }
+        wf(105)
+    }
+}
+if (shottype == 8) {
+    once {
+        enemyHp = 350
+        ey = 250
+    }
+    while (true) {
+        wf(60)
+        l = 80
+        angle = random(0,360)
+        for (let i = 0; i < 4; i++) {
+            wf(15)
+            l -= 10
+            playSound("shot")
+            sak = 0
+            angle += 5
+            for (let j = 0; j < 5; j++) {
+                bullet({ "type": "normal", "image": "tyoudan", "radius": 26, "hitRadius": 10, "color": "#3388ff", "way": 36, "muki": 0 })
+                sak += 100
+            }
+        }
+        wf(60)
+        l = 80
+        angle = random(0,360)
+        for (let i = 0; i < 2; i++) {
+            wf(30)
+            playSound("shot")
+            sak = 0
+            angle = random(0,360)
+            for (let j = 0; j < 5; j++) {
+                bullet({ "type": "normal", "image": "tyoudan", "radius": 26, "hitRadius": 10, "color": "", "way": 24, "muki": 1 })
+                sak += 100
+            }
+            wf(30)
+            playSound("shot")
+            sak = 0
+            angle = random(0,360)
+            for (let j = 0; j < 5; j++) {
+                bullet({ "type": "normal", "image": "tyoudan", "radius": 26, "hitRadius": 10, "color": "", "way": 24, "muki": -1 })
+                sak += 100
+            }
+        }
+        wf(60)
+    }
+}
+    `,
+    bulletScript: `
+if (shottype == 3) {
+    if (isBounced) {
+        once {
+            bounce()
+            speed = 500
+        }
+    }
+}
+if (shottype == 4) {
+    if (isBounced) {
+        once {
+            angle = 90
+            speed = 800
+        }
+    }
+}
+if (shottype == 6) {
+    once {
+        speed += random(-50,50)
+    }
+    if (frame == 0..120) {
+        homing(90)
+    }
+}
+if (shottype == 7) {
+    once {
+        if (sss != 1) {
+            advance(100)
+        }
+    }
+    if (isTouchEdge) {
+        playSound("shot")
+        for (let i = 0; i < 10; i++) {
+            bullet({ "type": "normal", "image": "orangediamond", "speed": 200 + random(-50,50), "angle": random(0,360), "radius": 12, "hitRadius": 5, "blend": "lighter" })
+        }
+        y = -9999
+    }
+}
+if (shottype == 8) {
+    if (frame == l..l) {
+        once {
+            tween("speed", speed, speed + sak, "frames", 30)
+        }
+    }
+    if (frame == 0..l) {
+        angle += muki
+        spriteAngle = angle
+    }
+}
+    `,
+    magicCircleScript: ``
 }
 ];
 

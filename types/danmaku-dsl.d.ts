@@ -318,3 +318,11 @@ declare let spriteAngle: number;
 declare let blend: BlendMode | string;
 /** 加算合成フラグ */
 declare let additive: boolean;
+/** 自機の機体番号 (1:normal, 2:missile, 3:slash, 4:snake, 5:knife, 6:wave, 7:idol, 8:butterfly) */
+declare const shottype: number;
+/** 自機の機体番号 (shottype のエイリアス) */
+declare const shotType: number;
+/** 自機の機体ID文字列 ('normal' | 'missile' | 'slash' | 'snake' | 'knife' | 'wave' | 'idol' | 'butterfly') */
+declare const shipType: string;
+/** 自機の機体ID文字列 (shipType のエイリアス) */
+declare const shottypeName: string;

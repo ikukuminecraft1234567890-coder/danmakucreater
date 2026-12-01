@@ -220,6 +220,16 @@ function stepEmitter(c, state, attacker, target, dt) {
             // プレイヤーの絶対座標（常にプレイヤー側、Y軸は画面下が0の論理座標）
             state.variables.player_x = player.x;
             state.variables.player_y = canvas.height - player.y;
+            const _curShipName = (typeof getPlayerShipType === 'function')
+                ? getPlayerShipType()
+                : ((typeof player !== 'undefined' && player && player.shipType) ? player.shipType : (window.selectedShipType || 'normal'));
+            const _curShotType = (typeof getPlayerShotTypeId === 'function')
+                ? getPlayerShotTypeId(_curShipName)
+                : 1;
+            state.variables.shottype = _curShotType;
+            state.variables.shotType = _curShotType;
+            state.variables.shipType = _curShipName;
+            state.variables.shottypeName = _curShipName;
             const selfBossUnit = isBoss2 ? (typeof cpu2 !== 'undefined' ? cpu2 : null) : (typeof cpu !== 'undefined' ? cpu : null);
             const partnerBossUnit = isBoss2 ? (typeof cpu !== 'undefined' ? cpu : null) : (typeof cpu2 !== 'undefined' && cpu2 && cpu2.active ? cpu2 : null);
             state.variables.enemyHp = selfBossUnit ? selfBossUnit.hp : 0;
@@ -1724,6 +1734,12 @@ function stepEmitter(c, state, attacker, target, dt) {
         }
 
         function initBulletState(script, initialSpeed, initialAngle, attacker, target, compiledFn) {
+            const _initBulletShipName = (typeof getPlayerShipType === 'function')
+                ? getPlayerShipType()
+                : ((typeof player !== 'undefined' && player && player.shipType) ? player.shipType : (window.selectedShipType || 'normal'));
+            const _initBulletShotType = (typeof getPlayerShotTypeId === 'function')
+                ? getPlayerShotTypeId(_initBulletShipName)
+                : 1;
 
             let variables = {
                 speed: initialSpeed,
@@ -1734,6 +1750,10 @@ function stepEmitter(c, state, attacker, target, dt) {
                 frame: 0,
                 cardSecond: 0,
                 cardFrame: 0,
+                shottype: _initBulletShotType,
+                shotType: _initBulletShotType,
+                shipType: _initBulletShipName,
+                shottypeName: _initBulletShipName,
                 isBounced: 0,
                 isTouchWall: 0,
                 touchingWall: 0,
@@ -1924,6 +1944,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 const b = bullets[i];
                 if (!b) continue;
                 b.pendingTouchBullet = null;
+                b.pendingTouchColors = null;
                 if (canTouchOtherBullet(b)) {
                     b._cachedRadius = getBulletTouchRadius(b);
                     candidates.push(b);
@@ -1983,6 +2004,8 @@ function stepEmitter(c, state, attacker, target, dt) {
                             if (dx * dx + dy * dy <= rr * rr) {
                                 if (!a.pendingTouchBullet) a.pendingTouchBullet = b;
                                 if (!b.pendingTouchBullet) b.pendingTouchBullet = a;
+                                (a.pendingTouchColors || (a.pendingTouchColors = [])).push(String(b.color || '').trim().toLowerCase());
+                                (b.pendingTouchColors || (b.pendingTouchColors = [])).push(String(a.color || '').trim().toLowerCase());
                             }
                         }
                     }
@@ -2211,6 +2234,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 state.variables.isTouchBullet = bulletTouchTrigger;
                 state.variables.touchingBullet = bulletTouching ? 1 : 0;
                 state.variables.touchColor = touchingBullet ? (touchingBullet.color || '') : '';
+                state.variables.touchColors = b.pendingTouchColors || null;
                 state.variables.touchX = touchingBullet ? touchingBullet.x : 0;
                 state.variables.touchY = touchingBullet ? (isPlayerSide ? (canvas.height - touchingBullet.y) : touchingBullet.y) : 0;
                 b.wasTouchingBullet = bulletTouching;
@@ -2284,6 +2308,16 @@ function stepEmitter(c, state, attacker, target, dt) {
             }
             state.variables.tx = target.x;
             state.variables.ty = isPlayerSide ? (canvas.height - target.y) : target.y;
+            const _curBulletShipName = (typeof getPlayerShipType === 'function')
+                ? getPlayerShipType()
+                : ((typeof player !== 'undefined' && player && player.shipType) ? player.shipType : (window.selectedShipType || 'normal'));
+            const _curBulletShotType = (typeof getPlayerShotTypeId === 'function')
+                ? getPlayerShotTypeId(_curBulletShipName)
+                : 1;
+            state.variables.shottype = _curBulletShotType;
+            state.variables.shotType = _curBulletShotType;
+            state.variables.shipType = _curBulletShipName;
+            state.variables.shottypeName = _curBulletShipName;
             const isBulletBoss2 = !isPlayerSide && ((state.bossOwner === 'CPU2') || (typeof cpu2 !== 'undefined' && attacker === cpu2) || (b.sharedEmitterState && b.sharedEmitterState.bossOwner === 'CPU2'));
             const selfBulletBoss = isBulletBoss2 ? (typeof cpu2 !== 'undefined' ? cpu2 : null) : (typeof cpu !== 'undefined' ? cpu : null);
             const partnerBulletBoss = isBulletBoss2 ? (typeof cpu !== 'undefined' ? cpu : null) : (typeof cpu2 !== 'undefined' && cpu2 && cpu2.active ? cpu2 : null);

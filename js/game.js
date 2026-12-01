@@ -9166,7 +9166,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             'enemyHp', 'enemyMaxHp', 'boss1Hp', 'boss1MaxHp', 'boss2Hp', 'boss2MaxHp',
             'partnerHp', 'partnerAlive', 'ex1', 'ey1', 'exy1', 'ex2', 'ey2', 'exy2',
             'boss1_x', 'boss1_y', 'boss2_x', 'boss2_y', 'partner_x', 'partner_y', 'partner_xy',
-            'player_x', 'player_y', 'health', 'destroyResist', 'isDestroyed', 'i'
+            'player_x', 'player_y', 'shottype', 'shotType', 'shipType', 'shottypeName',
+            'health', 'destroyResist', 'isDestroyed', 'i'
         ]);
 
         function resetCardSharedVars() {
@@ -9383,6 +9384,18 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     let leftExpr = toStringOperandExpr(leftRaw);
                     let rightExpr = toStringOperandExpr(rightRaw);
 
+                    if (leftRaw === 'touchColor' || rightRaw === 'touchColor') {
+                        // 触れている弾が複数ある場合は、いずれかの色が一致すればtrue
+                        const otherExpr = (leftRaw === 'touchColor') ? rightExpr : leftExpr;
+                        const eqOp = (m[2] === '==');
+                        stringResultFn = new Function('__v',
+                            'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
+                            'let other = String(' + otherExpr + ').trim().toLowerCase();' +
+                            'let list = (Array.isArray(__v.touchColors) && __v.touchColors.length) ? __v.touchColors : [String(__v.touchColor || "").trim().toLowerCase()];' +
+                            'let any = list.indexOf(other) !== -1;' +
+                            'return ' + (eqOp ? 'any' : '!any') + ';'
+                        );
+                    } else
                     stringResultFn = new Function('__v',
                         'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
                         'let left = ' + leftExpr + ';' +
@@ -9511,7 +9524,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 'x_offset', 'y_offset', 'isBounced', 'isTouchWall', 'touchingWall',
                 'isTouchBullet', 'touchingBullet', 'touchColor', 'touchX', 'touchY',
                 'warningTime', 'activeTime', 'laserStartTime', 'laserWidth', 'color', 'bulletType',
-                'multf', 'multlr', 'hitmultf', 'hitmultlr', 'asba', 'aslr'
+                'multf', 'multlr', 'hitmultf', 'hitmultlr', 'asba', 'aslr',
+                'shottype', 'shotType', 'shipType', 'shottypeName'
             ]);
             let copiedCount = 0;
             Object.keys(emitterState.variables).forEach(name => {
@@ -9893,6 +9907,12 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             const isBoss2Attacker = (typeof cpu2 !== 'undefined' && attacker === cpu2) || (attacker && attacker.bossOwner === 'CPU2') || (attacker && attacker.bossKey === 'CPU2');
             const selfBoss = isBoss2Attacker ? (typeof cpu2 !== 'undefined' ? cpu2 : null) : (typeof cpu !== 'undefined' ? cpu : null);
             const partnerBoss = isBoss2Attacker ? (typeof cpu !== 'undefined' ? cpu : null) : (typeof cpu2 !== 'undefined' && cpu2 && cpu2.active ? cpu2 : null);
+            const _initShipName = (typeof getPlayerShipType === 'function')
+                ? getPlayerShipType()
+                : ((typeof player !== 'undefined' && player && player.shipType) ? player.shipType : (window.selectedShipType || 'normal'));
+            const _initShotType = (typeof getPlayerShotTypeId === 'function')
+                ? getPlayerShotTypeId(_initShipName)
+                : 1;
             let variables = {
                 angle: 0,
                 speed: 200,
@@ -9902,6 +9922,10 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 frame: 0,
                 cardSecond: 0,
                 cardFrame: 0,
+                shottype: _initShotType,
+                shotType: _initShotType,
+                shipType: _initShipName,
+                shottypeName: _initShipName,
                 enemyHp: selfBoss ? selfBoss.hp : 0,
                 enemyMaxHp: selfBoss ? selfBoss.maxHp : 0,
                 boss1Hp: (typeof cpu !== 'undefined' && cpu) ? cpu.hp : 0,

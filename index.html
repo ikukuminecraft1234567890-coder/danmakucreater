@@ -85,6 +85,8 @@
                         <option value="ty">ターゲットのY座標 (ty)</option>
                         <option value="player_x">プレイヤーのX座標 (player_x)</option>
                         <option value="player_y">プレイヤーのY座標 (player_y)</option>
+                        <option value="shottype">自機の機体番号 1〜8 (shottype)</option>
+                        <option value="shipType">自機の機体ID文字列 (shipType: normal, missile 等)</option>
                         <option value="enemyHp">敵の現在HP (enemyHp)</option>
                         <option value="enemyMaxHp">敵の最大HP (enemyMaxHp)</option>
                         <option value="health">耐久弾のHP (health)</option>
@@ -141,6 +143,7 @@
                         <option value="12">レーザー標準太さ 12</option>
                         <option value="24">レーザー太め 24</option>
                         <option value="dist < 150">dist < 150</option>
+                        <option value="shottype == 1">機体がノーマル型なら (shottype == 1)</option>
                         <option value="color == #33ffff">color == #33ffff</option>
                         <option value="color != #33ffff">color != #33ffff</option>
                         <option value="touchingWall">touchingWall</option>
@@ -557,6 +560,8 @@ x, y           // 現在のX, Y座標
 xy             // 現在のX, Y座標ペア (例: xy = "100,200" で一括同期)
 tx, ty         // ターゲット(相手)のX, Y座標
 player_x, player_y // プレイヤーの座標(絶対座標)
+shottype       // 自機の機体番号 (1:ノーマル, 2:ミサイル, 3:斬撃, 4:蛇, 5:ナイフ, 6:波動弾, 7:偶像, 8:蝶) ※shotType も可
+shipType       // 自機の機体ID文字列 ("normal", "missile", "slash", "snake", "knife", "wave", "idol", "butterfly") ※shottypeName も可
 enemyHp        // 敵ボスの現在HP (直接代入・加減算でボスHPを変更可能)
 enemyMaxHp     // 敵ボスの最大HP (デフォルト: 1000)
 health, hp     // 耐久弾の残りHP
