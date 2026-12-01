@@ -7819,8 +7819,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     const centerY = canvas.height / 2;
 
                     // 背景の帯状の半透明パネル（レイアウト拡張）
-                    let panelH = 290;
-                    let panelY = centerY - 110;
+                    let panelH = 322;
+                    let panelY = centerY - 122;
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
                     ctx.fillRect(0, panelY, PLAY_WIDTH, panelH);
 
@@ -7835,23 +7835,23 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     ctx.stroke();
 
                     // ラベル ("SPELL CARD" / "BOSS")
-                    let gradText = ctx.createLinearGradient(0, centerY - 85, 0, centerY + 10);
+                    let gradText = ctx.createLinearGradient(0, centerY - 99, 0, centerY - 4);
                     gradText.addColorStop(0, '#ffe066');
                     gradText.addColorStop(0.5, '#f5b041');
                     gradText.addColorStop(1, '#d35400');
                     
                     ctx.fillStyle = 'rgba(0,0,0,0.85)';
                     ctx.font = "italic bold 30px sans-serif";
-                    ctx.fillText(clearLabel, PLAY_WIDTH / 2 + 2, centerY - 68 + 2);
+                    ctx.fillText(clearLabel, PLAY_WIDTH / 2 + 2, centerY - 82 + 2);
                     ctx.fillStyle = gradText;
-                    ctx.fillText(clearLabel, PLAY_WIDTH / 2, centerY - 68);
+                    ctx.fillText(clearLabel, PLAY_WIDTH / 2, centerY - 82);
 
                     // 「CLEAR!」
                     ctx.fillStyle = 'rgba(0,0,0,0.85)';
                     ctx.font = "italic bold 52px sans-serif";
-                    ctx.fillText('CLEAR!', PLAY_WIDTH / 2 + 3, centerY - 20 + 3);
+                    ctx.fillText('CLEAR!', PLAY_WIDTH / 2 + 3, centerY - 34 + 3);
                     ctx.fillStyle = gradText;
-                    ctx.fillText('CLEAR!', PLAY_WIDTH / 2, centerY - 20);
+                    ctx.fillText('CLEAR!', PLAY_WIDTH / 2, centerY - 34);
 
                     // クリアしたスペル名の描画
                     let spellName = clearEff.spellName || '';
@@ -7873,13 +7873,40 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         }
                         // 影
                         ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
-                        ctx.fillText(displaySpell, PLAY_WIDTH / 2 + 1.5, centerY + 28 + 1.5);
+                        ctx.fillText(displaySpell, PLAY_WIDTH / 2 + 1.5, centerY + 16 + 1.5);
                         // 本体文字（淡い水色〜白グラデーション）
-                        let gradSpell = ctx.createLinearGradient(0, centerY + 18, 0, centerY + 38);
+                        let gradSpell = ctx.createLinearGradient(0, centerY + 6, 0, centerY + 26);
                         gradSpell.addColorStop(0, '#ffffff');
                         gradSpell.addColorStop(1, '#d0f0ff');
                         ctx.fillStyle = gradSpell;
-                        ctx.fillText(displaySpell, PLAY_WIDTH / 2, centerY + 28);
+                        ctx.fillText(displaySpell, PLAY_WIDTH / 2, centerY + 16);
+                    }
+
+                    // 使用機体の表示
+                    let clearShipName = clearEff.shipName || '';
+                    let clearShipColor = clearEff.shipColor || '#88ddff';
+                    if (!clearShipName) {
+                        const fallbackShipSpec = typeof getPlayerShipSpec === 'function' ? getPlayerShipSpec() : null;
+                        clearShipName = fallbackShipSpec ? fallbackShipSpec.name : ((typeof getPlayerShipType === 'function') ? getPlayerShipType() : 'ノーマル型');
+                        if (fallbackShipSpec && fallbackShipSpec.color) clearShipColor = fallbackShipSpec.color;
+                    }
+                    if (clearShipName) {
+                        const shipLabel = '使用機体: ';
+                        ctx.font = 'bold 19px sans-serif';
+                        const labelW = ctx.measureText(shipLabel).width;
+                        const nameW = ctx.measureText(clearShipName).width;
+                        const totalW = labelW + nameW;
+                        const startX = (PLAY_WIDTH - totalW) / 2;
+                        const shipY = centerY + 52;
+                        ctx.save();
+                        ctx.textAlign = 'left';
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+                        ctx.fillText(shipLabel + clearShipName, startX + 1.5, shipY + 1.5);
+                        ctx.fillStyle = '#d8e6f2';
+                        ctx.fillText(shipLabel, startX, shipY);
+                        ctx.fillStyle = clearShipColor;
+                        ctx.fillText(clearShipName, startX + labelW, shipY);
+                        ctx.restore();
                     }
 
                     // ミス数 ＆ ボム数（使用数・残数）の表示
@@ -7890,9 +7917,9 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     let statsText = `Miss: ${missCount}    Bomb: ${bombCount} (残 ${remBombs})`;
                     ctx.font = 'bold 20px sans-serif';
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-                    ctx.fillText(statsText, PLAY_WIDTH / 2 + 1.5, centerY + 66 + 1.5);
+                    ctx.fillText(statsText, PLAY_WIDTH / 2 + 1.5, centerY + 84 + 1.5);
                     ctx.fillStyle = '#ffffff';
-                    ctx.fillText(statsText, PLAY_WIDTH / 2, centerY + 66);
+                    ctx.fillText(statsText, PLAY_WIDTH / 2, centerY + 84);
 
                     // ── ノーミス / ノーボム / NN 達成バッジ ──
                     let isNoMiss = missCount === 0;
@@ -7900,28 +7927,28 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     if (isNoMiss && isNoBomb) {
                         ctx.font = "italic bold 22px 'Trebuchet MS', sans-serif";
                         ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-                        ctx.fillText('★ NO MISS NO BOMB (NN)! ★', PLAY_WIDTH / 2 + 2, centerY + 100 + 2);
+                        ctx.fillText('★ NO MISS NO BOMB (NN)! ★', PLAY_WIDTH / 2 + 2, centerY + 118 + 2);
                         ctx.fillStyle = '#66ffff';
-                        ctx.fillText('★ NO MISS NO BOMB (NN)! ★', PLAY_WIDTH / 2, centerY + 100);
+                        ctx.fillText('★ NO MISS NO BOMB (NN)! ★', PLAY_WIDTH / 2, centerY + 118);
                     } else if (isNoMiss) {
                         ctx.font = "italic bold 22px 'Trebuchet MS', sans-serif";
                         ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-                        ctx.fillText('NO MISS!', PLAY_WIDTH / 2 + 2, centerY + 100 + 2);
+                        ctx.fillText('NO MISS!', PLAY_WIDTH / 2 + 2, centerY + 118 + 2);
                         ctx.fillStyle = '#66ffff';
-                        ctx.fillText('NO MISS!', PLAY_WIDTH / 2, centerY + 100);
+                        ctx.fillText('NO MISS!', PLAY_WIDTH / 2, centerY + 118);
                     } else if (isNoBomb) {
                         ctx.font = "italic bold 22px 'Trebuchet MS', sans-serif";
                         ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-                        ctx.fillText('NO BOMB!', PLAY_WIDTH / 2 + 2, centerY + 100 + 2);
+                        ctx.fillText('NO BOMB!', PLAY_WIDTH / 2 + 2, centerY + 118 + 2);
                         ctx.fillStyle = '#ffe066';
-                        ctx.fillText('NO BOMB!', PLAY_WIDTH / 2, centerY + 100);
+                        ctx.fillText('NO BOMB!', PLAY_WIDTH / 2, centerY + 118);
                     }
                     
                     // タップ数インジケーター（5回でエディタに戻る）
                     let tapCount = clearEff.tapCount || 0;
                     ctx.fillStyle = '#aaffaa';
                     ctx.font = 'bold 16px sans-serif';
-                    ctx.fillText('タップして戻る (' + tapCount + '/5)', PLAY_WIDTH / 2, centerY + 135);
+                    ctx.fillText('タップして戻る (' + tapCount + '/5)', PLAY_WIDTH / 2, centerY + 153);
                     
                     // ●の連打インジケーター
                     let dotSpacing = 22;
@@ -7929,7 +7956,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     for (let di = 0; di < 5; di++) {
                         ctx.globalAlpha = textAlpha;
                         ctx.beginPath();
-                        ctx.arc(dotStartX + di * dotSpacing, centerY + 160, 7, 0, Math.PI * 2);
+                        ctx.arc(dotStartX + di * dotSpacing, centerY + 178, 7, 0, Math.PI * 2);
                         ctx.fillStyle = di < tapCount ? '#ffe066' : 'rgba(255,255,255,0.25)';
                         ctx.fill();
                     }
@@ -8214,6 +8241,14 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             let bombCount = typeof window.spellBombCount === 'number' ? window.spellBombCount : 0;
             let remBombs = (typeof player !== 'undefined' && typeof player.bombs === 'number') ? player.bombs : 0;
             let maxBombs = (typeof player !== 'undefined' && typeof player.maxBombs === 'number') ? player.maxBombs : 0;
+            const shipTypeId = (typeof getPlayerShipType === 'function')
+                ? getPlayerShipType()
+                : ((typeof player !== 'undefined' && player && player.shipType) ? player.shipType : (window.selectedShipType || 'normal'));
+            const shipSpec = (typeof getPlayerShipSpec === 'function')
+                ? getPlayerShipSpec(shipTypeId)
+                : null;
+            const shipName = shipSpec ? shipSpec.name : shipTypeId;
+            const shipColor = (shipSpec && shipSpec.color) ? shipSpec.color : '#88ddff';
 
             window.customCardClearEffect = {
                 elapsed: 0,
@@ -8225,7 +8260,10 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 missCount,
                 bombCount,
                 remBombs,
-                maxBombs
+                maxBombs,
+                shipType: shipTypeId,
+                shipName,
+                shipColor
             };
             customCardTestEmitterDone = true;
 
