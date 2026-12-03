@@ -307,6 +307,12 @@
                             <button class="palette-btn color-control" id="palette-btn-if" onclick="customCardMakerAddBlock('if')">もし [条件] なら</button>
                             <button class="palette-btn color-control" id="palette-btn-aif" onclick="customCardMakerAddBlock('aif')">近似条件(aif)</button>
                             <button class="palette-btn color-control" id="palette-btn-once" onclick="customCardMakerAddBlock('once')">1度だけ実行する</button>
+
+                            <div class="palette-group-title" id="palette-title-func">関数 (Functions)</div>
+                            <button class="palette-btn color-func" id="palette-btn-func-def" onclick="customCardMakerAddBlock('func_def')" style="border-color: #5efce8; color: #b8fff6; font-weight: bold;">関数を定義 (function)</button>
+                            <button class="palette-btn color-func" id="palette-btn-func-call" onclick="customCardMakerAddBlock('func_call')">関数を呼び出す</button>
+                            <button class="palette-btn color-func" id="palette-btn-func-return" onclick="customCardMakerAddBlock('func_return')">関数から戻る (return)</button>
+                            <datalist id="func-suggestions"></datalist>
                             
                             <div class="palette-group-title" id="palette-title-vars">変数 (Variables)</div>
                             <button class="palette-btn color-vars" id="palette-btn-sharedvar" onclick="customCardMakerAddBlock('shared_var')" style="border-color: #00e5ff; color: #80f4ff; font-weight: bold;">共通変数 (shared name = val)</button>
@@ -324,7 +330,7 @@
                             <button class="palette-btn color-motion" id="palette-btn-aim-from-enemy" onclick="customCardMakerAddBlock('aim_from_enemy')">ボスから見た相手を向く</button>
                             <button class="palette-btn color-motion" id="palette-btn-aim-coord" onclick="customCardMakerAddBlock('aim_at_coord')">座標を向く</button>
                             <button class="palette-btn color-motion" id="palette-btn-move-owner" onclick="customCardMakerAddBlock('move_owner')">位置を指定する</button>
-                            <button class="palette-btn color-motion" id="palette-btn-slide-owner" onclick="customCardMakerAddBlock('slide_owner')">滑らかに移動する</button>
+                            <button class="palette-btn color-motion" id="palette-btn-moving" onclick="customCardMakerAddBlock('moving')" style="border-color: #00ffcc; color: #80ffee; font-weight: bold;">座標指定移動 (moving)</button>
                             <button class="palette-btn color-action" id="palette-btn-bullet" onclick="customCardMakerAddBlock('bullet')" style="border: 1.5px solid #00ffcc; font-weight: bold; color: #00ffcc;">汎用弾 bullet(...)</button>
                             <button class="palette-btn color-action" id="palette-btn-play-sound" onclick="customCardMakerAddBlock('play_sound')">サウンドを鳴らす</button>
                             <button class="palette-btn color-motion" id="palette-btn-homing" onclick="customCardMakerAddBlock('homing')">相手を追尾する</button>
@@ -350,6 +356,7 @@
                                 <summary style="cursor: pointer; color: #888; font-size: 11px; padding: 4px; user-select: none; font-weight: bold;">旧式ブロック (Legacy)</summary>
                                 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px;">
                                     <button class="palette-btn color-control" id="palette-btn-wait" onclick="customCardMakerAddBlock('wait')">[T] 秒待つ (旧式 wait)</button>
+                                    <button class="palette-btn color-motion" id="palette-btn-slide-owner" onclick="customCardMakerAddBlock('slide_owner')">滑らかに移動する (旧式 slideTo)</button>
                                     <button class="palette-btn color-action" id="palette-btn-spawn" onclick="customCardMakerAddBlock('spawn_bullet')">弾を発射する</button>
                                     <button class="palette-btn color-action" id="palette-btn-spawn-resist" onclick="customCardMakerAddBlock('spawn_bullet_resist')" style="border: 1.5px dashed #ffb833; font-weight: bold;">弾を発射する(耐性)</button>
                                     <button class="palette-btn color-action" id="palette-btn-spawn-trail" onclick="customCardMakerAddBlock('spawn_trail')">軌跡弾を発射する</button>
@@ -419,6 +426,74 @@
                         <button class="menu-btn" onclick="customCardMakerCloseEditor()" style="width: 120px; background: #222;">キャンセル</button>
                     </div>
 
+                    <!-- moving 座標ピッカーモーダル -->
+                    <div id="moving-position-picker-modal" class="moving-picker-modal hidden" onclick="if(event.target === this) closeMovingPositionPicker()">
+                        <div class="moving-picker-panel">
+                            <div class="moving-picker-header">
+                                <h4>📍 移動先の位置をクリックで指定 (moving)</h4>
+                                <button type="button" class="bullet-picker-close-btn" onclick="closeMovingPositionPicker()">✕</button>
+                            </div>
+                            <div class="moving-picker-body">
+                                <div class="moving-picker-stage-wrap">
+                                    <canvas id="moving-picker-canvas" width="768" height="896"></canvas>
+                                    <div id="moving-picker-hover-info" class="moving-picker-hover-info">画面をクリック/ドラッグして座標を指定 (ダブルクリックで確定)</div>
+                                </div>
+                                <div class="moving-picker-controls">
+                                    <div id="moving-picker-expr-note" class="moving-picker-expr-note hidden"></div>
+                                    <div class="moving-picker-group">
+                                        <div class="moving-picker-group-title">移動先座標 (768 × 896)</div>
+                                        <div class="moving-picker-row">
+                                            <label>X: <input type="number" id="moving-picker-x" step="1" oninput="onMovingPickerInputChange()"></label>
+                                            <label>Y: <input type="number" id="moving-picker-y" step="1" oninput="onMovingPickerInputChange()"></label>
+                                        </div>
+                                        <div class="moving-picker-chips">
+                                            <button type="button" onclick="setMovingPickerCoords(384, 180)">中央 (384,180)</button>
+                                            <button type="button" onclick="setMovingPickerCoords(180, 180)">左 (180,180)</button>
+                                            <button type="button" onclick="setMovingPickerCoords(588, 180)">右 (588,180)</button>
+                                            <button type="button" onclick="setMovingPickerCoords(160, 120)">左上</button>
+                                            <button type="button" onclick="setMovingPickerCoords(608, 120)">右上</button>
+                                        </div>
+                                    </div>
+                                    <div class="moving-picker-group">
+                                        <div class="moving-picker-group-title">ランダム性 (±px ブレ幅)</div>
+                                        <div class="moving-picker-row">
+                                            <label>±X: <input type="number" id="moving-picker-randx" min="0" step="1" oninput="onMovingPickerInputChange()"></label>
+                                            <label>±Y: <input type="number" id="moving-picker-randy" min="0" step="1" oninput="onMovingPickerInputChange()"></label>
+                                        </div>
+                                        <div class="moving-picker-chips">
+                                            <button type="button" onclick="setMovingPickerRandom(0, 0)">なし (0)</button>
+                                            <button type="button" onclick="setMovingPickerRandom(40, 20)">小 (±40,20)</button>
+                                            <button type="button" onclick="setMovingPickerRandom(80, 40)">中 (±80,40)</button>
+                                            <button type="button" onclick="setMovingPickerRandom(150, 60)">大 (±150,60)</button>
+                                        </div>
+                                    </div>
+                                    <div class="moving-picker-group">
+                                        <div class="moving-picker-group-title">移動時間 (フレーム / 60fps)</div>
+                                        <div class="moving-picker-row">
+                                            <label>時間: <input type="number" id="moving-picker-frames" min="0" step="1" oninput="onMovingPickerInputChange()"> F</label>
+                                            <span id="moving-picker-sec-hint" class="moving-picker-sec-hint">(1.00秒)</span>
+                                        </div>
+                                        <div class="moving-picker-chips">
+                                            <button type="button" onclick="setMovingPickerFrames(0)">0F (瞬間)</button>
+                                            <button type="button" onclick="setMovingPickerFrames(30)">30F</button>
+                                            <button type="button" onclick="setMovingPickerFrames(60)">60F</button>
+                                            <button type="button" onclick="setMovingPickerFrames(90)">90F</button>
+                                            <button type="button" onclick="setMovingPickerFrames(120)">120F</button>
+                                        </div>
+                                    </div>
+                                    <label class="moving-picker-instant-check">
+                                        <input type="checkbox" id="moving-picker-instant-confirm" onchange="window._movingPickerInstantConfirm = this.checked">
+                                        <span>クリックしただけで即決定して閉じる</span>
+                                    </label>
+                                    <div class="moving-picker-actions">
+                                        <button type="button" class="menu-btn moving-picker-confirm-btn" onclick="confirmMovingPositionPicker()">この位置で決定</button>
+                                        <button type="button" class="menu-btn moving-picker-cancel-btn" onclick="closeMovingPositionPicker()">キャンセル</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 弾画像ピッカーモーダル (展開・縮小アコーディオン) -->
                     <div id="bullet-image-picker-modal" class="bullet-picker-modal hidden" onclick="if(event.target === this) closeBulletImagePicker()">
                         <div class="bullet-picker-panel">
@@ -458,7 +533,18 @@ if (条件) { ... }
 once { ... }
 
 // 指定秒数待機する
-wait(0.5)</pre>
+// 指定フレーム数 / 秒数待機する
+wf(10)
+wait(0.5)
+
+// ユーザー定義関数 (wf/wait・引数・returnに対応)
+function shootRing(cnt, spd) {
+    bullet({ "speed": spd, "way": cnt })
+    wf(15)
+}
+shootRing(12, 200)
+res = myCalc(10, 20)
+return 100</pre>
                                         <p>一番上の階層に複数のループを書くと、それらは並行して同時に動きます。</p>
                                     </section>
 
@@ -493,8 +579,13 @@ aimAtTarget()
 // 指定座標の方向を向く (angle に代入)
 aimAt(X座標, Y座標)
 
-// 座標の瞬間移動 / スライド移動
-moveTo("位置") または slideTo("位置", 秒数)
+// 座標指定移動 (X, Y, フレーム数, [ランダムX, ランダムY])
+moving(384, 180, 60)          // 60フレームで (384, 180) へ移動
+moving(384, 180, 45, 80, 30)  // 45フレームで (384±80, 180±30) へランダム移動
+moving(200, 150, 0)           // 0フレームで即座に移動
+
+// 座標の瞬間移動 / 旧式スライド移動
+moveTo("位置") または [旧式] slideTo("位置", 秒数)
 ※ 位置: "center", "left", "right", "farLeft", "farRight", "leftUp", "rightUp"
 
 // 変数の非同期移行 / 移行完了まで待機
@@ -655,12 +746,12 @@ PI, PI2         // 円周率 (3.1415...), 2倍円周率 (6.283...)</pre>
 自作カード ＋ アビリティカード  : 同時装備 OK
 自作カード ＋ 通常アクティブカード : 同時装備 NG (同時発動不可)
 
-【実装例: 敵に向かって撃ちながら左右にスライドする発射台】
+【実装例: 敵に向かって撃ちながら左右にランダム移動する発射台】
 while (true) {
-    slideTo("farLeft", 1.0)
-    wait(1.5)
-    slideTo("farRight", 1.0)
-    wait(1.5)
+    moving(160, 180, 60, 40, 20)
+    wf(90)
+    moving(608, 180, 60, 40, 20)
+    wf(90)
 }
 while (true) {
     aimAtTarget()
@@ -755,10 +846,6 @@ while (true) {
 
                 <!-- モバイルボム操作設定 -->
                 <div style="width: 100%; max-width: 320px; display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; box-sizing: border-box; margin-bottom: 10px;">
-                    <span style="font-size: 13px; color: #e0e0e8;">モバイルボム操作</span>
-                    <select id="setting-mobile-bomb" style="background: #151525; color: #ff3366; border: 1px solid #661122; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: bold; cursor: pointer;">
-                        <option value="button" selected>右下ボタン (推奨)</option>
-                        <option value="double_tap">ダブルタップ</option>
                     </select>
                 </div>
                 

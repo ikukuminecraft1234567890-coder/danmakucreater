@@ -409,7 +409,7 @@
                 tag: '標準6way連射',
                 color: '#88ddff',
                 accent: '#ffffff',
-                stats: { power: 60, range: 90, area: 62 },
+                stats: { power: 72, range: 90, area: 62 },
                 desc: '正面2本と左右に少し広がる4本の計6wayショットを高速連射。扱いやすいバランス型。'
             },
             missile: {
@@ -419,7 +419,7 @@
                 tag: '着弾小爆発',
                 color: '#ff9933',
                 accent: '#ffdd66',
-                stats: { power: 45, range: 85, area: 85 },
+                stats: { power: 62, range: 85, area: 85 },
                 desc: '単体DPSはノーマルに劣るが、着弾時に小さな爆発を起こして周囲にもダメージを与える。'
             },
             slash: {
@@ -469,7 +469,7 @@
                 tag: '1s周期・巨大回転埴輪爆砕',
                 color: '#f59e0b',
                 accent: '#fde68a',
-                stats: { power: 92, range: 90, area: 100 },
+                stats: { power: 76, range: 90, area: 95 },
                 desc: '1秒ごとにゆっくり飛びながら回転する巨大な偶像弾（埴輪）を前方に放ち、着弾時に広範囲へ大ダメージを与える。'
             },
             butterfly: {
@@ -2036,7 +2036,8 @@
                 targetX: target.x,
                 targetY: target.y,
                 duration: moveDuration,
-                elapsed: 0
+                elapsed: 0,
+                endSynced: moveDuration <= 0
             };
             if (moveDuration <= 0) {
                 placeCustomOwnerAt(owner, target);
@@ -2064,7 +2065,7 @@
             }
             lock.elapsed = Math.min(lock.duration, lock.elapsed + Math.max(0, dt || 0));
             const t = lock.duration > 0 ? lock.elapsed / lock.duration : 1;
-            const eased = t * t * (3 - 2 * t);
+            const eased = t * (2 - t); // easeOut (減速移動)
             placeCustomOwnerAt(owner, {
                 x: lock.startX + (lock.targetX - lock.startX) * eased,
                 y: lock.startY + (lock.targetY - lock.startY) * eased

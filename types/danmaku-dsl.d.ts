@@ -220,6 +220,18 @@ declare function aimAt(targetX: number | string, targetY: number | string): void
 declare function moveTo(x: number | string, y: number | string): void;
 
 /**
+ * 発射元（ボス等）を指定の座標へ指定フレーム数かけて移動させます（ランダムブレ幅指定可）。
+ */
+declare function moving(
+    x: number | string,
+    y: number | string,
+    frames: number | string,
+    randX?: number | string,
+    randY?: number | string
+): void;
+
+/**
+ * @deprecated 旧式コマンドです。座標・フレーム・ランダム性指定には `moving()` を使用してください。
  * 発射元（ボス等）を指定の座標へ指定秒数かけて移動させます。
  */
 declare function slideTo(x: number | string, y: number | string, duration: number | string): void;

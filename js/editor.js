@@ -175,6 +175,30 @@ function getScriptForTab(tab) {
                 block.type = 'move_owner';
                 block.params.preset = 'right';
                 block.params.duration = '1.0';
+            } else if (type === 'moving') {
+                block.type = 'moving';
+                block.params.x = '384';
+                block.params.y = '180';
+                block.params.frames = '60';
+                block.params.randX = '0';
+                block.params.randY = '0';
+            } else if (type === 'func_def') {
+                block.type = 'func_def';
+                const existingNames = new Set((script || []).filter(b => b && b.type === 'func_def' && b.params && b.params.name).map(b => String(b.params.name).trim()));
+                let fnName = 'myFunc';
+                let suffix = 2;
+                while (existingNames.has(fnName)) { fnName = 'myFunc' + suffix; suffix++; }
+                block.params.name = fnName;
+                block.params.args = '';
+            } else if (type === 'func_call') {
+                block.type = 'func_call';
+                const firstDef = (script || []).find(b => b && b.type === 'func_def' && b.params && b.params.name);
+                block.params.name = firstDef ? String(firstDef.params.name).trim() : 'myFunc';
+                block.params.args = '';
+                block.params.assignTo = '';
+            } else if (type === 'func_return') {
+                block.type = 'func_return';
+                block.params.value = '';
             } else if (type === 'play_sound') {
                 block.params.soundName = 'shot';
             } else if (type === 'bullet') {
@@ -768,6 +792,464 @@ function getScriptForTab(tab) {
             container.innerHTML = html;
         }
 
+        // moving 座標ピッカー機能
+        window.currentMovingPickerBlockIdx = null;
+        window._movingPickerState = { x: 384, y: 180, randX: 0, randY: 0, frames: 60, hoverX: null, hoverY: null, dragging: false, exprUntouched: {} };
+        window._movingPickerInstantConfirm = false;
+
+        function bindMovingPickerCanvasEvents() {
+            const pCanvas = document.getElementById('moving-picker-canvas');
+            if (!pCanvas || pCanvas.dataset.bound === '1') return;
+            pCanvas.dataset.bound = '1';
+
+            const toCanvasCoords = (clientX, clientY) => {
+                const rect = pCanvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return { x: 384, y: 180 };
+                const scaleX = pCanvas.width / rect.width;
+                const scaleY = pCanvas.height / rect.height;
+                const x = Math.max(0, Math.min(pCanvas.width, Math.round((clientX - rect.left) * scaleX)));
+                const y = Math.max(0, Math.min(pCanvas.height, Math.round((clientY - rect.top) * scaleY)));
+                return { x, y };
+            };
+
+            const applyPointerCoords = (e) => {
+                const pos = toCanvasCoords(e.clientX, e.clientY);
+                window._movingPickerState.x = pos.x;
+                window._movingPickerState.y = pos.y;
+                window._movingPickerState.hoverX = pos.x;
+                window._movingPickerState.hoverY = pos.y;
+                window._movingPickerState.coordsChanged = true;
+                const xInput = document.getElementById('moving-picker-x');
+                const yInput = document.getElementById('moving-picker-y');
+                if (xInput) xInput.value = pos.x;
+                if (yInput) yInput.value = pos.y;
+                updateMovingPickerHoverInfo();
+                renderMovingPickerCanvas();
+            };
+
+            pCanvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                window._movingPickerState.dragging = true;
+                if (pCanvas.setPointerCapture) {
+                    try { pCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+                applyPointerCoords(e);
+            });
+
+            pCanvas.addEventListener('pointermove', (e) => {
+                const pos = toCanvasCoords(e.clientX, e.clientY);
+                window._movingPickerState.hoverX = pos.x;
+                window._movingPickerState.hoverY = pos.y;
+                if (window._movingPickerState.dragging) {
+                    applyPointerCoords(e);
+                } else {
+                    updateMovingPickerHoverInfo();
+                    renderMovingPickerCanvas();
+                }
+            });
+
+            const endDrag = (e) => {
+                if (!window._movingPickerState.dragging) return;
+                window._movingPickerState.dragging = false;
+                if (pCanvas.releasePointerCapture) {
+                    try { pCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+                }
+                if (window._movingPickerInstantConfirm) {
+                    confirmMovingPositionPicker();
+                }
+            };
+            pCanvas.addEventListener('pointerup', endDrag);
+            pCanvas.addEventListener('pointercancel', () => {
+                window._movingPickerState.dragging = false;
+            });
+            pCanvas.addEventListener('pointerleave', () => {
+                window._movingPickerState.hoverX = null;
+                window._movingPickerState.hoverY = null;
+                updateMovingPickerHoverInfo();
+                renderMovingPickerCanvas();
+            });
+            pCanvas.addEventListener('dblclick', (e) => {
+                applyPointerCoords(e);
+                confirmMovingPositionPicker();
+            });
+        }
+
+        function updateMovingPickerHoverInfo() {
+            const infoEl = document.getElementById('moving-picker-hover-info');
+            if (!infoEl) return;
+            const st = window._movingPickerState;
+            if (st.hoverX !== null && st.hoverY !== null) {
+                infoEl.textContent = `カーソル: (${st.hoverX}, ${st.hoverY})  |  選択中: (${st.x}, ${st.y}) ±(${st.randX}, ${st.randY})  ${st.frames}F`;
+            } else {
+                infoEl.textContent = `選択中: (${st.x}, ${st.y}) ±(${st.randX}, ${st.randY})  ${st.frames}F  (ダブルクリックで確定)`;
+            }
+        }
+
+        function updateMovingPickerSecHint() {
+            const hintEl = document.getElementById('moving-picker-sec-hint');
+            if (!hintEl) return;
+            const f = Math.max(0, Number(window._movingPickerState.frames) || 0);
+            hintEl.textContent = f === 0 ? '(瞬間移動)' : `(${(f / 60).toFixed(2)}秒)`;
+        }
+
+        function renderMovingPickerCanvas() {
+            const pCanvas = document.getElementById('moving-picker-canvas');
+            if (!pCanvas || !pCanvas.getContext) return;
+            const pCtx = pCanvas.getContext('2d');
+            const W = pCanvas.width;
+            const H = pCanvas.height;
+            const st = window._movingPickerState;
+
+            pCtx.clearRect(0, 0, W, H);
+            pCtx.fillStyle = '#070b14';
+            pCtx.fillRect(0, 0, W, H);
+
+            // グリッド線
+            pCtx.lineWidth = 1;
+            pCtx.strokeStyle = 'rgba(120, 170, 255, 0.12)';
+            for (let gx = 96; gx < W; gx += 96) {
+                pCtx.beginPath();
+                pCtx.moveTo(gx, 0);
+                pCtx.lineTo(gx, H);
+                pCtx.stroke();
+            }
+            for (let gy = 112; gy < H; gy += 112) {
+                pCtx.beginPath();
+                pCtx.moveTo(0, gy);
+                pCtx.lineTo(W, gy);
+                pCtx.stroke();
+            }
+
+            // 中央線
+            pCtx.strokeStyle = 'rgba(0, 255, 204, 0.22)';
+            pCtx.setLineDash([8, 6]);
+            pCtx.beginPath();
+            pCtx.moveTo(W / 2, 0);
+            pCtx.lineTo(W / 2, H);
+            pCtx.moveTo(0, H / 2);
+            pCtx.lineTo(W, H / 2);
+            pCtx.stroke();
+            pCtx.setLineDash([]);
+
+            // ボス移動可能領域ガイド (55..713, 55..841)
+            pCtx.strokeStyle = 'rgba(255, 209, 102, 0.28)';
+            pCtx.lineWidth = 2;
+            pCtx.setLineDash([10, 8]);
+            pCtx.strokeRect(55, 55, W - 110, H - 110);
+            pCtx.setLineDash([]);
+
+            // 下部エネミーマーカー領域
+            pCtx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            pCtx.fillRect(0, H - 24, W, 24);
+            pCtx.fillStyle = 'rgba(180, 210, 255, 0.55)';
+            pCtx.font = 'bold 18px sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('下部マーカー領域 (y=872..896)', W / 2, H - 6);
+
+            // 座標メモリラベル
+            pCtx.fillStyle = 'rgba(160, 195, 235, 0.55)';
+            pCtx.font = '18px Consolas, monospace';
+            pCtx.textAlign = 'left';
+            pCtx.fillText('0,0', 8, 22);
+            pCtx.textAlign = 'center';
+            pCtx.fillText('384', W / 2, 22);
+            pCtx.textAlign = 'right';
+            pCtx.fillText('768', W - 8, 22);
+
+            // 自機初期位置
+            const px = W / 2;
+            const py = H * 0.8;
+            pCtx.fillStyle = 'rgba(80, 200, 255, 0.22)';
+            pCtx.strokeStyle = 'rgba(80, 200, 255, 0.65)';
+            pCtx.lineWidth = 2;
+            pCtx.beginPath();
+            pCtx.arc(px, py, 16, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.stroke();
+            pCtx.fillStyle = 'rgba(140, 225, 255, 0.85)';
+            pCtx.font = 'bold 18px sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('自機位置 (384,717)', px, py + 38);
+
+            // ボス1・ボス2初期位置
+            const ox1 = Number(document.getElementById('custom-card-x-offset')?.value) || 0;
+            const oy1 = Number(document.getElementById('custom-card-y-offset')?.value) || 0;
+            const b1x = Math.max(24, Math.min(W - 24, W / 2 + ox1));
+            const b1y = Math.max(24, Math.min(H - 48, H * 0.2 + oy1));
+            pCtx.fillStyle = 'rgba(255, 110, 150, 0.2)';
+            pCtx.strokeStyle = 'rgba(255, 110, 150, 0.65)';
+            pCtx.lineWidth = 2;
+            pCtx.beginPath();
+            pCtx.arc(b1x, b1y, 24, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.stroke();
+            pCtx.fillStyle = 'rgba(255, 160, 190, 0.9)';
+            pCtx.fillText('ボス1初期', b1x, b1y - 30);
+
+            const bossModeSel = document.getElementById('custom-card-boss-mode');
+            if (bossModeSel && bossModeSel.value === 'double') {
+                const ox2 = Number(document.getElementById('custom-card-x-offset2')?.value) || 0;
+                const oy2 = Number(document.getElementById('custom-card-y-offset2')?.value) || 0;
+                const b2x = Math.max(24, Math.min(W - 24, W / 2 + ox2));
+                const b2y = Math.max(24, Math.min(H - 48, H * 0.2 + oy2));
+                pCtx.fillStyle = 'rgba(100, 225, 255, 0.18)';
+                pCtx.strokeStyle = 'rgba(100, 225, 255, 0.65)';
+                pCtx.beginPath();
+                pCtx.arc(b2x, b2y, 24, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.stroke();
+                pCtx.fillStyle = 'rgba(130, 235, 255, 0.9)';
+                pCtx.fillText('ボス2初期', b2x, b2y - 30);
+            }
+
+            // 同じスクリプト内の他の moving ブロックの経由点を描画
+            const script = (typeof getActiveScript === 'function') ? getActiveScript() : [];
+            const waypoints = [];
+            (script || []).forEach((blk, bIdx) => {
+                if (!blk || !blk.params) return;
+                if (blk.type === 'moving') {
+                    const isCurrent = (bIdx === window.currentMovingPickerBlockIdx);
+                    const wx = isCurrent ? st.x : Number(blk.params.x);
+                    const wy = isCurrent ? st.y : Number(blk.params.y);
+                    if (!isNaN(wx) && !isNaN(wy)) {
+                        waypoints.push({ x: wx, y: wy, idx: bIdx, isCurrent });
+                    }
+                }
+            });
+            if (waypoints.length > 1) {
+                pCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                pCtx.lineWidth = 2;
+                pCtx.setLineDash([6, 6]);
+                pCtx.beginPath();
+                waypoints.forEach((wp, i) => {
+                    if (i === 0) pCtx.moveTo(wp.x, wp.y);
+                    else pCtx.lineTo(wp.x, wp.y);
+                });
+                pCtx.stroke();
+                pCtx.setLineDash([]);
+            }
+            waypoints.forEach((wp, i) => {
+                if (wp.isCurrent) return;
+                pCtx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                pCtx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+                pCtx.lineWidth = 2;
+                pCtx.beginPath();
+                pCtx.arc(wp.x, wp.y, 12, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.stroke();
+                pCtx.fillStyle = '#fff';
+                pCtx.font = 'bold 16px sans-serif';
+                pCtx.textAlign = 'center';
+                pCtx.fillText(String(i + 1), wp.x, wp.y + 6);
+            });
+
+            // ランダム性範囲の描画
+            const rx = Math.max(0, Number(st.randX) || 0);
+            const ry = Math.max(0, Number(st.randY) || 0);
+            if (rx > 0 || ry > 0) {
+                const boxX = st.x - rx;
+                const boxY = st.y - ry;
+                const boxW = Math.max(4, rx * 2);
+                const boxH = Math.max(4, ry * 2);
+                pCtx.fillStyle = 'rgba(0, 255, 204, 0.14)';
+                pCtx.strokeStyle = '#00ffcc';
+                pCtx.lineWidth = 2;
+                pCtx.setLineDash([8, 5]);
+                pCtx.fillRect(boxX, boxY, boxW, boxH);
+                pCtx.strokeRect(boxX, boxY, boxW, boxH);
+                pCtx.setLineDash([]);
+            }
+
+            // 選択中のターゲット座標マーカー
+            pCtx.strokeStyle = '#00ffcc';
+            pCtx.lineWidth = 2.5;
+            pCtx.beginPath();
+            pCtx.moveTo(st.x - 22, st.y);
+            pCtx.lineTo(st.x + 22, st.y);
+            pCtx.moveTo(st.x, st.y - 22);
+            pCtx.lineTo(st.x, st.y + 22);
+            pCtx.stroke();
+
+            pCtx.fillStyle = 'rgba(0, 255, 204, 0.32)';
+            pCtx.beginPath();
+            pCtx.arc(st.x, st.y, 14, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.stroke();
+
+            // 座標バッジ
+            const label = `(${st.x}, ${st.y})`;
+            pCtx.font = 'bold 20px Consolas, monospace';
+            const tw = pCtx.measureText(label).width;
+            const lx = Math.max(tw / 2 + 12, Math.min(W - tw / 2 - 12, st.x));
+            const ly = st.y > 60 ? st.y - 28 : st.y + 44;
+            pCtx.fillStyle = 'rgba(0, 20, 16, 0.88)';
+            pCtx.fillRect(lx - tw / 2 - 8, ly - 18, tw + 16, 26);
+            pCtx.strokeStyle = '#00ffcc';
+            pCtx.lineWidth = 1.5;
+            pCtx.strokeRect(lx - tw / 2 - 8, ly - 18, tw + 16, 26);
+            pCtx.fillStyle = '#00ffcc';
+            pCtx.textAlign = 'center';
+            pCtx.fillText(label, lx, ly + 1);
+
+            // ホバー中のカーソル
+            if (st.hoverX !== null && st.hoverY !== null && !st.dragging) {
+                pCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                pCtx.lineWidth = 1.5;
+                pCtx.setLineDash([4, 4]);
+                pCtx.beginPath();
+                pCtx.moveTo(st.hoverX, 0);
+                pCtx.lineTo(st.hoverX, H);
+                pCtx.moveTo(0, st.hoverY);
+                pCtx.lineTo(W, st.hoverY);
+                pCtx.stroke();
+                pCtx.setLineDash([]);
+            }
+        }
+
+        window.openMovingPositionPicker = function(blockIdx) {
+            window.currentMovingPickerBlockIdx = blockIdx;
+            const modal = document.getElementById('moving-position-picker-modal');
+            if (!modal) return;
+            bindMovingPickerCanvasEvents();
+
+            let script = (typeof getActiveScript === 'function') ? getActiveScript() : null;
+            let params = (blockIdx !== null && script && script[blockIdx] && script[blockIdx].params) ? script[blockIdx].params : {};
+
+            const isNumeric = (v) => v !== undefined && v !== null && String(v).trim() !== '' && !isNaN(Number(v));
+            const exprNotes = [];
+            const st = window._movingPickerState;
+            st.exprUntouched = {};
+            st.coordsChanged = false;
+
+            if (isNumeric(params.x)) { st.x = Math.round(Number(params.x)); }
+            else { st.x = 384; if (params.x) exprNotes.push(`X="${params.x}"`); }
+
+            if (isNumeric(params.y)) { st.y = Math.round(Number(params.y)); }
+            else { st.y = 180; if (params.y) exprNotes.push(`Y="${params.y}"`); }
+
+            if (isNumeric(params.randX)) { st.randX = Math.max(0, Math.round(Number(params.randX))); }
+            else { st.randX = 0; if (params.randX && String(params.randX).trim() !== '0') { st.exprUntouched.randX = String(params.randX); exprNotes.push(`±X="${params.randX}"`); } }
+
+            if (isNumeric(params.randY)) { st.randY = Math.max(0, Math.round(Number(params.randY))); }
+            else { st.randY = 0; if (params.randY && String(params.randY).trim() !== '0') { st.exprUntouched.randY = String(params.randY); exprNotes.push(`±Y="${params.randY}"`); } }
+
+            if (isNumeric(params.frames)) { st.frames = Math.max(0, Math.round(Number(params.frames))); }
+            else { st.frames = 60; if (params.frames) { st.exprUntouched.frames = String(params.frames); exprNotes.push(`時間="${params.frames}"`); } }
+
+            const noteEl = document.getElementById('moving-picker-expr-note');
+            if (noteEl) {
+                if (exprNotes.length > 0) {
+                    noteEl.textContent = `※ 現在の式設定 (${exprNotes.join(', ')}) は変更した項目のみ上書きされます。`;
+                    noteEl.classList.remove('hidden');
+                } else {
+                    noteEl.classList.add('hidden');
+                }
+            }
+
+            const xEl = document.getElementById('moving-picker-x');
+            const yEl = document.getElementById('moving-picker-y');
+            const rxEl = document.getElementById('moving-picker-randx');
+            const ryEl = document.getElementById('moving-picker-randy');
+            const fEl = document.getElementById('moving-picker-frames');
+            const instEl = document.getElementById('moving-picker-instant-confirm');
+            if (xEl) xEl.value = st.x;
+            if (yEl) yEl.value = st.y;
+            if (rxEl) rxEl.value = st.randX;
+            if (ryEl) ryEl.value = st.randY;
+            if (fEl) fEl.value = st.frames;
+            if (instEl) instEl.checked = !!window._movingPickerInstantConfirm;
+
+            updateMovingPickerSecHint();
+            updateMovingPickerHoverInfo();
+            modal.classList.remove('hidden');
+            renderMovingPickerCanvas();
+        };
+
+        window.closeMovingPositionPicker = function() {
+            const modal = document.getElementById('moving-position-picker-modal');
+            if (modal) modal.classList.add('hidden');
+            window._movingPickerState.dragging = false;
+            window.currentMovingPickerBlockIdx = null;
+        };
+
+        window.onMovingPickerInputChange = function() {
+            const st = window._movingPickerState;
+            const xEl = document.getElementById('moving-picker-x');
+            const yEl = document.getElementById('moving-picker-y');
+            const rxEl = document.getElementById('moving-picker-randx');
+            const ryEl = document.getElementById('moving-picker-randy');
+            const fEl = document.getElementById('moving-picker-frames');
+            if (xEl && xEl.value !== '') { st.x = Number(xEl.value) || 0; st.coordsChanged = true; }
+            if (yEl && yEl.value !== '') { st.y = Number(yEl.value) || 0; st.coordsChanged = true; }
+            if (rxEl && rxEl.value !== '') { st.randX = Math.max(0, Number(rxEl.value) || 0); delete st.exprUntouched.randX; }
+            if (ryEl && ryEl.value !== '') { st.randY = Math.max(0, Number(ryEl.value) || 0); delete st.exprUntouched.randY; }
+            if (fEl && fEl.value !== '') { st.frames = Math.max(0, Number(fEl.value) || 0); delete st.exprUntouched.frames; }
+            updateMovingPickerSecHint();
+            updateMovingPickerHoverInfo();
+            renderMovingPickerCanvas();
+        };
+
+        window.setMovingPickerCoords = function(x, y) {
+            const st = window._movingPickerState;
+            st.x = x;
+            st.y = y;
+            st.coordsChanged = true;
+            const xEl = document.getElementById('moving-picker-x');
+            const yEl = document.getElementById('moving-picker-y');
+            if (xEl) xEl.value = x;
+            if (yEl) yEl.value = y;
+            updateMovingPickerHoverInfo();
+            renderMovingPickerCanvas();
+        };
+
+        window.setMovingPickerRandom = function(rx, ry) {
+            const st = window._movingPickerState;
+            st.randX = rx;
+            st.randY = ry;
+            delete st.exprUntouched.randX;
+            delete st.exprUntouched.randY;
+            const rxEl = document.getElementById('moving-picker-randx');
+            const ryEl = document.getElementById('moving-picker-randy');
+            if (rxEl) rxEl.value = rx;
+            if (ryEl) ryEl.value = ry;
+            updateMovingPickerHoverInfo();
+            renderMovingPickerCanvas();
+        };
+
+        window.setMovingPickerFrames = function(f) {
+            const st = window._movingPickerState;
+            st.frames = f;
+            delete st.exprUntouched.frames;
+            const fEl = document.getElementById('moving-picker-frames');
+            if (fEl) fEl.value = f;
+            updateMovingPickerSecHint();
+            updateMovingPickerHoverInfo();
+        };
+
+        window.confirmMovingPositionPicker = function() {
+            const idx = window.currentMovingPickerBlockIdx;
+            if (idx !== null) {
+                let script = (typeof getActiveScript === 'function') ? getActiveScript() : null;
+                if (script && script[idx]) {
+                    const st = window._movingPickerState;
+                    if (!script[idx].params) script[idx].params = {};
+                    if (st.coordsChanged || !script[idx].params.x || !isNaN(Number(script[idx].params.x))) {
+                        script[idx].params.x = String(st.x);
+                    }
+                    if (st.coordsChanged || !script[idx].params.y || !isNaN(Number(script[idx].params.y))) {
+                        script[idx].params.y = String(st.y);
+                    }
+                    if (!st.exprUntouched.randX) script[idx].params.randX = String(st.randX);
+                    if (!st.exprUntouched.randY) script[idx].params.randY = String(st.randY);
+                    if (!st.exprUntouched.frames) script[idx].params.frames = String(st.frames);
+                    customCardMaker.testPassed = false;
+                    saveCustomCardDraft(false);
+                    renderCardMaker();
+                }
+            }
+            closeMovingPositionPicker();
+        };
+
         function renderCardMaker() {
             let tab = customCardMaker.activeTab;
             
@@ -784,6 +1266,10 @@ function getScriptForTab(tab) {
             setDisplay('palette-btn-wait', 'block');
             setDisplay('palette-btn-if', 'block');
             setDisplay('palette-btn-once', 'block');
+            setDisplay('palette-title-func', 'block');
+            setDisplay('palette-btn-func-def', 'block');
+            setDisplay('palette-btn-func-call', 'block');
+            setDisplay('palette-btn-func-return', 'block');
             
             // 変数グループ
             setDisplay('palette-title-vars', 'block');
@@ -800,6 +1286,7 @@ function getScriptForTab(tab) {
             setDisplay('palette-btn-aim', 'block');
             setDisplay('palette-btn-move-owner', isEmitterTab ? 'block' : 'none');
             setDisplay('palette-btn-slide-owner', isEmitterTab ? 'block' : 'none');
+            setDisplay('palette-btn-moving', isEmitterTab ? 'block' : 'none');
             setDisplay('palette-btn-bullet', 'block');
             setDisplay('palette-btn-spawn', 'block');
             setDisplay('palette-btn-spawn-ring', 'block');
@@ -825,6 +1312,16 @@ function getScriptForTab(tab) {
             container.innerHTML = '';
             
             let script = getActiveScript();
+
+            const funcDatalist = document.getElementById('func-suggestions');
+            if (funcDatalist) {
+                const defs = (script || []).filter(b => b && b.type === 'func_def' && b.params && b.params.name);
+                funcDatalist.innerHTML = defs.map(d => {
+                    const fnName = String(d.params.name).trim();
+                    const fnArgs = d.params.args ? `(${d.params.args})` : '()';
+                    return `<option value="${fnName.replace(/"/g, '&quot;')}">${fnName}${fnArgs.replace(/"/g, '&quot;')}</option>`;
+                }).join('');
+            }
             
             if (script.length === 0) {
                 container.innerHTML = '<div style="color:#888; font-size:12px; text-align:center; padding:50px 0; border:1.5px dashed rgba(255,255,255,0.1); border-radius:8px;">ブロックがありません。左のパレットをクリックしてブロックを追加してください。</div>';
@@ -901,6 +1398,38 @@ function getScriptForTab(tab) {
                             blockDiv.className = 'maker-block color-control';
                             html = `
                                 <span>[制御] 1度だけ実行する</span>
+                                ${renderBlockControls(idx)}
+                            `;
+                            break;
+                        case 'func_def':
+                            blockDiv.className = 'maker-block color-func';
+                            html = `
+                                <span>[関数定義] function</span>
+                                <input type="text" style="width:96px;" placeholder="関数名" value="${(b.params.name || 'myFunc').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'name', this.value)">
+                                <span>(</span>
+                                <input type="text" style="width:120px;" placeholder="引数 例: count, spd" value="${(b.params.args || '').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'args', this.value)">
+                                <span>)</span>
+                                ${renderBlockControls(idx)}
+                            `;
+                            break;
+                        case 'func_call':
+                            blockDiv.className = 'maker-block color-func';
+                            html = `
+                                <span>[関数呼出]</span>
+                                <input type="text" list="func-suggestions" style="width:96px;" placeholder="関数名" value="${(b.params.name || 'myFunc').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'name', this.value)">
+                                <span>(</span>
+                                <input type="text" list="val-suggestions" style="width:120px;" placeholder="引数 例: 12, 200" value="${(b.params.args || '').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'args', this.value)">
+                                <span>)</span>
+                                <span style="opacity:0.85;">→ 戻り値先:</span>
+                                <input type="text" list="var-suggestions" style="width:64px;" placeholder="任意" value="${(b.params.assignTo || '').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'assignTo', this.value)">
+                                ${renderBlockControls(idx)}
+                            `;
+                            break;
+                        case 'func_return':
+                            blockDiv.className = 'maker-block color-func';
+                            html = `
+                                <span>[関数] return</span>
+                                <input type="text" list="val-suggestions" style="width:100px;" placeholder="戻り値(任意)" value="${(b.params.value !== undefined ? String(b.params.value) : '').replace(/"/g, '&quot;')}" onchange="customCardMakerUpdateParam(${idx}, 'value', this.value)">
                                 ${renderBlockControls(idx)}
                             `;
                             break;
@@ -1054,6 +1583,31 @@ function getScriptForTab(tab) {
                                 ${renderBlockControls(idx)}
                             `;
                             break;
+                        case 'moving': {
+                            blockDiv.className = 'maker-block color-motion';
+                            let mx = b.params.x !== undefined ? b.params.x : '384';
+                            let my = b.params.y !== undefined ? b.params.y : '180';
+                            let mf = b.params.frames !== undefined ? b.params.frames : '60';
+                            let mrx = b.params.randX !== undefined ? b.params.randX : '0';
+                            let mry = b.params.randY !== undefined ? b.params.randY : '0';
+                            html = `
+                                <span>[移動]</span>
+                                <button type="button" class="moving-picker-btn" onclick="openMovingPositionPicker(${idx})">📍 クリックで位置指定</button>
+                                <span>X:</span>
+                                <input type="text" list="val-suggestions" style="width:62px;" value="${mx}" onchange="customCardMakerUpdateParam(${idx}, 'x', this.value)">
+                                <span>Y:</span>
+                                <input type="text" list="val-suggestions" style="width:62px;" value="${my}" onchange="customCardMakerUpdateParam(${idx}, 'y', this.value)">
+                                <span>ランダム ±X:</span>
+                                <input type="text" list="val-suggestions" style="width:50px;" value="${mrx}" onchange="customCardMakerUpdateParam(${idx}, 'randX', this.value)">
+                                <span>±Y:</span>
+                                <input type="text" list="val-suggestions" style="width:50px;" value="${mry}" onchange="customCardMakerUpdateParam(${idx}, 'randY', this.value)">
+                                <span>時間:</span>
+                                <input type="text" list="val-suggestions" style="width:54px;" value="${mf}" onchange="customCardMakerUpdateParam(${idx}, 'frames', this.value)">
+                                <span>F</span>
+                                ${renderBlockControls(idx)}
+                            `;
+                            break;
+                        }
                         case 'move_owner':
                             blockDiv.className = 'maker-block color-motion';
                             html = `
@@ -2637,6 +3191,19 @@ function customCardMakerSwitchMode(mode) {
                     case 'aim_at_target':
                         line = `aimAtTarget()`;
                         break;
+                    case 'moving': {
+                        let mx = (b.params.x !== undefined && b.params.x !== '') ? b.params.x : '384';
+                        let my = (b.params.y !== undefined && b.params.y !== '') ? b.params.y : '180';
+                        let mf = (b.params.frames !== undefined && b.params.frames !== '') ? b.params.frames : '60';
+                        let rx = (b.params.randX !== undefined && b.params.randX !== '') ? b.params.randX : '0';
+                        let ry = (b.params.randY !== undefined && b.params.randY !== '') ? b.params.randY : '0';
+                        if (String(rx).trim() !== '0' || String(ry).trim() !== '0') {
+                            line = `moving(${mx}, ${my}, ${mf}, ${rx}, ${ry})`;
+                        } else {
+                            line = `moving(${mx}, ${my}, ${mf})`;
+                        }
+                        break;
+                    }
                     case 'move_owner': {
                         let preset = b.params.preset || 'center';
                         if (preset === 'enemyRightUp') preset = 'rightUp';
@@ -2995,10 +3562,28 @@ function customCardMakerSwitchMode(mode) {
                     case 'once':
                         line = `once`;
                         break;
+                    case 'func_def': {
+                        let fnName = (b.params.name || 'myFunc').trim();
+                        let fnArgs = (b.params.args || '').trim();
+                        line = `function ${fnName}(${fnArgs})`;
+                        break;
+                    }
+                    case 'func_call': {
+                        let fnName = (b.params.name || 'myFunc').trim();
+                        let fnArgs = (b.params.args || '').trim();
+                        let assignTo = (b.params.assignTo || '').trim();
+                        line = assignTo ? `${assignTo} = ${fnName}(${fnArgs})` : `${fnName}(${fnArgs})`;
+                        break;
+                    }
+                    case 'func_return': {
+                        let retVal = (b.params.value !== undefined && String(b.params.value).trim() !== '') ? String(b.params.value).trim() : '';
+                        line = retVal ? `return ${retVal}` : `return`;
+                        break;
+                    }
                 }
                 
                 if (line) {
-                    let isContainer = ['repeat', 'forever', 'while', 'if', 'once'].includes(b.type);
+                    let isContainer = ['repeat', 'forever', 'while', 'if', 'once', 'func_def'].includes(b.type);
                     if (isContainer) {
                         lines.push(indentStr + line + " {");
                         activeIndent = indent + 1;
@@ -3308,6 +3893,121 @@ function customCardMakerSwitchMode(mode) {
 
         // 波括弧スタイルのコードをブロックリストに変換するヘルパー
         // repeat(20){ spawnRing(...); } のようなスタイルに対応
+        const DANMAKU_BUILTIN_EXPR_FUNCS = new Set([
+            'sin', 'cos', 'tan', 'atan2', 'sqrt', 'abs', 'min', 'max',
+            'floor', 'trunc', 'int', 'round', 'ceil', 'pow', 'log', 'exp',
+            'rand', 'random', 'seedrandom'
+        ]);
+        const DANMAKU_CONTROL_KEYWORDS = new Set([
+            'if', 'else', 'while', 'for', 'repeat', 'aif', 'forever', 'once', 'function', 'return', 'switch', 'case'
+        ]);
+
+        function parseFuncDefOrReturn(trimmed, indent) {
+            let mFnDef = trimmed.match(/^function\s+([A-Za-z_$\u3040-\u30ff\u4e00-\u9faf\w]*)\s*\(([^)]*)\)$/);
+            if (mFnDef) {
+                return {
+                    type: 'func_def',
+                    params: { name: mFnDef[1].trim() || 'myFunc', args: mFnDef[2].trim() },
+                    indent
+                };
+            }
+            let mRet = trimmed.match(/^return(?:\s+([\s\S]+))?$/);
+            if (mRet) {
+                return {
+                    type: 'func_return',
+                    params: { value: mRet[1] ? mRet[1].trim() : '' },
+                    indent
+                };
+            }
+            return null;
+        }
+
+        function matchBalancedFuncCall(str) {
+            const s = String(str || '').trim();
+            const openIdx = s.indexOf('(');
+            if (openIdx <= 0 || !s.endsWith(')')) return null;
+            const fnName = s.slice(0, openIdx).trim();
+            if (!/^[A-Za-z_$\u3040-\u30ff\u4e00-\u9faf][A-Za-z0-9_$\u3040-\u30ff\u4e00-\u9faf]*$/.test(fnName)) return null;
+            let depth = 0;
+            let quote = null;
+            for (let i = openIdx; i < s.length; i++) {
+                const ch = s[i];
+                if (quote) {
+                    if (ch === quote && s[i - 1] !== '\\') quote = null;
+                    continue;
+                }
+                if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+                if (ch === '(') depth++;
+                else if (ch === ')') {
+                    depth--;
+                    if (depth === 0) {
+                        if (i !== s.length - 1) return null;
+                        return { name: fnName, args: s.slice(openIdx + 1, i).trim() };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function parseUserFuncCallLine(trimmed, indent, isAssignment) {
+            if (isAssignment) {
+                let mAssign = trimmed.match(/^([^\s+\-*/=(),;{}]+)\s*=\s*([\s\S]+)$/);
+                if (!mAssign) return null;
+                const parsed = matchBalancedFuncCall(mAssign[2]);
+                if (!parsed) return null;
+                if (DANMAKU_BUILTIN_EXPR_FUNCS.has(parsed.name) || DANMAKU_CONTROL_KEYWORDS.has(parsed.name)) return null;
+                return {
+                    type: 'func_call',
+                    params: { name: parsed.name, args: parsed.args, assignTo: mAssign[1].trim() },
+                    indent
+                };
+            }
+            const parsed = matchBalancedFuncCall(trimmed);
+            if (!parsed) return null;
+            if (DANMAKU_BUILTIN_EXPR_FUNCS.has(parsed.name) || DANMAKU_CONTROL_KEYWORDS.has(parsed.name)) return null;
+            return {
+                type: 'func_call',
+                params: { name: parsed.name, args: parsed.args, assignTo: '' },
+                indent
+            };
+        }
+
+        function parseMovingBlockCall(trimmed, indent) {
+            let mMoving = trimmed.match(/^moving\(([\s\S]*)\)$/i);
+            if (!mMoving) return null;
+            let inner = mMoving[1].trim();
+            let params = { x: '384', y: '180', frames: '60', randX: '0', randY: '0' };
+            if (inner.startsWith('{') && inner.endsWith('}')) {
+                let objBody = inner.slice(1, -1).trim();
+                let pairs = objBody ? splitArgs(objBody) : [];
+                pairs.forEach(pair => {
+                    let colonIdx = pair.indexOf(':');
+                    if (colonIdx === -1) return;
+                    let k = pair.slice(0, colonIdx).trim().replace(/^['"]|['"]$/g, '').toLowerCase();
+                    let v = pair.slice(colonIdx + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
+                    if (k === 'x') params.x = v;
+                    else if (k === 'y') params.y = v;
+                    else if (k === 'frames' || k === 'frame' || k === 'f' || k === 'duration') params.frames = v;
+                    else if (k === 'randx' || k === 'rx' || k === 'randomx') params.randX = v;
+                    else if (k === 'randy' || k === 'ry' || k === 'randomy') params.randY = v;
+                    else if (k === 'rand' || k === 'random') { params.randX = v; params.randY = v; }
+                });
+            } else if (inner.length > 0) {
+                let args = splitArgs(inner).map(s => s.trim().replace(/^(['"])(.*)\1$/, '$2'));
+                if (args[0] !== undefined && args[0] !== '') params.x = args[0];
+                if (args[1] !== undefined && args[1] !== '') params.y = args[1];
+                if (args[2] !== undefined && args[2] !== '') params.frames = args[2];
+                if (args.length >= 5) {
+                    if (args[3] !== '') params.randX = args[3];
+                    if (args[4] !== '') params.randY = args[4];
+                } else if (args.length === 4 && args[3] !== '') {
+                    params.randX = args[3];
+                    params.randY = args[3];
+                }
+            }
+            return { type: 'moving', params, indent };
+        }
+
         function _codeToBlocksBrace(code) {
             // トークン列に変換：各行を行ごとに処理しつつ { } を独立トークンとして扱う
             // アルゴリズム：再帰的に { } を認識してネストを解析し、indentを付ける
@@ -3326,7 +4026,8 @@ function customCardMakerSwitchMode(mode) {
                 let indent = Math.max(0, Math.min(20, currentIndent));
 
                 const makeBlock = (trimmed, indent) => {
-                    let block = null;
+                    let block = parseFuncDefOrReturn(trimmed, indent);
+                    if (block) return block;
                     let mBullet = trimmed.match(/^bullet\(([\s\S]*)\)$/i);
                     if (mBullet) {
                         let p = parseBulletParams(mBullet[1]);
@@ -3418,6 +4119,8 @@ function customCardMakerSwitchMode(mode) {
                         }
                         block = { type: 'move_owner', params: { preset, duration }, indent };
                     }
+                    let mMoving = parseMovingBlockCall(trimmed, indent);
+                    if (mMoving) block = mMoving;
                     let mBounce = trimmed.match(/^(?:bounce|壁で跳ね返る|壁で反射する)(?:\(\))?$/i);
                     if (mBounce) block = { type: 'bounce', params: {}, indent };
                     let mBounceAll = trimmed.match(/^(?:bounceAll|bounce_all|全方位で反射する|全画面反射|全方位反射)(?:\(\))?$/i);
@@ -3807,7 +4510,10 @@ function customCardMakerSwitchMode(mode) {
                                             else {
                                                 let mConst = trimmed.match(/^(const|let|var)\s+([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/i);
                                                 if (mConst) block = { type: 'const_var', params: { name: mConst[2], value: mConst[3] }, indent };
-                                                else { let mSet = trimmed.match(/^([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/); if (mSet) block = { type: 'set_var', params: { name: mSet[1], value: mSet[2] }, indent }; }
+                                                else {
+                                                    block = parseUserFuncCallLine(trimmed, indent, true);
+                                                    if (!block) { let mSet = trimmed.match(/^([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/); if (mSet) block = { type: 'set_var', params: { name: mSet[1], value: mSet[2] }, indent }; }
+                                                }
                                             }
                                         }
                                     }
@@ -3815,6 +4521,7 @@ function customCardMakerSwitchMode(mode) {
                             }
                         }
                     }
+                    if (!block) block = parseUserFuncCallLine(trimmed, indent, false);
                     return block;
                 };
 
@@ -3925,8 +4632,8 @@ function customCardMakerSwitchMode(mode) {
                 
                 if (trimmed === "" || trimmed === "{" || trimmed === "}" || trimmed.startsWith("//")) return;
                 
-                let block = null;
-                
+                let block = parseFuncDefOrReturn(trimmed, indent);
+                if (!block) {
                 let mPlaySound = trimmed.match(/^playSound\((.*?)\)$/i);
                 if (mPlaySound) {
                     let args = splitArgs(mPlaySound[1]).map(s => {
@@ -4035,6 +4742,8 @@ function customCardMakerSwitchMode(mode) {
                     }
                     block = { type: 'move_owner', params: { preset, duration }, indent: indent };
                 }
+                let mMoving = parseMovingBlockCall(trimmed, indent);
+                if (mMoving) block = mMoving;
                 let mBounce = trimmed.match(/^(?:bounce|壁で跳ね返る|壁で反射する)(?:\(\))?$/i);
                 if (mBounce) {
                     block = { type: 'bounce', params: {}, indent: indent };
@@ -4575,7 +5284,10 @@ function customCardMakerSwitchMode(mode) {
                                         } else {
                                             let mConst = trimmed.match(/^(const|let|var)\s+([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/i);
                                             if (mConst) { block = { type: 'const_var', params: { name: mConst[2].trim(), value: mConst[3].trim() }, indent: indent }; }
-                                            else { let mSet = trimmed.match(/^([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/); if (mSet) { block = { type: 'set_var', params: { name: mSet[1].trim(), value: mSet[2].trim() }, indent: indent }; } }
+                                            else {
+                                                block = parseUserFuncCallLine(trimmed, indent, true);
+                                                if (!block) { let mSet = trimmed.match(/^([^\s+\-*/=(),;{}]+)\s*=\s*(.+)$/); if (mSet) { block = { type: 'set_var', params: { name: mSet[1].trim(), value: mSet[2].trim() }, indent: indent }; } }
+                                            }
                                         }
                                     }
                                 }
@@ -4583,6 +5295,8 @@ function customCardMakerSwitchMode(mode) {
                         }
                     }
                 }
+                }
+                if (!block) block = parseUserFuncCallLine(trimmed, indent, false);
                 
                 if (block) {
                     blocks.push(block);

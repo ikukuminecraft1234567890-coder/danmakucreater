@@ -541,8 +541,8 @@ function spawnPlayerShipShot(shipType, isBoss) {
                 team: 'PLAYER',
                 isNormal: true,
                 isMissile: true,
-                customDmg: 4,
-                explosionDmg: 3,
+                customDmg: 6,
+                explosionDmg: 5,
                 explosionRadius: 58,
                 age: 0,
                 update: updatePlayerMissile
@@ -687,16 +687,16 @@ function spawnPlayerShipShot(shipType, isBoss) {
             vx: 0,
             vy: speed,
             radius: 88,
-            hitRadius: 64,
+            hitRadius: 60,
             drawSize: 192,
             spinAngle: 0,
             spinSpeed: 8.5,
             team: 'PLAYER',
             isNormal: true,
             isIdol: true,
-            customDmg: 25,
-            explosionRadius: 135,
-            explosionDmg: 120,
+            customDmg: 15,
+            explosionRadius: 120,
+            explosionDmg: 100,
             age: 0,
             update: updatePlayerIdolShot
         });
@@ -728,7 +728,7 @@ function spawnPlayerShipShot(shipType, isBoss) {
         }
         return;
     }
-    // Default: ノーマル型 (Normal: 正面2本＋左右各2本の計6way、1本あたり1/3火力)
+    // Default: ノーマル型 (Normal: 正面2本＋左右各2本の計6way)
     const pSpeed = isBoss ? 2200 : 1100;
     const normalWays = [
         { ox: -9, oy: -14, spread: -0.09 },
@@ -749,7 +749,7 @@ function spawnPlayerShipShot(shipType, isBoss) {
             radius: 6,
             team: 'PLAYER',
             isNormal: true,
-            customDmg: 5 / 3
+            customDmg: 2.25
         });
     }
 }
@@ -8979,7 +8979,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 'warningTime', 'activeTime', 'laserWidth', 'targetX', 'targetY',
                 'distance', 'multf', 'multlr', 'hitmultf', 'hitmultlr',
                 'growTime', 'keepTime', 'shrinkTime',
-                'frames', 'way', 'health', 'hp', 'turnSpeed', 'stepVal', 'x', 'y'
+                'frames', 'way', 'health', 'hp', 'turnSpeed', 'stepVal', 'x', 'y', 'randX', 'randY'
             ]);
 
             for (let block of flatBlocks) {
@@ -9026,18 +9026,37 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 let parent = stack[stack.length - 1];
                 parent.children.push(b);
                 
-                if (block.type === 'repeat' || block.type === 'forever' || block.type === 'while' || block.type === 'if' || block.type === 'once') {
+                if (block.type === 'repeat' || block.type === 'forever' || block.type === 'while' || block.type === 'if' || block.type === 'once' || block.type === 'func_def') {
                     stack.push({ indent: block.indent, children: b.children });
                 }
             }
             return root;
+        }
+        function extractFunctionDefinitions(compiledBlocks) {
+            const map = {};
+            const walk = (list) => {
+                if (!Array.isArray(list)) return;
+                for (let i = 0; i < list.length; i++) {
+                    const b = list[i];
+                    if (!b) continue;
+                    if (b.type === 'func_def' && b.params && b.params.name) {
+                        const fnName = String(b.params.name).trim();
+                        if (fnName) map[fnName] = b;
+                    }
+                    if (Array.isArray(b.children) && b.children.length > 0) {
+                        walk(b.children);
+                    }
+                }
+            };
+            walk(compiledBlocks);
+            return map;
         }
         function isParallelRootBlock(block) {
             return block && ['repeat', 'forever', 'while', 'if', 'once'].includes(block.type);
         }
 
         function createParallelThreadsForState(state) {
-            const rootBlocks = state.blocks || [];
+            const rootBlocks = (state.blocks || []).filter(b => !b || b.type !== 'func_def');
             if (rootBlocks.filter(isParallelRootBlock).length < 2) return;
 
             const setupBlocks = [];
@@ -9086,6 +9105,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 constVars: state.constVars,
                 speedScaleApplied: state.speedScaleApplied,
                 id: state.id,
+                functions: state.functions || {},
                 bulletScript: state.bulletScript,
                 magicCircleScript: state.magicCircleScript
             }));
@@ -9098,6 +9118,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             thread.lifetimeOnce = parent.lifetimeOnce;
             thread.constVars = parent.constVars;
             thread.speedScaleApplied = parent.speedScaleApplied;
+            thread.functions = parent.functions || thread.functions;
             thread.id = parent.id;
             thread.bulletScript = parent.bulletScript;
             thread.magicCircleScript = parent.magicCircleScript;
@@ -10001,6 +10022,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             variables.angle = Math.atan2(dy, dx) * 180 / Math.PI;
 
             let compiledBlocks = compileIndentedBlocks(JSON.parse(JSON.stringify(script || [])));
+            let functions = extractFunctionDefinitions(compiledBlocks);
 
             let compiledFn = null;
             if (patternId) {
@@ -10014,6 +10036,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             let state = {
                 id: patternId,
                 blocks: compiledBlocks,
+                functions: functions,
                 compiledFn: compiledFn,
                 pc: 0,
                 waitTimer: 0,

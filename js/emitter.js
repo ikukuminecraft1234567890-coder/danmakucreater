@@ -10,10 +10,120 @@ function applyEasing(t, easing) {
 }
 
 
-function hasDirectWaitInBlocks(blocks) {
+function splitFuncCallArgsStr(str) {
+    const s = String(str || '').trim();
+    if (!s) return [];
+    const args = [];
+    let current = '';
+    let depth = 0;
+    let quote = null;
+    for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (quote) {
+            if (ch === quote && s[i - 1] !== '\\') quote = null;
+            current += ch;
+        } else if (ch === '"' || ch === "'" || ch === '`') {
+            quote = ch;
+            current += ch;
+        } else if (ch === '(' || ch === '[' || ch === '{') {
+            depth++;
+            current += ch;
+        } else if (ch === ')' || ch === ']' || ch === '}') {
+            depth--;
+            current += ch;
+        } else if (ch === ',' && depth === 0) {
+            args.push(current.trim());
+            current = '';
+        } else {
+            current += ch;
+        }
+    }
+    if (current.trim() !== '') args.push(current.trim());
+    return args;
+}
+
+function restoreFuncFrameParams(state, funcFrame, returnValue) {
+    if (!state || !state.variables || !funcFrame) return;
+    if (Array.isArray(funcFrame.savedParams)) {
+        for (let i = 0; i < funcFrame.savedParams.length; i++) {
+            const sp = funcFrame.savedParams[i];
+            if (sp.hadProp) state.variables[sp.name] = sp.prevVal;
+            else delete state.variables[sp.name];
+        }
+    }
+    if (funcFrame.assignTo) {
+        const val = returnValue !== undefined ? returnValue : (funcFrame.returnValue !== undefined ? funcFrame.returnValue : 0);
+        if (typeof setScriptVariable === 'function') {
+            setScriptVariable(state, funcFrame.assignTo, val, false);
+        } else {
+            state.variables[funcFrame.assignTo] = val;
+        }
+    }
+}
+
+function enterFuncCallBlock(state, block) {
+    const fnName = (block.params && block.params.name) ? String(block.params.name).trim() : '';
+    const fnDef = (state.functions && fnName) ? state.functions[fnName] : null;
+    if (!fnDef) return true; // advancePC = true if undefined
+
+    const paramNames = (fnDef.params && fnDef.params.args)
+        ? String(fnDef.params.args).split(',').map(s => s.trim()).filter(Boolean)
+        : [];
+    const argExprs = (block.params && block.params.args)
+        ? splitFuncCallArgsStr(block.params.args)
+        : [];
+    const argValues = argExprs.map(expr => (typeof evalValue === 'function') ? evalValue(expr, state.variables) : evalExpr(expr, state.variables));
+    const savedParams = paramNames.map(pName => ({
+        name: pName,
+        hadProp: Object.prototype.hasOwnProperty.call(state.variables, pName),
+        prevVal: state.variables[pName]
+    }));
+    for (let i = 0; i < paramNames.length; i++) {
+        state.variables[paramNames[i]] = (i < argValues.length && argValues[i] !== undefined) ? argValues[i] : 0;
+    }
+    state.stack.push({
+        type: 'func_call',
+        pc: 0,
+        blocks: fnDef.children || [],
+        savedParams,
+        assignTo: (block.params && block.params.assignTo) ? String(block.params.assignTo).trim() : '',
+        returnValue: 0
+    });
+    return false; // advancePC = false
+}
+
+function executeFuncReturnBlock(state, block) {
+    const hasVal = block.params && block.params.value !== undefined && String(block.params.value).trim() !== '';
+    const retVal = hasVal
+        ? ((typeof evalValue === 'function') ? evalValue(block.params.value, state.variables, block, 'value') : evalExpr(block.params.value, state.variables, block, 'value'))
+        : 0;
+    while (state.stack.length > 0) {
+        const frame = state.stack.pop();
+        if (frame.type === 'func_call') {
+            restoreFuncFrameParams(state, frame, retVal);
+            if (state.stack.length > 0) state.stack[state.stack.length - 1].pc++;
+            else state.pc++;
+            return false; // advancePC = false (caller PC already advanced)
+        }
+    }
+    state.finished = true;
+    return false;
+}
+
+function hasDirectWaitInBlocks(blocks, funcMap, visited) {
     if (!blocks) return false;
     for (let b of blocks) {
+        if (!b) continue;
         if (b.type === 'wait' || b.type === 'wait_frame' || b.type === 'wf' || b.type === 'tween_var_wait') return true;
+        if (b.type === 'func_call' && funcMap && b.params && b.params.name) {
+            const fnName = String(b.params.name).trim();
+            const fnDef = funcMap[fnName];
+            const vis = visited || new Set();
+            if (fnDef && !vis.has(fnName)) {
+                vis.add(fnName);
+                if (hasDirectWaitInBlocks(fnDef.children, funcMap, vis)) return true;
+            }
+        }
     }
     return false;
 }
@@ -22,6 +132,23 @@ function syncAttackerFromEmitterVariables(state, attacker) {
     if (!state || !state.variables || !attacker) return;
     let isPlayerSide = state.isPlayerSide;
     let canvasHeight = window.canvas ? window.canvas.height : 896;
+
+    const isActualUnit = (typeof player !== 'undefined' && attacker === player)
+        || (typeof cpu !== 'undefined' && attacker === cpu)
+        || (typeof cpu2 !== 'undefined' && attacker === cpu2);
+    if (isActualUnit && typeof customOwnerPositionLocks !== 'undefined') {
+        const isBoss2 = !isPlayerSide && ((state.bossOwner === 'CPU2') || (typeof cpu2 !== 'undefined' && attacker === cpu2) || (attacker && attacker.bossOwner === 'CPU2') || (attacker && attacker.bossKey === 'CPU2'));
+        const ownerKey = isPlayerSide ? 'PLAYER' : (isBoss2 ? 'CPU2' : 'CPU');
+        const slideLock = customOwnerPositionLocks[ownerKey];
+        if (slideLock && slideLock.elapsed < slideLock.duration) {
+            state.variables.ex = attacker.x;
+            state.variables.ey = isPlayerSide ? (canvasHeight - attacker.y) : attacker.y;
+            state.variables.exy = `${attacker.x},${state.variables.ey}`;
+            state.variables.x = attacker.x;
+            state.variables.y = state.variables.ey;
+            return;
+        }
+    }
 
     let targetX = null;
     let targetY = null;
@@ -210,6 +337,14 @@ function stepEmitter(c, state, attacker, target, dt) {
                 state.variables.x = attacker.x;
                 state.variables.y = state.variables.ey;
             } else {
+                if (slideLock && slideLock.duration > 0 && !slideLock.endSynced) {
+                    slideLock.endSynced = true;
+                    state.variables.ex = slideLock.targetX;
+                    state.variables.ey = isPlayerSide ? (canvas.height - slideLock.targetY) : slideLock.targetY;
+                    state.variables.exy = `${slideLock.targetX},${state.variables.ey}`;
+                    state.variables.x = slideLock.targetX;
+                    state.variables.y = state.variables.ey;
+                }
                 syncAttackerFromEmitterVariables(state, attacker);
             }
             state.variables.txy = `${state.variables.tx},${state.variables.ty}`;
@@ -336,6 +471,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                         thread.constVars = state.constVars;
                         thread.lifetimeOnce = state.lifetimeOnce;
                         thread.speedScaleApplied = state.speedScaleApplied;
+                        thread.functions = state.functions;
                         stepEmitter(c, thread, attacker, target, dt);
                         if (!thread.finished) allDone = false;
                     }
@@ -374,7 +510,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                         let loopState = state.stack[state.stack.length - 1];
                         if (loopState.forever) {
                             loopState.pc = 0;
-                            if (!hasDirectWaitInBlocks(loopState.blocks)) {
+                            if (!hasDirectWaitInBlocks(loopState.blocks, state.functions)) {
                                 state.waitTimer = Math.max(state.waitTimer || 0, dt || (1/60));
                                 break;
                             }
@@ -382,13 +518,22 @@ function stepEmitter(c, state, attacker, target, dt) {
                         } else if (loopState.type === 'while') {
                             if (evalCondition(loopState.cond || 'false', state.variables)) {
                                 loopState.pc = 0;
-                                if (!hasDirectWaitInBlocks(loopState.blocks)) {
+                                if (!hasDirectWaitInBlocks(loopState.blocks, state.functions)) {
                                     state.waitTimer = Math.max(state.waitTimer || 0, dt || (1/60));
                                     break;
                                 }
                                 continue;
                             }
                             state.stack.pop();
+                            if (state.stack.length > 0) {
+                                state.stack[state.stack.length - 1].pc++;
+                            } else {
+                                state.pc++;
+                            }
+                            continue;
+                        } else if (loopState.type === 'func_call') {
+                            state.stack.pop();
+                            restoreFuncFrameParams(state, loopState);
                             if (state.stack.length > 0) {
                                 state.stack[state.stack.length - 1].pc++;
                             } else {
@@ -512,6 +657,21 @@ function stepEmitter(c, state, attacker, target, dt) {
                         advancePC = executeOnceBlock(block, state);
                         break;
                     }
+                    case 'func_def': {
+                        if (block.params && block.params.name) {
+                            state.functions = state.functions || {};
+                            state.functions[String(block.params.name).trim()] = block;
+                        }
+                        break;
+                    }
+                    case 'func_call': {
+                        advancePC = enterFuncCallBlock(state, block);
+                        break;
+                    }
+                    case 'func_return': {
+                        advancePC = executeFuncReturnBlock(state, block);
+                        break;
+                    }
 
                     case 'shared_var': {
                         let varName = block.params.name;
@@ -625,13 +785,50 @@ function stepEmitter(c, state, attacker, target, dt) {
                         setCustomOwnerPosition(owner, preset, duration);
                         applyCustomOwnerPositionLock(owner, 0);
                         
-                        // 移動先の座標を取得して ex, ey, exy に即座に反映させ、古い座標への引き戻しを防ぐ
-                        if (typeof getCustomOwnerPosition !== 'undefined') {
+                        // 即時移動時は移動先座標を ex, ey, exy に即座に反映させる（スライド時は完了時に同期）
+                        if ((Number(duration) || 0) <= 0 && typeof getCustomOwnerPosition !== 'undefined') {
                             const targetPos = getCustomOwnerPosition(owner, preset);
                             if (targetPos) {
                                 state.variables.ex = targetPos.x;
                                 state.variables.ey = isPlayerSide ? (canvas.height - targetPos.y) : targetPos.y;
                                 state.variables.exy = `${targetPos.x},${state.variables.ey}`;
+                                state.variables.x = targetPos.x;
+                                state.variables.y = state.variables.ey;
+                            }
+                        }
+                        break;
+                    }
+                    case 'moving': {
+                        const owner = attacker === player ? 'PLAYER' : ((state.bossOwner === 'CPU2' || (typeof cpu2 !== 'undefined' && attacker === cpu2) || (attacker && attacker.bossOwner === 'CPU2')) ? 'CPU2' : 'CPU');
+                        const rawX = Number(evalExpr(block.params.x !== undefined ? block.params.x : '384', state.variables, block, 'x'));
+                        const rawY = Number(evalExpr(block.params.y !== undefined ? block.params.y : '180', state.variables, block, 'y'));
+                        const framesVal = Number(evalExpr(block.params.frames !== undefined ? block.params.frames : '60', state.variables, block, 'frames'));
+                        const randXVal = Number(evalExpr(block.params.randX !== undefined ? block.params.randX : '0', state.variables, block, 'randX'));
+                        const randYVal = Number(evalExpr(block.params.randY !== undefined ? block.params.randY : '0', state.variables, block, 'randY'));
+
+                        const baseX = isNaN(rawX) ? (PLAY_WIDTH / 2) : rawX;
+                        const baseY = isNaN(rawY) ? (canvas.height * 0.2) : rawY;
+                        const rx = isNaN(randXVal) ? 0 : Math.abs(randXVal);
+                        const ry = isNaN(randYVal) ? 0 : Math.abs(randYVal);
+                        const framesNum = isNaN(framesVal) ? 60 : Math.max(0, framesVal);
+                        const duration = framesNum <= 0 ? 0 : (framesNum / 60);
+
+                        const finalX = baseX + (rx > 0 ? (Math.random() * 2 - 1) * rx : 0);
+                        const logicalY = baseY + (ry > 0 ? (Math.random() * 2 - 1) * ry : 0);
+                        const finalY = isPlayerSide ? (canvas.height - logicalY) : logicalY;
+                        const preset = `${finalX},${finalY}`;
+
+                        setCustomOwnerPosition(owner, preset, duration);
+                        applyCustomOwnerPositionLock(owner, 0);
+
+                        if (duration <= 0 && typeof getCustomOwnerPosition !== 'undefined') {
+                            const targetPos = getCustomOwnerPosition(owner, preset);
+                            if (targetPos) {
+                                state.variables.ex = targetPos.x;
+                                state.variables.ey = isPlayerSide ? (canvas.height - targetPos.y) : targetPos.y;
+                                state.variables.exy = `${targetPos.x},${state.variables.ey}`;
+                                state.variables.x = targetPos.x;
+                                state.variables.y = state.variables.ey;
                             }
                         }
                         break;
@@ -1782,6 +1979,7 @@ function stepEmitter(c, state, attacker, target, dt) {
 
             return {
                 blocks: compiledBlocks,
+                functions: (typeof extractFunctionDefinitions === 'function') ? extractFunctionDefinitions(compiledBlocks) : {},
                 pc: 0,
                 waitTimer: 0,
                 stack: [],
@@ -1850,28 +2048,16 @@ function stepEmitter(c, state, attacker, target, dt) {
             try {
                 let allScripts = [];
                 if (typeof activeCards !== 'undefined' && Array.isArray(activeCards)) {
+                    const scriptKeys = [
+                        'emitterScript', 'bulletScript', 'magicCircleScript',
+                        'emitterScript2', 'bulletScript2', 'magicCircleScript2'
+                    ];
                     activeCards.forEach(c => {
                         if (!c) return;
-                        if (c.emitterScript) {
-                            if (typeof c.emitterScript === 'string') {
-                                allScripts.push(c.emitterScript);
-                            } else {
-                                allScripts.push(JSON.stringify(c.emitterScript));
-                            }
-                        }
-                        if (c.bulletScript) {
-                            if (typeof c.bulletScript === 'string') {
-                                allScripts.push(c.bulletScript);
-                            } else {
-                                allScripts.push(JSON.stringify(c.bulletScript));
-                            }
-                        }
-                        if (c.magicCircleScript) {
-                            if (typeof c.magicCircleScript === 'string') {
-                                allScripts.push(c.magicCircleScript);
-                            } else {
-                                allScripts.push(JSON.stringify(c.magicCircleScript));
-                            }
+                        for (let i = 0; i < scriptKeys.length; i++) {
+                            const scriptVal = c[scriptKeys[i]];
+                            if (!scriptVal) continue;
+                            allScripts.push(typeof scriptVal === 'string' ? scriptVal : JSON.stringify(scriptVal));
                         }
                     });
                 }
@@ -2477,7 +2663,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 let loopState = stack[stackLen - 1];
                                 if (loopState.forever) {
                                     loopState.pc = 0;
-                                    if (!hasDirectWaitInBlocks(loopState.blocks)) {
+                                    if (!hasDirectWaitInBlocks(loopState.blocks, state.functions)) {
                                         state.waitTimer = Math.max(state.waitTimer || 0, dt || (1/60));
                                         break;
                                     }
@@ -2485,7 +2671,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 } else if (loopState.type === 'while') {
                                     if (evalCondition(loopState.cond || 'false', vars)) {
                                         loopState.pc = 0;
-                                        if (!hasDirectWaitInBlocks(loopState.blocks)) {
+                                        if (!hasDirectWaitInBlocks(loopState.blocks, state.functions)) {
                                             state.waitTimer = Math.max(state.waitTimer || 0, dt || (1/60));
                                             break;
                                         }
@@ -2494,6 +2680,15 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     stack.pop();
                                     if (stack.length > 0) {
                                         stack[stack.length - 1].pc++;
+                                    } else {
+                                        state.pc++;
+                                    }
+                                    continue;
+                                } else if (loopState.type === 'func_call') {
+                                    state.stack.pop();
+                                    restoreFuncFrameParams(state, loopState);
+                                    if (state.stack.length > 0) {
+                                        state.stack[state.stack.length - 1].pc++;
                                     } else {
                                         state.pc++;
                                     }
@@ -2631,6 +2826,21 @@ function stepEmitter(c, state, attacker, target, dt) {
                             }
                             case 'once': {
                                 advancePC = executeOnceBlock(block, state);
+                                break;
+                            }
+                            case 'func_def': {
+                                if (block.params && block.params.name) {
+                                    state.functions = state.functions || {};
+                                    state.functions[String(block.params.name).trim()] = block;
+                                }
+                                break;
+                            }
+                            case 'func_call': {
+                                advancePC = enterFuncCallBlock(state, block);
+                                break;
+                            }
+                            case 'func_return': {
+                                advancePC = executeFuncReturnBlock(state, block);
                                 break;
                             }
                             case 'set_laser': {
@@ -4195,6 +4405,10 @@ function stepEmitter(c, state, attacker, target, dt) {
                 case 'aim_from_enemy':
                 case 'aim_at_coord':
                 case 'move_owner':
+                case 'moving':
+                case 'func_def':
+                case 'func_call':
+                case 'func_return':
                 case 'to_front':
                 case 'to_back':
                 case 'floor_var':
@@ -4533,6 +4747,9 @@ function stepEmitter(c, state, attacker, target, dt) {
             'wait': ['duration'],
             'if': ['cond'],
             'once': [],
+            'func_def': ['name', 'args'],
+            'func_call': ['name', 'args', 'assignTo'],
+            'func_return': ['value'],
             'const_var': ['name', 'value'],
             'shared_var': ['name', 'value', 'isConst'],
             'set_var': ['name', 'value'],
@@ -4547,6 +4764,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             'aim_at_coord': ['targetX', 'targetY'],
             'move_owner': ['preset', 'duration'],
             'slide_owner': ['preset', 'duration'],
+            'moving': ['x', 'y', 'frames', 'randX', 'randY'],
             'spawn_bullet': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_bullet_resist': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_trail': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
@@ -4580,11 +4798,12 @@ function stepEmitter(c, state, attacker, target, dt) {
 
         const BLOCK_TYPE_MAP = {
             'repeat': 'r', 'forever': 'f', 'wait': 'w', 'if': 'i', 'once': 'o',
+            'func_def': 'fd', 'func_call': 'fc', 'func_return': 'fr',
             'const_var': 'v', 'shared_var': 'sv', 'set_var': 's', 'change_var': 'c',
             'tween_var': 't', 'tween_var_wait': 'tw',
             'tween_angle': 'ta', 'tween_angle_wait': 'taw',
             'set_laser': 'sl',
-            'aim_at_target': 'a', 'aim_from_enemy': 'afe', 'aim_at_coord': 'ac', 'move_owner': 'm', 'slide_owner': 'd',
+            'aim_at_target': 'a', 'aim_from_enemy': 'afe', 'aim_at_coord': 'ac', 'move_owner': 'm', 'slide_owner': 'd', 'moving': 'mv',
             'spawn_bullet': 'sb', 'spawn_bullet_resist': 'sbr', 
             'spawn_trail': 'st', 'spawn_trail_resist': 'str',
             'spawn_ring': 'sr', 'spawn_ring_resist': 'srr', 

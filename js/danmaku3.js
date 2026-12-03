@@ -907,6 +907,266 @@ if (shottype == 8) {
 }
     `,
     magicCircleScript: ``
+},{
+    difficulty: "LUNATIC",
+    name: "地霊符「核熱猫乱歩」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "mantle",
+    bossMode: "double",
+    hp2: 1500,
+    x_offset2: 115,
+    y_offset2: 0,
+    hp: 2000,
+    duration: 40,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 0,
+    despawnTime: 1.5,
+    emitterScript: `
+while (true) {
+    bullet({ "type": "normal", "image": "light", "speed": 300 + random(-90,90), "angle": 90 + random(-1,1), "radius": 20, "hitRadius": 100, "x": , "color": "#ffaa33", "way": 9, "distance": 0, "blend": "lighter", "auraRange": 6 })
+    playSound("don00")
+    moving(383, 183, 45, 330, 100)
+    wf(45)
+}
+    `,
+    bulletScript: `
+once {
+    tween("radius", 30, 10, "frames", 200)
+}
+hitRadius = radius * 5
+    `,
+    magicCircleScript: ``,
+    emitterScript2: `
+function myFunc() {
+    bullet({ "type": "normal", "image": "bluekunai2", "speed": 0, "angle": random(0,360), "radius": 11, "hitRadius": 5, "way": 32, "susumu": 50, "tik": 10 })
+    bullet({ "type": "normal", "image": "bluekunai2", "speed": 0, "angle": random(0,360), "radius": 11, "hitRadius": 5, "way": 32, "susumu": 90, "tik": 0 })
+}
+while (true) {
+    myFunc()
+    moving(187, 166, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(376, 195, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(644, 244, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(378, 287, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(93, 329, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(380, 379, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(675, 433, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(387, 501, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(152, 551, 30, 50, 50)
+    wf(30)
+    myFunc()
+    moving(500, 176, 120)
+    wf(180)
+}
+    `,
+    bulletScript2: `
+once {
+    advance(susumu)
+    imageTo("whitekunai2")
+    playSound("shot")
+    wf(60 + tik)
+    imageTo("bluekunai2")
+    tween("speed", 0, 260, "seconds", 1)
+}
+    `,
+    magicCircleScript2: ``
+},{
+    difficulty: "HARD",
+    name: "紅魔符「ヴァンパイアディレクション」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "scarlet_mansion",
+    bossMode: "double",
+    hp2: 600,
+    x_offset2: 0,
+    y_offset2: 0,
+    hp: 1600,
+    duration: 60,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 300,
+    despawnTime: 1.5,
+    emitterScript: `
+while (true) {
+    bullet({ "type": "normal", "image": "redbig2", "speed": 700 + random(-100,100), "angle": -90 + random(-10,10), "radius": 40, "hitRadius": 20, "x": random(-80,80), "y": random(-80,80), "way": 7, "distance": 35, "distanceType": "step", "blend": "lighter" })
+    playSound("shot")
+    wf(15)
+    moving(385, 424, 20, 200, 101)
+    wf(50)
+}
+    `,
+    bulletScript: `
+once {
+    aaa = random(-5,5)
+}
+if (frame == 2 * n) {
+    bullet({ "type": "normal", "image": "redbig", "angle": cardFrame * aaa, "radius": 12, "hitRadius": 5, "color": "#ffaa33", "blend": "lighter" })
+}
+    `,
+    magicCircleScript: `
+once {
+    tween("speed", 10, 200, "seconds", 3)
+}
+    `,
+    emitterScript2: `
+while (true) {
+    wf(200)
+    for (let i = 0; i < 30; i++) {
+        playSound("shot")
+        bullet({ "type": "normal", "image": "blueknife", "speed": 360, "angle": frame * 4.21, "radius": 25, "hitRadius": 5, "way": 3, "distance": 40, "distanceType": "step" })
+        wf(3)
+    }
+    moving(383, 218, 10, 300, 100)
+}
+    `,
+    bulletScript2: `
+if (isBounced) {
+    once {
+        bounce()
+        spriteAngle = angle
+        speed = speed * 0.75
+    }
+}
+    `,
+    magicCircleScript2: ``
+},{
+    difficulty: "NORMAL",
+    name: "傘符「多々良転車台」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "sky_ruin",
+    hp: 1600,
+    duration: 50,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 0,
+    despawnTime: 0.1,
+    emitterScript: `
+while (true) {
+    ng = 450
+    once {
+        s = 1
+    }
+    ag = -450
+    for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 50; i++) {
+            bullet({ "type": "normal", "image": "cyandiamond", "speed": 50, "angle": ag, "radius": 12, "hitRadius": 5, "way": 9, "distance": 28, "distanceType": "step", "transparency": 100 })
+            wf(1)
+            ag += 7.2 * s
+            ng -= 1.5
+        }
+        for (let i = 0; i < 50; i++) {
+            bullet({ "type": "normal", "image": "cyandiamond", "speed": 50, "angle": ag, "radius": 12, "hitRadius": 5, "way": 9, "distance": 30, "distanceType": "step", "transparency": 100 })
+            wf(1)
+            ag += 7.2 * s
+            ng -= 1.5
+        }
+    }
+    s = s * -1
+}
+    `,
+    bulletScript: `
+once {
+    imageTo("bluebig2")
+    transparency = 0
+    radius = 50
+    advance(ng)
+    wf(2)
+als = random(0,9)
+    if (als == 0..1) {
+        bullet({ "type": "normal", "image": "bluediamond", "angle": random(0,360), "radius": 13, "hitRadius": 1 })
+    }
+    imageTo("aquanormal")
+    tween("transparency", 100, 0, "frames", 10)
+    tween("radius", 40, 13, "frames", 10)
+    wf(10)
+    imageTo("cyandiamond")
+    tween("speed", 400, 250, "frames", 20)
+    wf(50)
+    imageTo("aquadiamond")
+    tween("speed", 250, 600, "frames", 50, "easeIn")
+}
+    `,
+    magicCircleScript: ``
+},{
+    difficulty: "HARD",
+    name: "宝塔「オーリエイトトレジャー」",
+    desc: "オリジナルの弾幕パターン。",
+    bg: "makai_esoteria",
+    hp: 1200,
+    duration: 50,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 0,
+    despawnTime: 1.5,
+    emitterScript: `
+while (true) {
+    for (let i = 0; i < 12; i++) {
+        bullet({ "type": "trail", "speed": 0, "angle": 90 + 15 + angle, "radius": 40, "hitRadius": 30, "color": "#33ffff", "blend": "lighter", "growTime": 0.6, "keepTime": 0.3, "shrinkTime": 0.5, "round": true })
+        angle += 30
+        wf(3)
+    }
+    for (let i = 0; i < 12; i++) {
+        bullet({ "type": "trail", "speed": 0, "angle": 90 + angle, "radius": 40, "hitRadius": 30, "color": "#ffdd33", "blend": "lighter", "growTime": 0.6, "keepTime": 0.3, "shrinkTime": 0.5, "round": true })
+        angle += 30
+        wf(0)
+    }
+    wf(180)
+    moving(384, 180, 30, 200, 50)
+    wf(390)
+}
+    `,
+    bulletScript: `
+once {
+    wf(1)
+    speed = 2000
+}
+if (color==#33ffff) {
+    once {
+        wf(1)
+        speed = 0
+    }
+    bullet({ "type": "normal", "image": "bluenormal", "speed": 0, "radius": 50, "hitRadius": 0, "x": , "y": , "color": "#888888", "blend": "lighter", "transparency": 100, "gl": 1, "lg": 0 })
+    bullet({ "type": "normal", "image": "bluenormal", "speed": 0, "radius": 50, "hitRadius": 0, "x": , "y": , "color": "#888888", "blend": "lighter", "transparency": 100, "gl": 1, "lg": 180 })
+    advance(20)
+}
+if (color==#ffdd33) {
+    once {
+        wf(1)
+        speed = 0
+    }
+    bullet({ "type": "normal", "image": "goldnormal", "speed": 0, "radius": 50, "hitRadius": 0, "x": , "y": , "color": "#888888", "blend": "lighter", "transparency": 100, "gl": -1, "lg": 0 })
+    bullet({ "type": "normal", "image": "goldnormal", "speed": 0, "radius": 50, "hitRadius": 0, "x": , "y": , "color": "#888888", "blend": "lighter", "transparency": 100, "gl": -1, "lg": 180 })
+    advance(20)
+}
+    `,
+    magicCircleScript: `
+if (color==#888888) {
+    once {
+        wf(70)
+        tween("transparency", 100, 0, "frames", 10)
+        tween("radius", 40, 12, "frames", 10)
+        hitRadius = 3
+        wf(40)
+        angle += lg + ((gl * cardFrame) * 15.5)
+        tween("speed", 0, 150, "frames", 500)
+    }
+}
+    `
 }
 ];
 

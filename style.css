@@ -1215,6 +1215,7 @@ html,
         .color-control { background: #d35400 !important; }
         .color-vars { background: #8e44ad !important; }
         .color-action { background: #c0392b !important; }
+        .color-func { background: #0d7a6f !important; }
 
         .maker-block {
             display: flex;
@@ -1583,6 +1584,7 @@ html,
         .color-vars { background: linear-gradient(135deg, #77349a, #592073) !important; }
         .color-motion { background: linear-gradient(135deg, #1e6f9f, #164e74) !important; }
         .color-action { background: linear-gradient(135deg, #a93226, #7c211a) !important; }
+        .color-func { background: linear-gradient(135deg, #0e7c71, #09524b) !important; }
 
         /* Custom card editor compact readability */
         #card-maker-editor-view {
@@ -1649,6 +1651,7 @@ html,
         .maker-block.color-vars { background-color: #563071 !important; border-left-color: #d990ff !important; }
         .maker-block.color-motion { background-color: #145f87 !important; border-left-color: #69d8ff !important; }
         .maker-block.color-action { background-color: #83281f !important; border-left-color: #ff8d7e !important; }
+        .maker-block.color-func { background-color: #0b5952 !important; border-left-color: #5efce8 !important; }
         .maker-block.color-unknown { background-color: #3e3e3e !important; border-left-color: #888888 !important; }
         .maker-block select,
         .maker-block input[type="text"] {
@@ -2757,5 +2760,232 @@ html,
             }
             .ship-modal-confirm-btn {
                 width: 100% !important;
+            }
+        }
+
+        /* moving 座標ピッカーモーダル & ボタン */
+        .moving-picker-btn {
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #00ffcc;
+            background: rgba(0, 255, 204, 0.12);
+            border: 1px solid rgba(0, 255, 204, 0.55);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .moving-picker-btn:hover {
+            background: rgba(0, 255, 204, 0.25);
+            border-color: #00ffcc;
+            box-shadow: 0 0 8px rgba(0, 255, 204, 0.35);
+        }
+        .moving-picker-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Meiryo', sans-serif !important;
+        }
+        .moving-picker-modal.hidden {
+            display: none !important;
+        }
+        .moving-picker-panel {
+            width: min(760px, 96vw);
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: #0d1117;
+            border: 1.5px solid #00ffcc;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 255, 204, 0.22);
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .moving-picker-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: linear-gradient(90deg, #00382b 0%, #001a14 100%);
+            border-bottom: 1px solid rgba(0, 255, 204, 0.35);
+            flex-shrink: 0;
+        }
+        .moving-picker-header h4 {
+            margin: 0;
+            color: #00ffcc;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .moving-picker-body {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            justify-content: center;
+            min-height: 0;
+        }
+        .moving-picker-stage-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        #moving-picker-canvas {
+            width: 360px;
+            height: 420px;
+            max-width: 100%;
+            border: 1.5px solid rgba(0, 255, 204, 0.5);
+            border-radius: 6px;
+            background: #070b14;
+            cursor: crosshair;
+            touch-action: none;
+            box-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+        }
+        .moving-picker-hover-info {
+            font-size: 11px;
+            color: #9be7dc;
+            font-family: 'Consolas', monospace;
+            text-align: center;
+        }
+        .moving-picker-controls {
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .moving-picker-expr-note {
+            font-size: 11px;
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.12);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            border-radius: 5px;
+            padding: 6px 8px;
+            line-height: 1.4;
+        }
+        .moving-picker-expr-note.hidden {
+            display: none !important;
+        }
+        .moving-picker-group {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .moving-picker-group-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #7ee8ff;
+        }
+        .moving-picker-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #e6edf3;
+        }
+        .moving-picker-row label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .moving-picker-row input[type="number"] {
+            width: 72px;
+            padding: 4px 6px;
+            background: #141a29;
+            border: 1px solid rgba(0, 255, 204, 0.4);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+        .moving-picker-row input[type="number"]:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 6px rgba(0, 255, 204, 0.35);
+        }
+        .moving-picker-sec-hint {
+            font-size: 12px;
+            color: #9be7dc;
+        }
+        .moving-picker-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .moving-picker-chips button {
+            padding: 3px 7px;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: #dce7f7;
+            cursor: pointer;
+            transition: all 0.12s;
+        }
+        .moving-picker-chips button:hover {
+            background: rgba(0, 255, 204, 0.2);
+            border-color: #00ffcc;
+            color: #fff;
+        }
+        .moving-picker-instant-check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #cfd8e3;
+            cursor: pointer;
+            user-select: none;
+        }
+        .moving-picker-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 2px;
+        }
+        .moving-picker-confirm-btn {
+            flex: 1;
+            margin: 0 !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            background: linear-gradient(135deg, #005544 0%, #002211 100%) !important;
+            border-color: #00ffcc !important;
+        }
+        .moving-picker-cancel-btn {
+            width: 100px !important;
+            margin: 0 !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            font-size: 13px !important;
+            background: #222 !important;
+            border-color: #666 !important;
+        }
+        @media (max-width: 680px) {
+            .moving-picker-body {
+                flex-direction: column;
+                align-items: center;
+            }
+            #moving-picker-canvas {
+                width: min(300px, 82vw);
+                height: calc(min(300px, 82vw) * 896 / 768);
+            }
+            .moving-picker-controls {
+                width: 100%;
             }
         }
