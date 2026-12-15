@@ -2473,6 +2473,28 @@ window.compiledDanmakuListS3 = [
     "emitterScript": "\nshared bowBreak = 0\nwhile (true) {\n    bowBreak = 0\n    aimAtTarget()\n    r = 200\n    count = 30\n    base = angle\n    bx = r * cos(a)\n    by = r * sin(a)\n    for (let i = 0; i < count; i++) {\n        a = base - 90 + 180 * i / (count - 1)\n        bx = r * cos(a)\n        by = r * sin(a)\n        bullet({ \"type\": \"normal\", \"image\": \"orangebig\", \"speed\": 0, \"angle\": a, \"radius\": 50, \"hitRadius\": 4, \"x\": bx, \"y\": by, \"transparency\": 100, \"bowPart\": 1 })\n\n        bullet({ \"type\": \"normal\", \"image\": \"orangebig\", \"speed\": 0, \"angle\": a, \"radius\": 50, \"hitRadius\": 4, \"x\": bx, \"y\": by, \"transparency\": 100, \"bowPart\": 1 })\n        bullet({ \"type\": \"normal\", \"image\": \"orangebig\", \"speed\": 0, \"angle\": a, \"radius\": 50, \"hitRadius\": 4, \"x\": bx, \"y\": by, \"transparency\": 100, \"bowPart\": 1 })\n        back = 50 * cos(a - base)\n        bx2 = bx - back * cos(base)\n        by2 = by - back * sin(base)\n        bullet({ \"type\": \"normal\", \"image\": \"orangebig\", \"speed\": 0, \"angle\": a, \"radius\": 50, \"hitRadius\": 4, \"x\": bx2, \"y\": by2, \"transparency\": 100, \"bowPart\": 1 })\n        wf(1)\n    }\n    wf(10)\n    bowBreak = 1\n    playSound(\"shot\")\n    bullet({ \"type\": \"life\", \"image\": \"haniwa\", \"speed\": 500, \"angle\": base, \"radius\": 60, \"hitRadius\": 40, \"way\": 5, \"distance\": 20, \"distanceType\": \"step\", \"health\": 300, \"bowPart\": 3 })\n    wf(300)\n}\n    ",
     "bulletScript": "\nif (bowPart == 1) {\n    once {\n        tween(\"transparency\", 100, 0, \"frames\", 10)\n        tween(\"radius\", 40, 12, \"frames\", 10)\n    }\n    if (bowBreak == 1) {\n        once {\n            wf(30)\n            tween(\"speed\", 0, random(100,300), \"frames\", 30)\n            angle += random(-5,5)\n        }\n    }\n}\nif (bowPart == 3) {\n    once {\n        tween(\"speed\", 0, 600, \"frames\", 40)\n    }\n    if (isTouchEdge) {\n        once {\n            for (let i = 0; i < 15; i++) {\n                bullet({ \"type\": \"normal\", \"image\": \"yellowdiamond\", \"speed\": random(50,350), \"angle\": random(0,360), \"radius\": 12, \"hitRadius\": 3, \"x\": , \"y\": , \"accel\": -0.1 })\n                bullet({ \"type\": \"normal\", \"image\": \"orangediamond\", \"speed\": random(50,350), \"angle\": random(0,360), \"radius\": 12, \"hitRadius\": 3, \"x\": , \"y\": , \"accel\": -0.1 })\n                bullet({ \"type\": \"normal\", \"image\": \"yellowkunai2\", \"speed\": random(50,350), \"angle\": random(0,360), \"radius\": 12, \"hitRadius\": 3, \"x\": , \"y\": , \"accel\": -0.1 })\n                bullet({ \"type\": \"normal\", \"image\": \"orangekunai2\", \"speed\": random(50,350), \"angle\": random(0,360), \"radius\": 12, \"hitRadius\": 3, \"x\": , \"y\": , \"accel\": -0.1 })\n            }\n        }\n    }\n}\n    ",
     "magicCircleScript": ""
+  },
+  {
+    "difficulty": "NORMAL",
+    "name": "虹龍符「虹彩マーケット」",
+    "desc": "オリジナルの弾幕パターン。",
+    "bg": "lunar_rainbow_market",
+    "bossMode": "double",
+    "hp2": 1000,
+    "x_offset2": 115,
+    "y_offset2": 0,
+    "hp": 2000,
+    "duration": 150,
+    "maxMisses": 2,
+    "x_offset": 0,
+    "y_offset": 100,
+    "despawnTime": 1.5,
+    "emitterScript": "\nwhile (true) {\n    bullet({ \"type\": \"laser\", \"image\": \"rednormal\", \"speed\": 0, \"angle\": frame, \"radius\": 20, \"hitRadius\": 5, \"x\": random(-200,200), \"y\": random(-200,200), \"blend\": \"lighter\", \"laserWidth\": 30, \"laserLength\": 1200, \"warningTime\": 1.5, \"growTime\": 0.5, \"activeTime\": 1, \"shrinkTime\": 0.5, \"warningWidth\": 2, \"warningImage\": \"whitenormal\" })\n    bullet({ \"type\": \"laser\", \"image\": \"yellownormal\", \"speed\": 0, \"angle\": frame + 72 * 1, \"radius\": 20, \"hitRadius\": 5, \"x\": random(-200,200), \"y\": random(-200,200), \"blend\": \"lighter\", \"laserWidth\": 30, \"laserLength\": 1200, \"warningTime\": 1.5, \"growTime\": 0.5, \"activeTime\": 1, \"shrinkTime\": 0.5, \"warningWidth\": 2, \"warningImage\": \"whitenormal\" })\n    bullet({ \"type\": \"laser\", \"image\": \"greennormal\", \"speed\": 0, \"angle\": frame + 72 * 2, \"radius\": 20, \"hitRadius\": 5, \"x\": random(-200,200), \"y\": random(-200,200), \"blend\": \"lighter\", \"laserWidth\": 30, \"laserLength\": 1200, \"warningTime\": 1.5, \"growTime\": 0.5, \"activeTime\": 1, \"shrinkTime\": 0.5, \"warningWidth\": 2, \"warningImage\": \"whitenormal\" })\n    bullet({ \"type\": \"laser\", \"image\": \"bluenormal\", \"speed\": 0, \"angle\": frame +72 * 3, \"radius\": 20, \"hitRadius\": 5, \"x\": random(-200,200), \"y\": random(-200,200), \"blend\": \"lighter\", \"laserWidth\": 30, \"laserLength\": 1200, \"warningTime\": 1.5, \"growTime\": 0.5, \"activeTime\": 1, \"shrinkTime\": 0.5, \"warningWidth\": 2, \"warningImage\": \"whitenormal\" })\n    bullet({ \"type\": \"laser\", \"image\": \"purplenormal\", \"speed\": 0, \"angle\": frame + 72 * 4, \"radius\": 20, \"hitRadius\": 5, \"x\": random(-200,200), \"y\": random(-200,200), \"blend\": \"lighter\", \"laserWidth\": 30, \"laserLength\": 1200, \"warningTime\": 1.5, \"growTime\": 0.5, \"activeTime\": 1, \"shrinkTime\": 0.5, \"warningWidth\": 2, \"warningImage\": \"whitenormal\" })\n    wf(10)\n}\nwhile (true) {\n    tween(\"ddd\", 0, 900, \"frames\", 600)\n    wf(601)\n}\n    ",
+    "bulletScript": "\nonce {\n    x = ex\n    y = ey\n    advance(ddd)\n    angle += ddd * 0.5\n    angle += 180\n    spriteAngle = angle\n}\nblend = \"lighter\"\n    ",
+    "magicCircleScript": "",
+    "emitterScript2": "\nwhile (true) {\n    bullet({ \"type\": \"normal\", \"image\": \"redamulet\", \"angle\": angle + 72 * 0, \"radius\": 12, \"hitRadius\": 4 })\n    bullet({ \"type\": \"normal\", \"image\": \"yellowamulet\", \"angle\": angle + 72 * 1, \"radius\": 12, \"hitRadius\": 4 })\n    bullet({ \"type\": \"normal\", \"image\": \"greenamulet\", \"angle\": angle + 72 * 2, \"radius\": 12, \"hitRadius\": 4 })\n    bullet({ \"type\": \"normal\", \"image\": \"blueamulet\", \"angle\": angle + 72 * 3, \"radius\": 12, \"hitRadius\": 4 })\n    bullet({ \"type\": \"normal\", \"image\": \"purpleamulet\", \"angle\": angle + 72 * 4, \"radius\": 12, \"hitRadius\": 4 })\n    angle += frame * 0.325\n    wf(2)\n}\nwhile (true) {\n    moving(384, 180, 60, 250, 30)\n    wf(300)\n}\n    ",
+    "bulletScript2": "",
+    "magicCircleScript2": ""
   }
 ];
 window.sharedDanmakuListS3 = window.compiledDanmakuListS3;
@@ -2787,7 +2809,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                         let isTrail = (type === 'trail');
                         let isLaser = (type === 'laser');
                         let isLife = (type === 'life');
-                        let speed = evalExpr(bp.speed !== undefined ? bp.speed : '200', state.variables);
+                        let speed = evalExpr(bp.speed !== undefined ? bp.speed : (isLaser ? '0' : '200'), state.variables);
                         let centerAngle = evalExpr(bp.angle !== undefined ? bp.angle : (state.variables.angle !== undefined ? state.variables.angle : '0'), state.variables);
                         let bColor = window.DanmakuCompilerRuntime.resolveColorParam(bp.color || '#ff3333', state.variables);
                         
@@ -2812,7 +2834,67 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                             let hrNum = Number(bHitRadius);
                             if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                         }
-                        let bImg = isLaser ? 'none' : (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+                        let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+
+                        let lWidth = 20, lLength = 1200, lHitLength = undefined, lOffset = 0, lHitOffset = 0, lWarnT = 1.0, lGrowT = 0.15, lActT = 1.5, lShrinkT = 0.2, lWarnW = 4, lWarnImg = 'whitesimple';
+                        if (isLaser) {
+                            let rawLW = bp.laserWidth !== undefined ? bp.laserWidth : (bp.laserwidth !== undefined ? bp.laserwidth : bp.width);
+                            if (rawLW !== undefined && rawLW !== '') {
+                                lWidth = Number(evalExpr(rawLW, state.variables));
+                            } else if (bp.radius !== undefined && bp.radius !== '') {
+                                lWidth = Number(bRadius) * 2;
+                            }
+                            if (!Number.isFinite(lWidth) || lWidth <= 0) lWidth = 20;
+
+                            let rawLL = bp.laserLength !== undefined ? bp.laserLength : (bp.laserlength !== undefined ? bp.laserlength : bp.length);
+                            lLength = (rawLL !== undefined && rawLL !== '') ? Number(evalExpr(rawLL, state.variables)) : 1200;
+                            if (!Number.isFinite(lLength) || lLength < 0) lLength = 1200;
+
+                            let rawHL = bp.hitLength !== undefined ? bp.hitLength : (bp.hitlength !== undefined ? bp.hitlength : (bp.laserHitLength !== undefined ? bp.laserHitLength : bp.laserhitlength));
+                            if (rawHL !== undefined && rawHL !== '') {
+                                let hlNum = Number(evalExpr(rawHL, state.variables));
+                                if (Number.isFinite(hlNum)) lHitLength = hlNum < 0.1 ? 0 : hlNum;
+                            }
+
+                            let rawLO = bp.laserOffset !== undefined ? bp.laserOffset : (bp.laseroffset !== undefined ? bp.laseroffset : (bp.forwardOffset !== undefined ? bp.forwardOffset : bp.forwardoffset));
+                            if (rawLO !== undefined && rawLO !== '') {
+                                let loNum = Number(evalExpr(rawLO, state.variables));
+                                if (Number.isFinite(loNum)) lOffset = loNum;
+                            }
+
+                            let rawHO = bp.hitOffset !== undefined ? bp.hitOffset : (bp.hitoffset !== undefined ? bp.hitoffset : (bp.laserHitOffset !== undefined ? bp.laserHitOffset : (bp.laserhitoffset !== undefined ? bp.laserhitoffset : bp.hitForwardOffset)));
+                            if (rawHO !== undefined && rawHO !== '') {
+                                let hoNum = Number(evalExpr(rawHO, state.variables));
+                                if (Number.isFinite(hoNum)) lHitOffset = hoNum;
+                            }
+
+                            let rawWT = bp.warningTime !== undefined ? bp.warningTime : (bp.warningtime !== undefined ? bp.warningtime : bp.warnTime);
+                            lWarnT = (rawWT !== undefined && rawWT !== '') ? Number(evalExpr(rawWT, state.variables)) : 1.0;
+                            if (!Number.isFinite(lWarnT) || lWarnT < 0) lWarnT = 0;
+
+                            let rawGT = bp.growTime !== undefined ? bp.growTime : bp.growtime;
+                            lGrowT = (rawGT !== undefined && rawGT !== '') ? Number(evalExpr(rawGT, state.variables)) : 0.15;
+                            if (!Number.isFinite(lGrowT) || lGrowT < 0) lGrowT = 0;
+
+                            let rawAT = bp.activeTime !== undefined ? bp.activeTime : (bp.activetime !== undefined ? bp.activetime : bp.keepTime);
+                            lActT = (rawAT !== undefined && rawAT !== '') ? Number(evalExpr(rawAT, state.variables)) : 1.5;
+                            if (!Number.isFinite(lActT) || lActT < 0) lActT = 0;
+
+                            let rawST = bp.shrinkTime !== undefined ? bp.shrinkTime : bp.shrinktime;
+                            lShrinkT = (rawST !== undefined && rawST !== '') ? Number(evalExpr(rawST, state.variables)) : 0.2;
+                            if (!Number.isFinite(lShrinkT) || lShrinkT < 0) lShrinkT = 0;
+
+                            let rawWW = bp.warningWidth !== undefined ? bp.warningWidth : (bp.warningwidth !== undefined ? bp.warningwidth : bp.warnWidth);
+                            lWarnW = (rawWW !== undefined && rawWW !== '') ? Number(evalExpr(rawWW, state.variables)) : 4;
+                            if (!Number.isFinite(lWarnW) || lWarnW <= 0) lWarnW = 4;
+
+                            let rawWI = bp.warningImage !== undefined ? bp.warningImage : (bp.warningimage !== undefined ? bp.warningimage : bp.warnImage);
+                            if (rawWI !== undefined && rawWI !== '') {
+                                lWarnImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(rawWI, state.variables) : rawWI);
+                            } else {
+                                lWarnImg = 'whitesimple';
+                            }
+                        }
 
                         let countVal = 1;
                         if (bp.way !== undefined && bp.way !== '') {
@@ -2853,7 +2935,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                 vx: Math.cos(angleRad) * speed,
                                 vy: Math.sin(angleRad) * speed,
                                 radius: bRadius,
-                                hitRadius: bHitRadius !== undefined ? bHitRadius : (isTrail ? undefined : bRadius),
+                                hitRadius: bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? undefined : bRadius),
                                 bulletImage: bImg,
                                 team: attacker.team,
                                 color: bColor,
@@ -2866,7 +2948,25 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                             };
                             
                             if (isLaser) {
-                                newBullet.isLaser = true;
+                                newBullet.isStretchedLaser = true;
+                                newBullet.laserWidth = lWidth;
+                                newBullet.laserLength = lLength;
+                                newBullet.hitLength = lHitLength;
+                                newBullet.laserOffset = lOffset;
+                                newBullet.hitOffset = lHitOffset;
+                                newBullet.laserAngle = curAngle;
+                                newBullet.warningTime = lWarnT;
+                                newBullet.growTime = lGrowT;
+                                newBullet.activeTime = lActT;
+                                newBullet.shrinkTime = lShrinkT;
+                                newBullet.warningWidth = lWarnW;
+                                newBullet.warningImage = lWarnImg;
+                                newBullet.originOrb = (bp.originOrb !== 'false' && bp.originOrb !== false && bp.originorb !== 'false' && bp.originorb !== false);
+                                newBullet.laserElapsed = 0;
+                                newBullet.laserWarningProgress = 0;
+                                newBullet.laserWidthFactor = (lWarnT > 0) ? 0 : (lGrowT > 0 ? 0 : 1);
+                                newBullet.isWarningLaser = (lWarnT > 0);
+                                newBullet.isLaser = !(lWarnT > 0);
                             }
                             if (isTrail) {
                                 newBullet.isTrail = true;
@@ -2913,9 +3013,23 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                 newBullet.bulletState.variables.shrinkTime = bp.shrinkTime || '0.5';
                                 newBullet.bulletState.variables.round = (bp.round !== undefined) ? String(bp.round) : 'true';
                             }
+                            if (isLaser) {
+                                newBullet.bulletState.variables.laserWidth = lWidth;
+                                newBullet.bulletState.variables.laserLength = lLength;
+                                newBullet.bulletState.variables.hitLength = lHitLength !== undefined ? lHitLength : '';
+                                newBullet.bulletState.variables.laserOffset = lOffset;
+                                newBullet.bulletState.variables.hitOffset = lHitOffset;
+                                newBullet.bulletState.variables.warningTime = lWarnT;
+                                newBullet.bulletState.variables.growTime = lGrowT;
+                                newBullet.bulletState.variables.activeTime = lActT;
+                                newBullet.bulletState.variables.shrinkTime = lShrinkT;
+                                newBullet.bulletState.variables.warningWidth = lWarnW;
+                                newBullet.bulletState.variables.warningImage = lWarnImg;
+                                newBullet.bulletState.variables.originOrb = newBullet.originOrb;
+                            }
                             newBullet.bulletState.variables.color = bColor;
                             newBullet.bulletState.variables.radius = bRadius;
-                            newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : (isTrail ? '' : bRadius);
+                            newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? '' : bRadius);
                             newBullet.bulletState.variables.bulletImage = bImg;
                             newBullet.bulletState.variables.speed = speed;
                             newBullet.bulletState.variables.angle = curAngle;
@@ -2931,7 +3045,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                             let cVars = (bp.customVars && typeof bp.customVars === 'object') ? bp.customVars : bp;
                             if (cVars && typeof cVars === 'object') {
                                 for (let cvKey in cVars) {
-                                    if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'keepTime', 'shrinkTime', 'round', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
+                                    if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'growtime', 'keepTime', 'keeptime', 'shrinkTime', 'shrinktime', 'round', 'laserWidth', 'laserwidth', 'width', 'laserLength', 'laserlength', 'length', 'hitLength', 'hitlength', 'laserHitLength', 'laserhitlength', 'laserOffset', 'laseroffset', 'forwardOffset', 'forwardoffset', 'hitOffset', 'hitoffset', 'laserHitOffset', 'laserhitoffset', 'hitForwardOffset', 'warningTime', 'warningtime', 'warnTime', 'activeTime', 'activetime', 'warningWidth', 'warningwidth', 'warnWidth', 'warningImage', 'warningimage', 'warnImage', 'originOrb', 'originorb', 'muzzleOrb', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
                                     let cvRaw = cVars[cvKey];
                                     if (cvRaw === undefined || cvRaw === null || typeof cvRaw === 'object') continue;
                                     let cvVal = evalExpr(cvRaw, state.variables);
@@ -4015,7 +4129,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                 let isTrail = (type === 'trail');
                                 let isLaser = (type === 'laser');
                                 let isLife = (type === 'life');
-                                let speed = evalExpr(bp.speed !== undefined ? bp.speed : '200', state.variables, block, 'speed');
+                                let speed = evalExpr(bp.speed !== undefined ? bp.speed : (isLaser ? '0' : '200'), state.variables, block, 'speed');
                                 let centerAngle = evalExpr(bp.angle !== undefined ? bp.angle : (state.variables.angle !== undefined ? state.variables.angle : '0'), state.variables, block, 'angle');
                                 let bColor = window.DanmakuCompilerRuntime.resolveColorParam(bp.color || '#ff3333', state.variables);
                                 
@@ -4040,7 +4154,67 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                     let hrNum = Number(bHitRadius);
                                     if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                                 }
-                                let bImg = isLaser ? 'none' : (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+                                let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+
+                                let lWidth = 20, lLength = 1200, lHitLength = undefined, lOffset = 0, lHitOffset = 0, lWarnT = 1.0, lGrowT = 0.15, lActT = 1.5, lShrinkT = 0.2, lWarnW = 4, lWarnImg = 'whitesimple';
+                                if (isLaser) {
+                                    let rawLW = bp.laserWidth !== undefined ? bp.laserWidth : (bp.laserwidth !== undefined ? bp.laserwidth : bp.width);
+                                    if (rawLW !== undefined && rawLW !== '') {
+                                        lWidth = Number(evalExpr(rawLW, state.variables, block, 'laserWidth'));
+                                    } else if (bp.radius !== undefined && bp.radius !== '') {
+                                        lWidth = Number(bRadius) * 2;
+                                    }
+                                    if (!Number.isFinite(lWidth) || lWidth <= 0) lWidth = 20;
+
+                                    let rawLL = bp.laserLength !== undefined ? bp.laserLength : (bp.laserlength !== undefined ? bp.laserlength : bp.length);
+                                    lLength = (rawLL !== undefined && rawLL !== '') ? Number(evalExpr(rawLL, state.variables, block, 'laserLength')) : 1200;
+                                    if (!Number.isFinite(lLength) || lLength < 0) lLength = 1200;
+
+                                    let rawHL = bp.hitLength !== undefined ? bp.hitLength : (bp.hitlength !== undefined ? bp.hitlength : (bp.laserHitLength !== undefined ? bp.laserHitLength : bp.laserhitlength));
+                                    if (rawHL !== undefined && rawHL !== '') {
+                                        let hlNum = Number(evalExpr(rawHL, state.variables, block, 'hitLength'));
+                                        if (Number.isFinite(hlNum)) lHitLength = hlNum < 0.1 ? 0 : hlNum;
+                                    }
+
+                                    let rawLO = bp.laserOffset !== undefined ? bp.laserOffset : (bp.laseroffset !== undefined ? bp.laseroffset : (bp.forwardOffset !== undefined ? bp.forwardOffset : bp.forwardoffset));
+                                    if (rawLO !== undefined && rawLO !== '') {
+                                        let loNum = Number(evalExpr(rawLO, state.variables, block, 'laserOffset'));
+                                        if (Number.isFinite(loNum)) lOffset = loNum;
+                                    }
+
+                                    let rawHO = bp.hitOffset !== undefined ? bp.hitOffset : (bp.hitoffset !== undefined ? bp.hitoffset : (bp.laserHitOffset !== undefined ? bp.laserHitOffset : (bp.laserhitoffset !== undefined ? bp.laserhitoffset : bp.hitForwardOffset)));
+                                    if (rawHO !== undefined && rawHO !== '') {
+                                        let hoNum = Number(evalExpr(rawHO, state.variables, block, 'hitOffset'));
+                                        if (Number.isFinite(hoNum)) lHitOffset = hoNum;
+                                    }
+
+                                    let rawWT = bp.warningTime !== undefined ? bp.warningTime : (bp.warningtime !== undefined ? bp.warningtime : bp.warnTime);
+                                    lWarnT = (rawWT !== undefined && rawWT !== '') ? Number(evalExpr(rawWT, state.variables, block, 'warningTime')) : 1.0;
+                                    if (!Number.isFinite(lWarnT) || lWarnT < 0) lWarnT = 0;
+
+                                    let rawGT = bp.growTime !== undefined ? bp.growTime : bp.growtime;
+                                    lGrowT = (rawGT !== undefined && rawGT !== '') ? Number(evalExpr(rawGT, state.variables, block, 'growTime')) : 0.15;
+                                    if (!Number.isFinite(lGrowT) || lGrowT < 0) lGrowT = 0;
+
+                                    let rawAT = bp.activeTime !== undefined ? bp.activeTime : (bp.activetime !== undefined ? bp.activetime : bp.keepTime);
+                                    lActT = (rawAT !== undefined && rawAT !== '') ? Number(evalExpr(rawAT, state.variables, block, 'activeTime')) : 1.5;
+                                    if (!Number.isFinite(lActT) || lActT < 0) lActT = 0;
+
+                                    let rawST = bp.shrinkTime !== undefined ? bp.shrinkTime : bp.shrinktime;
+                                    lShrinkT = (rawST !== undefined && rawST !== '') ? Number(evalExpr(rawST, state.variables, block, 'shrinkTime')) : 0.2;
+                                    if (!Number.isFinite(lShrinkT) || lShrinkT < 0) lShrinkT = 0;
+
+                                    let rawWW = bp.warningWidth !== undefined ? bp.warningWidth : (bp.warningwidth !== undefined ? bp.warningwidth : bp.warnWidth);
+                                    lWarnW = (rawWW !== undefined && rawWW !== '') ? Number(evalExpr(rawWW, state.variables, block, 'warningWidth')) : 4;
+                                    if (!Number.isFinite(lWarnW) || lWarnW <= 0) lWarnW = 4;
+
+                                    let rawWI = bp.warningImage !== undefined ? bp.warningImage : (bp.warningimage !== undefined ? bp.warningimage : bp.warnImage);
+                                    if (rawWI !== undefined && rawWI !== '') {
+                                        lWarnImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(rawWI, state.variables) : rawWI);
+                                    } else {
+                                        lWarnImg = 'whitesimple';
+                                    }
+                                }
 
                                 let countVal = 1;
                                 if (bp.way !== undefined && bp.way !== '') {
@@ -4078,7 +4252,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                         vx: Math.cos(angleRad) * speed,
                                         vy: Math.sin(angleRad) * speed,
                                         radius: bRadius,
-                                        hitRadius: bHitRadius !== undefined ? bHitRadius : (isTrail ? undefined : bRadius),
+                                        hitRadius: bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? undefined : bRadius),
                                         bulletImage: bImg,
                                         team: attacker.team,
                                         color: bColor,
@@ -4091,7 +4265,25 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                     };
                                     
                                     if (isLaser) {
-                                        newBullet.isLaser = true;
+                                        newBullet.isStretchedLaser = true;
+                                        newBullet.laserWidth = lWidth;
+                                        newBullet.laserLength = lLength;
+                                        newBullet.hitLength = lHitLength;
+                                        newBullet.laserOffset = lOffset;
+                                        newBullet.hitOffset = lHitOffset;
+                                        newBullet.laserAngle = curAngle;
+                                        newBullet.warningTime = lWarnT;
+                                        newBullet.growTime = lGrowT;
+                                        newBullet.activeTime = lActT;
+                                        newBullet.shrinkTime = lShrinkT;
+                                        newBullet.warningWidth = lWarnW;
+                                        newBullet.warningImage = lWarnImg;
+                                        newBullet.originOrb = (bp.originOrb !== 'false' && bp.originOrb !== false && bp.originorb !== 'false' && bp.originorb !== false);
+                                        newBullet.laserElapsed = 0;
+                                        newBullet.laserWarningProgress = 0;
+                                        newBullet.laserWidthFactor = (lWarnT > 0) ? 0 : (lGrowT > 0 ? 0 : 1);
+                                        newBullet.isWarningLaser = (lWarnT > 0);
+                                        newBullet.isLaser = !(lWarnT > 0);
                                     }
                                     if (isTrail) {
                                         newBullet.isTrail = true;
@@ -4134,9 +4326,23 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                         newBullet.bulletState.variables.shrinkTime = bp.shrinkTime || '0.5';
                                         newBullet.bulletState.variables.round = (bp.round !== undefined) ? String(bp.round) : 'true';
                                     }
+                                    if (isLaser) {
+                                        newBullet.bulletState.variables.laserWidth = lWidth;
+                                        newBullet.bulletState.variables.laserLength = lLength;
+                                        newBullet.bulletState.variables.hitLength = lHitLength !== undefined ? lHitLength : '';
+                                        newBullet.bulletState.variables.laserOffset = lOffset;
+                                        newBullet.bulletState.variables.hitOffset = lHitOffset;
+                                        newBullet.bulletState.variables.warningTime = lWarnT;
+                                        newBullet.bulletState.variables.growTime = lGrowT;
+                                        newBullet.bulletState.variables.activeTime = lActT;
+                                        newBullet.bulletState.variables.shrinkTime = lShrinkT;
+                                        newBullet.bulletState.variables.warningWidth = lWarnW;
+                                        newBullet.bulletState.variables.warningImage = lWarnImg;
+                                        newBullet.bulletState.variables.originOrb = newBullet.originOrb;
+                                    }
                                     newBullet.bulletState.variables.color = bColor;
                                     newBullet.bulletState.variables.radius = bRadius;
-                                    newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : (isTrail ? '' : bRadius);
+                                    newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? '' : bRadius);
                                     newBullet.bulletState.variables.bulletImage = bImg;
                                     newBullet.bulletState.variables.speed = speed;
                                     newBullet.bulletState.variables.angle = curAngle;
@@ -4150,7 +4356,7 @@ window.DanmakuCompilerRuntime.executeBlock = function(p, state, b, attacker, tar
                                     let cVars = (bp.customVars && typeof bp.customVars === 'object') ? bp.customVars : bp;
                                     if (cVars && typeof cVars === 'object') {
                                         for (let cvKey in cVars) {
-                                            if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'keepTime', 'shrinkTime', 'round', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
+                                            if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'growtime', 'keepTime', 'keeptime', 'shrinkTime', 'shrinktime', 'round', 'laserWidth', 'laserwidth', 'width', 'laserLength', 'laserlength', 'length', 'hitLength', 'hitlength', 'laserHitLength', 'laserhitlength', 'laserOffset', 'laseroffset', 'forwardOffset', 'forwardoffset', 'hitOffset', 'hitoffset', 'laserHitOffset', 'laserhitoffset', 'hitForwardOffset', 'warningTime', 'warningtime', 'warnTime', 'activeTime', 'activetime', 'warningWidth', 'warningwidth', 'warnWidth', 'warningImage', 'warningimage', 'warnImage', 'originOrb', 'originorb', 'muzzleOrb', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
                                             let cvRaw = cVars[cvKey];
                                             if (cvRaw === undefined || cvRaw === null || typeof cvRaw === 'object') continue;
                                             let cvVal = evalExpr(cvRaw, state.variables, block, cvKey);
@@ -5595,8 +5801,8 @@ window.compiledDanmaku['danmaku_1_bullet'] = function*(state, b, attacker, targe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2s06c1qvv']) {
-        state.onceMap['2s06c1qvv'] = true;
+      if (!state.onceMap['525gpv1zr']) {
+        state.onceMap['525gpv1zr'] = true;
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = 384; } else { vars['x'] = 384; }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 448; } else { vars['y'] = 448; }
       }
@@ -5729,8 +5935,8 @@ window.compiledDanmaku['danmaku_2_bullet'] = function*(state, b, attacker, targe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['r9o3cbqpn']) {
-      state.onceMap['r9o3cbqpn'] = true;
+    if (!state.onceMap['jz4vtcwos']) {
+      state.onceMap['jz4vtcwos'] = true;
       if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { sharedVars['m'] = 1; } else { vars['m'] = 1; }
     }
     if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
@@ -5898,8 +6104,8 @@ window.compiledDanmaku['danmaku_3_bullet'] = function*(state, b, attacker, targe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ea8k0p2d6']) {
-      state.onceMap['ea8k0p2d6'] = true;
+    if (!state.onceMap['4b0yy3xq3']) {
+      state.onceMap['4b0yy3xq3'] = true;
       if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { sharedVars['m'] = 1; } else { vars['m'] = 1; }
     }
     if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
@@ -6253,8 +6459,8 @@ window.compiledDanmaku['danmaku_6_bullet'] = function*(state, b, attacker, targe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['io04ifs3s']) {
-      state.onceMap['io04ifs3s'] = true;
+    if (!state.onceMap['vltw349zl']) {
+      state.onceMap['vltw349zl'] = true;
       if (vars['shotTimer'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'shotTimer')) { sharedVars['shotTimer'] = 0; } else { vars['shotTimer'] = 0; }
     }
     if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (2); } else { vars['speed'] = (vars['speed'] || 0) + (2); }
@@ -6574,8 +6780,8 @@ window.compiledDanmaku['danmaku_8_bullet'] = function*(state, b, attacker, targe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['os7efbj0b']) {
-      state.onceMap['os7efbj0b'] = true;
+    if (!state.onceMap['xkll22jlw']) {
+      state.onceMap['xkll22jlw'] = true;
       if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = (vars.spawn !== undefined ? vars.spawn : (sharedVars.spawn !== undefined ? sharedVars.spawn : 0)); } else { vars['x'] = (vars.spawn !== undefined ? vars.spawn : (sharedVars.spawn !== undefined ? sharedVars.spawn : 0)); }
       }
@@ -6879,8 +7085,8 @@ window.compiledDanmaku['danmaku_9_bullet'] = function*(state, b, attacker, targe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['xe2l2mbk7']) {
-        state.onceMap['xe2l2mbk7'] = true;
+      if (!state.onceMap['h11klh7vh']) {
+        state.onceMap['h11klh7vh'] = true;
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = (vars.tx !== undefined ? vars.tx : (sharedVars.tx !== undefined ? sharedVars.tx : 0)); } else { vars['x'] = (vars.tx !== undefined ? vars.tx : (sharedVars.tx !== undefined ? sharedVars.tx : 0)); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 90; } else { vars['angle'] = 90; }
       }
@@ -6893,8 +7099,8 @@ window.compiledDanmaku['danmaku_9_bullet'] = function*(state, b, attacker, targe
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(0,0)); } else { vars['angle'] = (vars['angle'] || 0) + (random(0,0)); }
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['v7yvftn5l']) {
-      state.onceMap['v7yvftn5l'] = true;
+    if (!state.onceMap['yyccfxew9']) {
+      state.onceMap['yyccfxew9'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (40); } else { vars['speed'] = (vars['speed'] || 0) + (40); }
     }
     if (b && b.isDestroyed) break;
@@ -7238,8 +7444,8 @@ window.compiledDanmaku['danmaku_10_bullet'] = function*(state, b, attacker, targ
       if (!!((((vars.timer !== undefined ? vars.timer : (sharedVars.timer !== undefined ? sharedVars.timer : 0))) >= (1.4) && ((vars.timer !== undefined ? vars.timer : (sharedVars.timer !== undefined ? sharedVars.timer : 0))) <= (2)))) {
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 300; } else { vars['speed'] = 300; }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['kscz840ey']) {
-          state.onceMap['kscz840ey'] = true;
+        if (!state.onceMap['4g68niyqk']) {
+          state.onceMap['4g68niyqk'] = true;
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -7253,8 +7459,8 @@ window.compiledDanmaku['danmaku_10_bullet'] = function*(state, b, attacker, targ
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 150; } else { vars['speed'] = 150; }
       if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'm'))) sharedVars['m'] = (Number(sharedVars['m']) || 0) + (5); } else { vars['m'] = (vars['m'] || 0) + (5); }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['80ddm1s6f']) {
-        state.onceMap['80ddm1s6f'] = true;
+      if (!state.onceMap['n6qzmox21']) {
+        state.onceMap['n6qzmox21'] = true;
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 0; } else { vars['y'] = 0; }
         if (vars['xs'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'xs')) { sharedVars['xs'] = random(-600,600); } else { vars['xs'] = random(-600,600); }
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'x'))) sharedVars['x'] = (Number(sharedVars['x']) || 0) + ((vars.xs !== undefined ? vars.xs : (sharedVars.xs !== undefined ? sharedVars.xs : 0))); } else { vars['x'] = (vars['x'] || 0) + ((vars.xs !== undefined ? vars.xs : (sharedVars.xs !== undefined ? sharedVars.xs : 0))); }
@@ -7264,8 +7470,8 @@ window.compiledDanmaku['danmaku_10_bullet'] = function*(state, b, attacker, targ
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 100; } else { vars['speed'] = 100; }
       if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'm'))) sharedVars['m'] = (Number(sharedVars['m']) || 0) + (5); } else { vars['m'] = (vars['m'] || 0) + (5); }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['rr1feskqp']) {
-        state.onceMap['rr1feskqp'] = true;
+      if (!state.onceMap['tlj3sr46e']) {
+        state.onceMap['tlj3sr46e'] = true;
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 0; } else { vars['y'] = 0; }
         if (vars['xs'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'xs')) { sharedVars['xs'] = random(-600,600); } else { vars['xs'] = random(-600,600); }
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'x'))) sharedVars['x'] = (Number(sharedVars['x']) || 0) + ((vars.xs !== undefined ? vars.xs : (sharedVars.xs !== undefined ? sharedVars.xs : 0))); } else { vars['x'] = (vars['x'] || 0) + ((vars.xs !== undefined ? vars.xs : (sharedVars.xs !== undefined ? sharedVars.xs : 0))); }
@@ -7378,8 +7584,8 @@ window.compiledDanmaku['danmaku_11_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['c5brzk2ef']) {
-      state.onceMap['c5brzk2ef'] = true;
+    if (!state.onceMap['18lgopdas']) {
+      state.onceMap['18lgopdas'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-2,2)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-2,2)); }
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(0,0)); } else { vars['speed'] = (vars['speed'] || 0) + (random(0,0)); }
     }
@@ -7606,15 +7812,15 @@ window.compiledDanmaku['danmaku_13_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tv9jln98w']) {
-        state.onceMap['tv9jln98w'] = true;
+      if (!state.onceMap['58v3v8ww1']) {
+        state.onceMap['58v3v8ww1'] = true;
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = 379 + (vars.spawnp !== undefined ? vars.spawnp : (sharedVars.spawnp !== undefined ? sharedVars.spawnp : 0)) * 60; } else { vars['x'] = 379 + (vars.spawnp !== undefined ? vars.spawnp : (sharedVars.spawnp !== undefined ? sharedVars.spawnp : 0)) * 60; }
       }
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3332").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['xl2v8bhdc']) {
-        state.onceMap['xl2v8bhdc'] = true;
+      if (!state.onceMap['fj46j1mb0']) {
+        state.onceMap['fj46j1mb0'] = true;
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = 379 - (vars.spawnp !== undefined ? vars.spawnp : (sharedVars.spawnp !== undefined ? sharedVars.spawnp : 0)) * 60; } else { vars['x'] = 379 - (vars.spawnp !== undefined ? vars.spawnp : (sharedVars.spawnp !== undefined ? sharedVars.spawnp : 0)) * 60; }
       }
     }
@@ -7834,8 +8040,8 @@ window.compiledDanmaku['danmaku_15_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['kq5r0k5ai']) {
-      state.onceMap['kq5r0k5ai'] = true;
+    if (!state.onceMap['48vcbl0ju']) {
+      state.onceMap['48vcbl0ju'] = true;
       if (vars['yp'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'yp')) { sharedVars['yp'] = -40; } else { vars['yp'] = -40; }
     }
     if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'y'))) sharedVars['y'] = (Number(sharedVars['y']) || 0) + ((vars.yp !== undefined ? vars.yp : (sharedVars.yp !== undefined ? sharedVars.yp : 0)) / 10); } else { vars['y'] = (vars['y'] || 0) + ((vars.yp !== undefined ? vars.yp : (sharedVars.yp !== undefined ? sharedVars.yp : 0)) / 10); }
@@ -8195,8 +8401,8 @@ window.compiledDanmaku['danmaku_17_bullet'] = function*(state, b, attacker, targ
     }
     if (!!(_util.fuzzyEqual((vars.e_t !== undefined ? vars.e_t : (sharedVars.e_t !== undefined ? sharedVars.e_t : 0)),1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['xr1oz9eyr']) {
-        state.onceMap['xr1oz9eyr'] = true;
+      if (!state.onceMap['253d6tev8']) {
+        state.onceMap['253d6tev8'] = true;
         if (vars['flag'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'flag')) { sharedVars['flag'] = 1; } else { vars['flag'] = 1; }
       }
     }
@@ -8206,8 +8412,8 @@ window.compiledDanmaku['danmaku_17_bullet'] = function*(state, b, attacker, targ
       }
       if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 10)) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['2pgmr0qrp']) {
-          state.onceMap['2pgmr0qrp'] = true;
+        if (!state.onceMap['01x8mhyx8']) {
+          state.onceMap['01x8mhyx8'] = true;
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) - 180; } else { vars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) - 180; }
@@ -8215,8 +8421,8 @@ window.compiledDanmaku['danmaku_17_bullet'] = function*(state, b, attacker, targ
       }
       if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) > 758)) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['m8ha6ke3x']) {
-          state.onceMap['m8ha6ke3x'] = true;
+        if (!state.onceMap['n19uwopxw']) {
+          state.onceMap['n19uwopxw'] = true;
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) - 180; } else { vars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) - 180; }
@@ -8224,16 +8430,16 @@ window.compiledDanmaku['danmaku_17_bullet'] = function*(state, b, attacker, targ
       }
       if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 10)) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['t1fulp6p4']) {
-          state.onceMap['t1fulp6p4'] = true;
+        if (!state.onceMap['4vcblqaid']) {
+          state.onceMap['4vcblqaid'] = true;
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         }
       }
       if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) > 886)) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['n70srlj9w']) {
-          state.onceMap['n70srlj9w'] = true;
+        if (!state.onceMap['idijk3m4d']) {
+          state.onceMap['idijk3m4d'] = true;
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         }
@@ -8370,8 +8576,8 @@ window.compiledDanmaku['danmaku_18_bullet'] = function*(state, b, attacker, targ
         if (vars['hitRadius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hitRadius')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'hitRadius'))) sharedVars['hitRadius'] = (Number(sharedVars['hitRadius']) || 0) + (0.2); } else { vars['hitRadius'] = (vars['hitRadius'] || 0) + (0.2); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (2); } else { vars['speed'] = (vars['speed'] || 0) + (2); }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['ga9ol3ls4']) {
-          state.onceMap['ga9ol3ls4'] = true;
+        if (!state.onceMap['d6xr109fl']) {
+          state.onceMap['d6xr109fl'] = true;
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -8383,8 +8589,8 @@ window.compiledDanmaku['danmaku_18_bullet'] = function*(state, b, attacker, targ
         if (vars['hitRadius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hitRadius')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'hitRadius'))) sharedVars['hitRadius'] = (Number(sharedVars['hitRadius']) || 0) + (0.2); } else { vars['hitRadius'] = (vars['hitRadius'] || 0) + (0.2); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (2); } else { vars['speed'] = (vars['speed'] || 0) + (2); }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['givjoaff3']) {
-          state.onceMap['givjoaff3'] = true;
+        if (!state.onceMap['a3m40vql7']) {
+          state.onceMap['a3m40vql7'] = true;
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -9118,8 +9324,8 @@ window.compiledDanmaku['danmaku_23_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['aow9o6v04']) {
-      state.onceMap['aow9o6v04'] = true;
+    if (!state.onceMap['4vmccqr8n']) {
+      state.onceMap['4vmccqr8n'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = Math.max(1 / 60, 0.02);
         yield;
@@ -9386,8 +9592,8 @@ window.compiledDanmaku['danmaku_24_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#9E76B4").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['0d6fpk5bx']) {
-        state.onceMap['0d6fpk5bx'] = true;
+      if (!state.onceMap['lc3rclc1k']) {
+        state.onceMap['lc3rclc1k'] = true;
         if (vars['xsp'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'xsp')) { sharedVars['xsp'] = random(-200,968); } else { vars['xsp'] = random(-200,968); }
         if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = (vars.xsp !== undefined ? vars.xsp : (sharedVars.xsp !== undefined ? sharedVars.xsp : 0)); } else { vars['x'] = (vars.xsp !== undefined ? vars.xsp : (sharedVars.xsp !== undefined ? sharedVars.xsp : 0)); }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 0; } else { vars['y'] = 0; }
@@ -9509,8 +9715,8 @@ window.compiledDanmaku['danmaku_25'] = [
     vars['enemyMaxHp'] = cpu.maxHp;
   }
   if (!state.onceMap) state.onceMap = {};
-  if (!state.onceMap['3ut6kjhhx']) {
-    state.onceMap['3ut6kjhhx'] = true;
+  if (!state.onceMap['klwxwqag4']) {
+    state.onceMap['klwxwqag4'] = true;
     if (vars['w'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'w')) { sharedVars['w'] = 0.6; } else { vars['w'] = 0.6; }
   }
 },
@@ -10046,8 +10252,8 @@ window.compiledDanmaku['danmaku_29_bullet'] = function*(state, b, attacker, targ
       if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (2) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (3)))) {
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 320; } else { vars['speed'] = 320; }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['j8gtig4v6']) {
-          state.onceMap['j8gtig4v6'] = true;
+        if (!state.onceMap['v1j1akdkg']) {
+          state.onceMap['v1j1akdkg'] = true;
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180); } else { vars['angle'] = (vars['angle'] || 0) + (180); }
         }
       }
@@ -10059,8 +10265,8 @@ window.compiledDanmaku['danmaku_29_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffff99").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['755ytz2y4']) {
-        state.onceMap['755ytz2y4'] = true;
+      if (!state.onceMap['u71whtrvv']) {
+        state.onceMap['u71whtrvv'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "angle", from: "angle", to: "ag", mode: "seconds", duration: "0.6", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -10168,8 +10374,8 @@ window.compiledDanmaku['danmaku_30_bullet'] = function*(state, b, attacker, targ
     if (!!(_util.fuzzyEqual((vars.timer !== undefined ? vars.timer : (sharedVars.timer !== undefined ? sharedVars.timer : 0)) ,(vars.henkat !== undefined ? vars.henkat : (sharedVars.henkat !== undefined ? sharedVars.henkat : 0))))) {
       if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['k3zopx75j']) {
-          state.onceMap['k3zopx75j'] = true;
+        if (!state.onceMap['cob9o24b7']) {
+          state.onceMap['cob9o24b7'] = true;
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -10189,8 +10395,8 @@ window.compiledDanmaku['danmaku_30_bullet'] = function*(state, b, attacker, targ
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#33ff88").trim().toLowerCase())) {
       if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['cpr5w6csx']) {
-          state.onceMap['cpr5w6csx'] = true;
+        if (!state.onceMap['yl1ht2fa3']) {
+          state.onceMap['yl1ht2fa3'] = true;
           {
             let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
             let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -10376,8 +10582,8 @@ window.compiledDanmaku['danmaku_32'] = [
     vars['enemyMaxHp'] = cpu.maxHp;
   }
   if (!state.onceMap) state.onceMap = {};
-  if (!state.onceMap['u24ze5ado']) {
-    state.onceMap['u24ze5ado'] = true;
+  if (!state.onceMap['g600we40y']) {
+    state.onceMap['g600we40y'] = true;
     if (vars['t'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 't')) { sharedVars['t'] = 1.5; } else { vars['t'] = 1.5; }
   }
 },
@@ -11628,8 +11834,8 @@ window.compiledDanmaku['danmaku_40_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (2) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (4)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['b19eu8c33']) {
-        state.onceMap['b19eu8c33'] = true;
+      if (!state.onceMap['oorurzom0']) {
+        state.onceMap['oorurzom0'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 80; } else { vars['speed'] = 80; }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180); } else { vars['angle'] = (vars['angle'] || 0) + (180); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-10,10)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-10,10)); }
@@ -11638,8 +11844,8 @@ window.compiledDanmaku['danmaku_40_bullet'] = function*(state, b, attacker, targ
     }
     if (!!(_util.fuzzyEqual((vars.timer !== undefined ? vars.timer : (sharedVars.timer !== undefined ? sharedVars.timer : 0)) ,7.5))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ilmempv3a']) {
-        state.onceMap['ilmempv3a'] = true;
+      if (!state.onceMap['gg0ywxvx5']) {
+        state.onceMap['gg0ywxvx5'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 30; } else { vars['speed'] = 30; }
         if (vars['color'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'color')) { sharedVars['color'] = "#dddddd"; } else { vars['color'] = "#dddddd"; }
       }
@@ -12243,8 +12449,8 @@ window.compiledDanmaku['danmaku_43_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ge454xghr']) {
-      state.onceMap['ge454xghr'] = true;
+    if (!state.onceMap['5brob9cg9']) {
+      state.onceMap['5brob9cg9'] = true;
       if (vars['hitRadius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hitRadius')) { sharedVars['hitRadius'] = 0; } else { vars['hitRadius'] = 0; }
       if (_util.executeBlock({ type: 'advance', distance: "sp / 4", }, state, b, attacker, target, _util)) {
         yield;
@@ -12344,8 +12550,8 @@ window.compiledDanmaku['danmaku_44_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2xwkdr79o']) {
-        state.onceMap['2xwkdr79o'] = true;
+      if (!state.onceMap['eai8wrz5o']) {
+        state.onceMap['eai8wrz5o'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -12390,8 +12596,8 @@ window.compiledDanmaku['danmaku_44_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) > 758)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['vlp2axacm']) {
-        state.onceMap['vlp2axacm'] = true;
+      if (!state.onceMap['7evakxzjm']) {
+        state.onceMap['7evakxzjm'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -12436,8 +12642,8 @@ window.compiledDanmaku['danmaku_44_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['l6dmgtqlm']) {
-        state.onceMap['l6dmgtqlm'] = true;
+      if (!state.onceMap['9jkgf1vdo']) {
+        state.onceMap['9jkgf1vdo'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -12482,8 +12688,8 @@ window.compiledDanmaku['danmaku_44_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) > 886)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['6qd0qjfrz']) {
-        state.onceMap['6qd0qjfrz'] = true;
+      if (!state.onceMap['5oukiajl1']) {
+        state.onceMap['5oukiajl1'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
       }
     }
@@ -12794,8 +13000,8 @@ window.compiledDanmaku['danmaku_47_bullet'] = function*(state, b, attacker, targ
     if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + (7); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + (7); }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['95j9a8vfk']) {
-        state.onceMap['95j9a8vfk'] = true;
+      if (!state.onceMap['3nlcfxeys']) {
+        state.onceMap['3nlcfxeys'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180); } else { vars['angle'] = (vars['angle'] || 0) + (180); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
@@ -12803,8 +13009,8 @@ window.compiledDanmaku['danmaku_47_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) > 758)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['3lamorc2u']) {
-        state.onceMap['3lamorc2u'] = true;
+      if (!state.onceMap['dbnz10in3']) {
+        state.onceMap['dbnz10in3'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180); } else { vars['angle'] = (vars['angle'] || 0) + (180); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
@@ -12812,16 +13018,16 @@ window.compiledDanmaku['danmaku_47_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['thgl2ohjm']) {
-        state.onceMap['thgl2ohjm'] = true;
+      if (!state.onceMap['xct6zqg4b']) {
+        state.onceMap['xct6zqg4b'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
       }
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) > 886)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2sue6fj5t']) {
-        state.onceMap['2sue6fj5t'] = true;
+      if (!state.onceMap['y7j6m7w4a']) {
+        state.onceMap['y7j6m7w4a'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['angle'] = -(vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
       }
@@ -13531,8 +13737,8 @@ window.compiledDanmaku['danmaku_52_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (260) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (305)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['i3j4m3y7s']) {
-        state.onceMap['i3j4m3y7s'] = true;
+      if (!state.onceMap['qf31yggdq']) {
+        state.onceMap['qf31yggdq'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (90); } else { vars['angle'] = (vars['angle'] || 0) - (90); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.ikouangle !== undefined ? vars.ikouangle : (sharedVars.ikouangle !== undefined ? sharedVars.ikouangle : 0)) * 3); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.ikouangle !== undefined ? vars.ikouangle : (sharedVars.ikouangle !== undefined ? sharedVars.ikouangle : 0)) * 3); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
@@ -13707,8 +13913,8 @@ window.compiledDanmaku['danmaku_53_bullet'] = function*(state, b, attacker, targ
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (260) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (305)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['i1tnoibhf']) {
-        state.onceMap['i1tnoibhf'] = true;
+      if (!state.onceMap['vainkwvbb']) {
+        state.onceMap['vainkwvbb'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (90); } else { vars['angle'] = (vars['angle'] || 0) - (90); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.ikouangle !== undefined ? vars.ikouangle : (sharedVars.ikouangle !== undefined ? sharedVars.ikouangle : 0)) * 3); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.ikouangle !== undefined ? vars.ikouangle : (sharedVars.ikouangle !== undefined ? sharedVars.ikouangle : 0)) * 3); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
@@ -14143,8 +14349,8 @@ window.compiledDanmaku['danmaku_56_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#9457eb").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['igjeh7wdm']) {
-        state.onceMap['igjeh7wdm'] = true;
+      if (!state.onceMap['mw7h4g9ju']) {
+        state.onceMap['mw7h4g9ju'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "10", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -14160,8 +14366,8 @@ window.compiledDanmaku['danmaku_56_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['7rn9lvjvz']) {
-        state.onceMap['7rn9lvjvz'] = true;
+      if (!state.onceMap['4vijfggop']) {
+        state.onceMap['4vijfggop'] = true;
         if (vars['warningTime'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'warningTime')) { sharedVars['warningTime'] = 0.0; } else { vars['warningTime'] = 0.0; }
         if (vars['activeTime'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'activeTime')) { sharedVars['activeTime'] = 70; } else { vars['activeTime'] = 70; }
         if (vars['laserWidth'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'laserWidth')) { sharedVars['laserWidth'] = 30; } else { vars['laserWidth'] = 30; }
@@ -14572,8 +14778,8 @@ window.compiledDanmaku['danmaku_58_bullet'] = function*(state, b, attacker, targ
     }
     if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['d83zq7gxa']) {
-      state.onceMap['d83zq7gxa'] = true;
+    if (!state.onceMap['dwm551rbe']) {
+      state.onceMap['dwm551rbe'] = true;
       if (!!(_util.fuzzyEqual((vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)) ,140))) {
         if (vars['curve'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'curve')) { sharedVars['curve'] = -1.6; } else { vars['curve'] = -1.6; }
       }
@@ -14695,8 +14901,8 @@ window.compiledDanmaku['danmaku_59_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['2ibi47pwh']) {
-      state.onceMap['2ibi47pwh'] = true;
+    if (!state.onceMap['uw8awfn6h']) {
+      state.onceMap['uw8awfn6h'] = true;
       if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() !== String("#33ffff").trim().toLowerCase())) {
         if (_util.executeBlock({ type: 'advance', distance: "20", }, state, b, attacker, target, _util)) {
           yield;
@@ -15010,8 +15216,8 @@ window.compiledDanmaku['danmaku_60_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffaa32").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['4jt94x4du']) {
-        state.onceMap['4jt94x4du'] = true;
+      if (!state.onceMap['wehudgzy6']) {
+        state.onceMap['wehudgzy6'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -15019,8 +15225,8 @@ window.compiledDanmaku['danmaku_60_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#3387ff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['6vdlstag8']) {
-        state.onceMap['6vdlstag8'] = true;
+      if (!state.onceMap['jjuol0i0l']) {
+        state.onceMap['jjuol0i0l'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -15320,8 +15526,8 @@ window.compiledDanmaku['danmaku_61_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffaa32").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['dghcfxrli']) {
-        state.onceMap['dghcfxrli'] = true;
+      if (!state.onceMap['zmtf1jgft']) {
+        state.onceMap['zmtf1jgft'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -15329,8 +15535,8 @@ window.compiledDanmaku['danmaku_61_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#3387ff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ofhfbhg56']) {
-        state.onceMap['ofhfbhg56'] = true;
+      if (!state.onceMap['ihj00g0eg']) {
+        state.onceMap['ihj00g0eg'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -15574,8 +15780,8 @@ window.compiledDanmaku['danmaku_63_bullet'] = function*(state, b, attacker, targ
     if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (1 + (vars.kasoku !== undefined ? vars.kasoku : (sharedVars.kasoku !== undefined ? sharedVars.kasoku : 0))); } else { vars['speed'] = (vars['speed'] || 0) + (1 + (vars.kasoku !== undefined ? vars.kasoku : (sharedVars.kasoku !== undefined ? sharedVars.kasoku : 0))); }
     if (vars['kasoku'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kasoku')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'kasoku'))) sharedVars['kasoku'] = (Number(sharedVars['kasoku']) || 0) + (0.02); } else { vars['kasoku'] = (vars['kasoku'] || 0) + (0.02); }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ki0xo6844']) {
-      state.onceMap['ki0xo6844'] = true;
+    if (!state.onceMap['z592k71ah']) {
+      state.onceMap['z592k71ah'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (45 + (vars.ofangle !== undefined ? vars.ofangle : (sharedVars.ofangle !== undefined ? sharedVars.ofangle : 0))); } else { vars['angle'] = (vars['angle'] || 0) + (45 + (vars.ofangle !== undefined ? vars.ofangle : (sharedVars.ofangle !== undefined ? sharedVars.ofangle : 0))); }
     }
     if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
@@ -15748,8 +15954,8 @@ window.compiledDanmaku['danmaku_64_bullet'] = function*(state, b, attacker, targ
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (0.4 * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0)) - (vars.l !== undefined ? vars.l : (sharedVars.l !== undefined ? sharedVars.l : 0)) * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0))); } else { vars['angle'] = (vars['angle'] || 0) + (0.4 * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0)) - (vars.l !== undefined ? vars.l : (sharedVars.l !== undefined ? sharedVars.l : 0)) * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0))); }
       if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (0.000); } else { vars['l'] = (vars['l'] || 0) + (0.000); }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['o6vmp8cd4']) {
-        state.onceMap['o6vmp8cd4'] = true;
+      if (!state.onceMap['dvlfahiw7']) {
+        state.onceMap['dvlfahiw7'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 100; } else { vars['speed'] = 100; }
       }
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (0.5); } else { vars['speed'] = (vars['speed'] || 0) + (0.5); }
@@ -15924,8 +16130,8 @@ window.compiledDanmaku['danmaku_66_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['m8zvd81fl']) {
-      state.onceMap['m8zvd81fl'] = true;
+    if (!state.onceMap['3gkc6lcjd']) {
+      state.onceMap['3gkc6lcjd'] = true;
       if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = random(-300,1000); } else { vars['x'] = random(-300,1000); }
       if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 0; } else { vars['y'] = 0; }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 90 + 10 * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0)); } else { vars['angle'] = 90 + 10 * (vars.kakudo !== undefined ? vars.kakudo : (sharedVars.kakudo !== undefined ? sharedVars.kakudo : 0)); }
@@ -16038,8 +16244,8 @@ window.compiledDanmaku['danmaku_67_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['78w25hlbg']) {
-        state.onceMap['78w25hlbg'] = true;
+      if (!state.onceMap['s6f0xwvf2']) {
+        state.onceMap['s6f0xwvf2'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "120 + seedrandom[5](-0,50)", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -16056,8 +16262,8 @@ window.compiledDanmaku['danmaku_67_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['yfy8qp7ts']) {
-        state.onceMap['yfy8qp7ts'] = true;
+      if (!state.onceMap['fzxnsbcd5']) {
+        state.onceMap['fzxnsbcd5'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -16070,8 +16276,8 @@ window.compiledDanmaku['danmaku_67_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#33ffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['10r0o3j6n']) {
-        state.onceMap['10r0o3j6n'] = true;
+      if (!state.onceMap['jgmf5s9su']) {
+        state.onceMap['jgmf5s9su'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -16174,8 +16380,8 @@ window.compiledDanmaku['danmaku_68_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['jblqa2752']) {
-      state.onceMap['jblqa2752'] = true;
+    if (!state.onceMap['i50sfqgs2']) {
+      state.onceMap['i50sfqgs2'] = true;
       if (vars['count'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'count')) { sharedVars['count'] = 0; } else { vars['count'] = 0; }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-10,10)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-10,10)); }
     }
@@ -16415,8 +16621,8 @@ window.compiledDanmaku['danmaku_70_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['7klk0fuyf']) {
-      state.onceMap['7klk0fuyf'] = true;
+    if (!state.onceMap['525bolaez']) {
+      state.onceMap['525bolaez'] = true;
       if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'y'))) sharedVars['y'] = (Number(sharedVars['y']) || 0) - (100); } else { vars['y'] = (vars['y'] || 0) - (100); }
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 400; } else { vars['speed'] = 400; }
       if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'x'))) sharedVars['x'] = (Number(sharedVars['x']) || 0) + (random(-200,200)); } else { vars['x'] = (vars['x'] || 0) + (random(-200,200)); }
@@ -16427,8 +16633,8 @@ window.compiledDanmaku['danmaku_70_bullet'] = function*(state, b, attacker, targ
     if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (1); } else { vars['speed'] = (vars['speed'] || 0) + (1); }
     if (!!(abs((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0))  - (vars.ty !== undefined ? vars.ty : (sharedVars.ty !== undefined ? sharedVars.ty : 0))) <= 20)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['69e9dp93l']) {
-        state.onceMap['69e9dp93l'] = true;
+      if (!state.onceMap['g0x3gpkzb']) {
+        state.onceMap['g0x3gpkzb'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 90; } else { vars['angle'] = 90; }
         if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < (vars.tx !== undefined ? vars.tx : (sharedVars.tx !== undefined ? sharedVars.tx : 0)))) {
@@ -16470,8 +16676,8 @@ window.compiledDanmaku['danmaku_70_magic'] = function*(state, b, attacker, targe
     }
     if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (1); } else { vars['speed'] = (vars['speed'] || 0) + (1); }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['6y2jd72tm']) {
-      state.onceMap['6y2jd72tm'] = true;
+    if (!state.onceMap['oy10g8cge']) {
+      state.onceMap['oy10g8cge'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-6,6)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-6,6)); }
     }
     if (b && b.isDestroyed) break;
@@ -16540,8 +16746,8 @@ window.compiledDanmaku['danmaku_71_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ug5dfd02t']) {
-      state.onceMap['ug5dfd02t'] = true;
+    if (!state.onceMap['sooewjh87']) {
+      state.onceMap['sooewjh87'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "200", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -16714,8 +16920,8 @@ window.compiledDanmaku['danmaku_73_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['vaj24ftfo']) {
-      state.onceMap['vaj24ftfo'] = true;
+    if (!state.onceMap['zvdp5guyj']) {
+      state.onceMap['zvdp5guyj'] = true;
       if (vars['motospd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'motospd')) { sharedVars['motospd'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); } else { vars['motospd'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); }
       if (vars['motocolor'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'motocolor')) { sharedVars['motocolor'] = (vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : 0)); } else { vars['motocolor'] = (vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : 0)); }
     }
@@ -16910,8 +17116,8 @@ window.compiledDanmaku['danmaku_74_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['8d86ylfpj']) {
-      state.onceMap['8d86ylfpj'] = true;
+    if (!state.onceMap['ud8mzwj2r']) {
+      state.onceMap['ud8mzwj2r'] = true;
       if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
         if (_util.executeBlock({ type: 'advance', distance: "syutugen", }, state, b, attacker, target, _util)) {
           yield;
@@ -17102,8 +17308,8 @@ window.compiledDanmaku['danmaku_76_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ec0xzo7d7']) {
-      state.onceMap['ec0xzo7d7'] = true;
+    if (!state.onceMap['8buf3v9kd']) {
+      state.onceMap['8buf3v9kd'] = true;
       if (vars['ransuu'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ransuu')) { sharedVars['ransuu'] = _util.seedrandom(5 + (vars.kaisuu !== undefined ? vars.kaisuu : (sharedVars.kaisuu !== undefined ? sharedVars.kaisuu : 0)), 0, 1, vars); } else { vars['ransuu'] = _util.seedrandom(5 + (vars.kaisuu !== undefined ? vars.kaisuu : (sharedVars.kaisuu !== undefined ? sharedVars.kaisuu : 0)), 0, 1, vars); }
       if (!!((((vars.ransuu !== undefined ? vars.ransuu : (sharedVars.ransuu !== undefined ? sharedVars.ransuu : 0))) >= (0.5) && ((vars.ransuu !== undefined ? vars.ransuu : (sharedVars.ransuu !== undefined ? sharedVars.ransuu : 0))) <= (1)))) {
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 150; } else { vars['speed'] = 150; }
@@ -17186,8 +17392,8 @@ window.compiledDanmaku['danmaku_77_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['w3c8g4pqm']) {
-      state.onceMap['w3c8g4pqm'] = true;
+    if (!state.onceMap['fx2uhosr8']) {
+      state.onceMap['fx2uhosr8'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "10", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -17336,8 +17542,8 @@ window.compiledDanmaku['danmaku_78_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ql5ja45q6']) {
-        state.onceMap['ql5ja45q6'] = true;
+      if (!state.onceMap['mfw9l3wyo']) {
+        state.onceMap['mfw9l3wyo'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "-100", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17384,8 +17590,8 @@ window.compiledDanmaku['danmaku_78_bullet'] = function*(state, b, attacker, targ
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#fffffe").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ts9b24tmb']) {
-        state.onceMap['ts9b24tmb'] = true;
+      if (!state.onceMap['nahqwo9sg']) {
+        state.onceMap['nahqwo9sg'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "-100", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17511,8 +17717,8 @@ window.compiledDanmaku['danmaku_79_bullet'] = function*(state, b, attacker, targ
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['8r7vfdiuo']) {
-      state.onceMap['8r7vfdiuo'] = true;
+    if (!state.onceMap['txa6ojkks']) {
+      state.onceMap['txa6ojkks'] = true;
       if (vars['yjiku'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'yjiku')) { sharedVars['yjiku'] = -1 + random(-0.4,0.4); } else { vars['yjiku'] = -1 + random(-0.4,0.4); }
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-40,40)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-40,40)); }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-10,10)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-10,10)); }
@@ -17649,8 +17855,8 @@ window.compiledDanmaku['danmaku_s2_1'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['36g2a9x0k']) {
-      state.onceMap['36g2a9x0k'] = true;
+    if (!state.onceMap['sj5srz2qi']) {
+      state.onceMap['sj5srz2qi'] = true;
       if (_util.executeBlock({ type: 'spawn_ring_resist', bulletType: "normal", color: "#888888", speed: "0", angle: "0", count: "9", offsetX: "0", offsetY: "0", radius: "20", bulletImage: "greenscale", coordMode: "relative", hitRadius: "20", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -17771,8 +17977,8 @@ window.compiledDanmaku['danmaku_s2_1_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#888888").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['fm708cmkv']) {
-        state.onceMap['fm708cmkv'] = true;
+      if (!state.onceMap['07ielqo6u']) {
+        state.onceMap['07ielqo6u'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "multf", from: "0", to: "7", mode: "seconds", duration: "0.6", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17797,8 +18003,8 @@ window.compiledDanmaku['danmaku_s2_1_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#000000").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['38uw3n30k']) {
-        state.onceMap['38uw3n30k'] = true;
+      if (!state.onceMap['m742yckcw']) {
+        state.onceMap['m742yckcw'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "multf", from: "0", to: "3", mode: "seconds", duration: "0.6", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17823,8 +18029,8 @@ window.compiledDanmaku['danmaku_s2_1_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2b986gvkv']) {
-        state.onceMap['2b986gvkv'] = true;
+      if (!state.onceMap['ffl93zbbx']) {
+        state.onceMap['ffl93zbbx'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "180", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17834,8 +18040,8 @@ window.compiledDanmaku['danmaku_s2_1_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffaa33").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['w5ba20du4']) {
-        state.onceMap['w5ba20du4'] = true;
+      if (!state.onceMap['kc5vp6u3p']) {
+        state.onceMap['kc5vp6u3p'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "90", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -17953,8 +18159,8 @@ window.compiledDanmaku['danmaku_s2_2_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() !== String("#888888").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['3cgige40e']) {
-        state.onceMap['3cgige40e'] = true;
+      if (!state.onceMap['zxt7030am']) {
+        state.onceMap['zxt7030am'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "50", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -18233,8 +18439,8 @@ window.compiledDanmaku['danmaku_s2_3_magic'] = function*(state, b, attacker, tar
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['qkiuftx17']) {
-      state.onceMap['qkiuftx17'] = true;
+    if (!state.onceMap['ofmbx1y6y']) {
+      state.onceMap['ofmbx1y6y'] = true;
       if (vars['motoangle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'motoangle')) { sharedVars['motoangle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['motoangle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
       if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3332").trim().toLowerCase())) {
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.s2angle !== undefined ? vars.s2angle : (sharedVars.s2angle !== undefined ? sharedVars.s2angle : 0)); } else { vars['angle'] = (vars.s2angle !== undefined ? vars.s2angle : (sharedVars.s2angle !== undefined ? sharedVars.s2angle : 0)); }
@@ -18355,8 +18561,8 @@ window.compiledDanmaku['danmaku_s2_4_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['99jwchotu']) {
-      state.onceMap['99jwchotu'] = true;
+    if (!state.onceMap['2fvmpgcwi']) {
+      state.onceMap['2fvmpgcwi'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "0", mode: "seconds", duration: "1", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -18525,8 +18731,8 @@ window.compiledDanmaku['danmaku_s2_6_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['mf9l2wuls']) {
-      state.onceMap['mf9l2wuls'] = true;
+    if (!state.onceMap['9l847xbiz']) {
+      state.onceMap['9l847xbiz'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)),(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)))); } else { vars['angle'] = (vars['angle'] || 0) + (random(-(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)),(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)))); }
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)),(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)) * 2)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)),(vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0)) * 2)); }
       if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
@@ -18653,8 +18859,8 @@ window.compiledDanmaku['danmaku_s2_7_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ehehoy34w']) {
-      state.onceMap['ehehoy34w'] = true;
+    if (!state.onceMap['qycgd5wfa']) {
+      state.onceMap['qycgd5wfa'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "20", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -18981,8 +19187,8 @@ window.compiledDanmaku['danmaku_s2_8_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['zfiuvd942']) {
-      state.onceMap['zfiuvd942'] = true;
+    if (!state.onceMap['anz6lwb91']) {
+      state.onceMap['anz6lwb91'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-5,5)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-5,5)); }
     }
     if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
@@ -19113,11 +19319,11 @@ window.compiledDanmaku['danmaku_s2_10'] = function*(state, b, attacker, target, 
       yield;
     }
     if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = 1; } else { vars['muki'] = 1; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "b_star", speed: "300", angle: "angle + 45", radius: "35", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "100", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "b_star", speed: "300", angle: "angle + 45", radius: "35", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "100", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = -1; } else { vars['muki'] = -1; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "b_star", speed: "300", angle: "angle", radius: "35", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "100", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "b_star", speed: "300", angle: "angle", radius: "35", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "100", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -19148,8 +19354,8 @@ window.compiledDanmaku['danmaku_s2_10_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffdd33").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['qrh0d23oe']) {
-        state.onceMap['qrh0d23oe'] = true;
+      if (!state.onceMap['k79fctggo']) {
+        state.onceMap['k79fctggo'] = true;
         if (_util.executeBlock({ type: 'tween_angle', from: "angle", to: "angle + 180", mode: "seconds", duration: "1", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -19169,7 +19375,7 @@ window.compiledDanmaku['danmaku_s2_10_bullet'] = function*(state, b, attacker, t
       }
       if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + (5 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + (5 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
       if (!!((vars.n !== undefined ? ((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) === 5 * vars.n) : (Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 5) >= 1 && Math.abs((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) - 5 * Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 5)) < 0.017)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "200", angle: "angle - 90", radius: "10", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "200", angle: "angle - 90", radius: "10", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -19219,7 +19425,7 @@ window.compiledDanmaku['danmaku_s2_11'] = function*(state, b, attacker, target, 
     let _prev_i_179 = vars['i'];
     for (let _loopIdx_179 = 0, _limit_179 = Math.round(120); _loopIdx_179 < _limit_179; _loopIdx_179++) {
       vars['i'] = _loopIdx_179;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (31.3); } else { vars['angle'] = (vars['angle'] || 0) + (31.3); }
@@ -19245,7 +19451,7 @@ window.compiledDanmaku['danmaku_s2_11'] = function*(state, b, attacker, target, 
       let _prev_i_181 = vars['i'];
       for (let _loopIdx_181 = 0, _limit_181 = Math.round(4); _loopIdx_181 < _limit_181; _loopIdx_181++) {
         vars['i'] = _loopIdx_181;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "6", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#6688ff", health: "30", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "6", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#6688ff", health: "30", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (3.6); } else { vars['angle'] = (vars['angle'] || 0) + (3.6); }
@@ -19282,8 +19488,8 @@ window.compiledDanmaku['danmaku_s2_11_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#6688ff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2c1fb5b2s']) {
-        state.onceMap['2c1fb5b2s'] = true;
+      if (!state.onceMap['cgnw5aljh']) {
+        state.onceMap['cgnw5aljh'] = true;
         if (vars['hensuu'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hensuu')) { sharedVars['hensuu'] = random(50,200); } else { vars['hensuu'] = random(50,200); }
         if (_util.executeBlock({ type: 'advance', distance: "hensuu", }, state, b, attacker, target, _util)) {
           yield;
@@ -19360,7 +19566,7 @@ window.compiledDanmaku['danmaku_s2_12'] = function*(state, b, attacker, target, 
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
     if (vars['spx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spx')) { sharedVars['spx'] = random(360,430); } else { vars['spx'] = random(360,430); }
     if (vars['spy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spy')) { sharedVars['spy'] = random(50,800); } else { vars['spy'] = random(50,800); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "kunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "spx * 1.8", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "kunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "spx * 1.8", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -19390,8 +19596,8 @@ window.compiledDanmaku['danmaku_s2_12_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['e096fzpgq']) {
-      state.onceMap['e096fzpgq'] = true;
+    if (!state.onceMap['cprtnego5']) {
+      state.onceMap['cprtnego5'] = true;
       if (vars['syoyou'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'syoyou')) { sharedVars['syoyou'] = random(0.5,2); } else { vars['syoyou'] = random(0.5,2); }
       if (vars['syoyou2'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'syoyou2')) { sharedVars['syoyou2'] = random(2,7); } else { vars['syoyou2'] = random(2,7); }
       if (vars['kakudo'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kakudo')) { sharedVars['kakudo'] = random(-0.5,0.5); } else { vars['kakudo'] = random(-0.5,0.5); }
@@ -19401,8 +19607,8 @@ window.compiledDanmaku['danmaku_s2_12_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 400)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['th5kui8kf']) {
-        state.onceMap['th5kui8kf'] = true;
+      if (!state.onceMap['1l5c5540o']) {
+        state.onceMap['1l5c5540o'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "300", to: "0", mode: "seconds", duration: "syoyou2", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -19451,7 +19657,7 @@ window.compiledDanmaku['danmaku_s2_13'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "angle", radius: "20", hitRadius: "25", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "72", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "angle", radius: "20", hitRadius: "25", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "72", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (3); } else { vars['angle'] = (vars['angle'] || 0) + (3); }
@@ -19483,16 +19689,16 @@ window.compiledDanmaku['danmaku_s2_13_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['mvdudlca0']) {
-        state.onceMap['mvdudlca0'] = true;
+      if (!state.onceMap['alkze2zj7']) {
+        state.onceMap['alkze2zj7'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "10", }, state, b, attacker, target, _util)) {
           yield;
         }
       }
       if (!!((vars.dist !== undefined ? vars.dist : (sharedVars.dist !== undefined ? sharedVars.dist : 0)) < 150)) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['cl2833vbi']) {
-          state.onceMap['cl2833vbi'] = true;
+        if (!state.onceMap['fg278uymv']) {
+          state.onceMap['fg278uymv'] = true;
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           vars['bulletImage'] = "rednormal";
           vars['image'] = "rednormal";
@@ -19511,7 +19717,7 @@ window.compiledDanmaku['danmaku_s2_13_bullet'] = function*(state, b, attacker, t
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
           }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -8000000; } else { vars['y'] = -8000000; }
@@ -19571,7 +19777,7 @@ window.compiledDanmaku['danmaku_s2_14'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "200", angle: "angle", radius: "0", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "200", angle: "angle", radius: "0", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
@@ -19602,7 +19808,7 @@ window.compiledDanmaku['danmaku_s2_14_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!!((vars.n !== undefined ? ((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) === 30 * vars.n) : (Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 30) >= 1 && Math.abs((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) - 30 * Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 30)) < 0.017)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "270", radius: "40", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "270", radius: "40", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -19632,8 +19838,8 @@ window.compiledDanmaku['danmaku_s2_14_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['dpl6m2ig6']) {
-      state.onceMap['dpl6m2ig6'] = true;
+    if (!state.onceMap['szp2kyv5u']) {
+      state.onceMap['szp2kyv5u'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "40", to: "10", mode: "frames", duration: "30", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -19683,11 +19889,11 @@ window.compiledDanmaku['danmaku_s2_15'] = function*(state, b, attacker, target, 
     let _prev_i_182 = vars['i'];
     for (let _loopIdx_182 = 0, _limit_182 = Math.round(3); _loopIdx_182 < _limit_182; _loopIdx_182++) {
       vars['i'] = _loopIdx_182;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "3 + spd", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"230"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "3 + spd", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"230"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (15); } else { vars['angle'] = (vars['angle'] || 0) + (15); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "3 + spd", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "true", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-230"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "3 + spd", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "true", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-230"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (random(20,100)); } else { vars['spd'] = (vars['spd'] || 0) + (random(20,100)); }
@@ -19717,8 +19923,8 @@ window.compiledDanmaku['danmaku_s2_15_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['11qttmf7x']) {
-      state.onceMap['11qttmf7x'] = true;
+    if (!state.onceMap['iynzwh7bb']) {
+      state.onceMap['iynzwh7bb'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(0,100)); } else { vars['speed'] = (vars['speed'] || 0) + (random(0,100)); }
       if (!b || !b.isDestroyed) {
         state.waitTimer = (120) / 60;
@@ -19784,7 +19990,7 @@ window.compiledDanmaku['danmaku_s2_16'] = function*(state, b, attacker, target, 
       for (let _loopIdx_184 = 0, _limit_184 = Math.round(25); _loopIdx_184 < _limit_184; _loopIdx_184++) {
         vars['i'] = _loopIdx_184;
         if (vars['spx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spx'))) sharedVars['spx'] = (Number(sharedVars['spx']) || 0) + (70); } else { vars['spx'] = (vars['spx'] || 0) + (70); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "90", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "90", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -19810,7 +20016,7 @@ window.compiledDanmaku['danmaku_s2_16'] = function*(state, b, attacker, target, 
       for (let _loopIdx_186 = 0, _limit_186 = Math.round(25); _loopIdx_186 < _limit_186; _loopIdx_186++) {
         vars['i'] = _loopIdx_186;
         if (vars['spx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spx'))) sharedVars['spx'] = (Number(sharedVars['spx']) || 0) + (70); } else { vars['spx'] = (vars['spx'] || 0) + (70); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-90", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-90", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -19848,8 +20054,8 @@ window.compiledDanmaku['danmaku_s2_16_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['9k95msavv']) {
-      state.onceMap['9k95msavv'] = true;
+    if (!state.onceMap['rwqokisv0']) {
+      state.onceMap['rwqokisv0'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "sd - 40", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -19920,7 +20126,7 @@ window.compiledDanmaku['danmaku_s2_17'] = function*(state, b, attacker, target, 
     for (let _loopIdx_187 = 0, _limit_187 = Math.round(40); _loopIdx_187 < _limit_187; _loopIdx_187++) {
       vars['i'] = _loopIdx_187;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (12); } else { vars['spd'] = (vars['spd'] || 0) + (12); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "50 + spd", angle: "angle", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "50 + spd", angle: "angle", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -19949,7 +20155,7 @@ window.compiledDanmaku['danmaku_s2_17'] = function*(state, b, attacker, target, 
     for (let _loopIdx_188 = 0, _limit_188 = Math.round(40); _loopIdx_188 < _limit_188; _loopIdx_188++) {
       vars['i'] = _loopIdx_188;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (12); } else { vars['spd'] = (vars['spd'] || 0) + (12); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "50 + spd", angle: "angle", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "50 + spd", angle: "angle", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -20028,7 +20234,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
     let _prev_i_189 = vars['i'];
     for (let _loopIdx_189 = 0, _limit_189 = Math.round(1); _loopIdx_189 < _limit_189; _loopIdx_189++) {
       vars['i'] = _loopIdx_189;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['ix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ix')) { sharedVars['ix'] = 384 + 250 + random(-100,100); } else { vars['ix'] = 384 + 250 + random(-100,100); }
@@ -20043,7 +20249,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
         state.waitTimer = (50) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['ix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ix')) { sharedVars['ix'] = 384 - 250 + random(-100,100); } else { vars['ix'] = 384 - 250 + random(-100,100); }
@@ -20058,7 +20264,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
         state.waitTimer = (50) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "0", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dfafef", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -20082,7 +20288,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['ix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ix')) { sharedVars['ix'] = 384 + 250 + random(-100,100); } else { vars['ix'] = 384 + 250 + random(-100,100); }
@@ -20097,7 +20303,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
         state.waitTimer = (50) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['ix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ix')) { sharedVars['ix'] = 384 - 250 + random(-100,100); } else { vars['ix'] = 384 - 250 + random(-100,100); }
@@ -20112,7 +20318,7 @@ window.compiledDanmaku['danmaku_s2_18'] = function*(state, b, attacker, target, 
         state.waitTimer = (50) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "mahoujin128", speed: "50", angle: "angle", radius: "6", hitRadius: "64", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#B455A0", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"type2":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -20151,8 +20357,8 @@ window.compiledDanmaku['danmaku_s2_18_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.type2 !== undefined ? vars.type2 : (sharedVars.type2 !== undefined ? sharedVars.type2 : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['qkndczqw8']) {
-        state.onceMap['qkndczqw8'] = true;
+      if (!state.onceMap['ya9pwoagy']) {
+        state.onceMap['ya9pwoagy'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "0", to: "64", mode: "seconds", duration: "1", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -20161,7 +20367,7 @@ window.compiledDanmaku['danmaku_s2_18_bullet'] = function*(state, b, attacker, t
       if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + (1.3); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + (1.3); }
       if (!!((vars.n !== undefined ? ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) === 25 * vars.n) : (Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 25) >= 1 && Math.abs((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) - 25 * Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 25)) < 0.017)))) {
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(0,360)); } else { vars['angle'] = (vars['angle'] || 0) + (random(0,360)); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -20178,8 +20384,8 @@ window.compiledDanmaku['danmaku_s2_18_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.type2 !== undefined ? vars.type2 : (sharedVars.type2 !== undefined ? sharedVars.type2 : 0)) ,2))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['3ficpod1a']) {
-        state.onceMap['3ficpod1a'] = true;
+      if (!state.onceMap['ber233b8t']) {
+        state.onceMap['ber233b8t'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "0", to: "64", mode: "seconds", duration: "1", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -20191,7 +20397,7 @@ window.compiledDanmaku['danmaku_s2_18_bullet'] = function*(state, b, attacker, t
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-10,10)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-10,10)); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); } else { vars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); }
@@ -20213,7 +20419,7 @@ window.compiledDanmaku['danmaku_s2_18_bullet'] = function*(state, b, attacker, t
         vars['i'] = _loopIdx_191;
         if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (20); } else { vars['spd'] = (vars['spd'] || 0) + (20); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(0,30)); } else { vars['angle'] = (vars['angle'] || 0) + (random(0,30)); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0 + spd", angle: "angle", radius: "1", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0 + spd", angle: "angle", radius: "1", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (typeof cpu !== 'undefined' && cpu) {
@@ -20253,8 +20459,8 @@ window.compiledDanmaku['danmaku_s2_18_magic'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['iivmtqpc4']) {
-        state.onceMap['iivmtqpc4'] = true;
+      if (!state.onceMap['y1ugim7bn']) {
+        state.onceMap['y1ugim7bn'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "0", mode: "seconds", duration: "2", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -20300,7 +20506,7 @@ window.compiledDanmaku['danmaku_s2_19'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (vars['ey'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ey')) { sharedVars['ey'] = 348; } else { vars['ey'] = 348; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowstar", speed: "250", angle: "sangle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1","btype":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowstar", speed: "250", angle: "sangle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1","btype":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['sangle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sangle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sangle'))) sharedVars['sangle'] = (Number(sharedVars['sangle']) || 0) + (178.2); } else { vars['sangle'] = (vars['sangle'] || 0) + (178.2); }
@@ -20308,7 +20514,7 @@ window.compiledDanmaku['danmaku_s2_19'] = [
       state.waitTimer = (2) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowstar", speed: "250", angle: "sangle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1","btype":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowstar", speed: "250", angle: "sangle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1","btype":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['sangle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sangle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sangle'))) sharedVars['sangle'] = (Number(sharedVars['sangle']) || 0) + (178.2); } else { vars['sangle'] = (vars['sangle'] || 0) + (178.2); }
@@ -20338,13 +20544,13 @@ window.compiledDanmaku['danmaku_s2_19'] = [
     if (vars['ransuu'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ransuu')) { sharedVars['ransuu'] = random(-8,8); } else { vars['ransuu'] = random(-8,8); }
     if (vars['xr'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'xr')) { sharedVars['xr'] = random(-120,120); } else { vars['xr'] = random(-120,120); }
     if (vars['yr'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'yr')) { sharedVars['yr'] = random(-120,120); } else { vars['yr'] = random(-120,120); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btype":"2","tien":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btype":"2","tien":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btype":"2","tien":"2"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btype":"2","tien":"2"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#3388ff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btype":"2","tien":"3"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "1", angle: "angle", radius: "6", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "xr", offsetY: "yr", color: "#3388ff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btype":"2","tien":"3"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -20379,15 +20585,15 @@ window.compiledDanmaku['danmaku_s2_19_bullet'] = function*(state, b, attacker, t
         if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + (6 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + (6 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
       }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['6uvpltyqb']) {
-        state.onceMap['6uvpltyqb'] = true;
+      if (!state.onceMap['uck3bbl6b']) {
+        state.onceMap['uck3bbl6b'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-5,5)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-5,5)); }
       }
     }
     if (!!(_util.fuzzyEqual((vars.btype !== undefined ? vars.btype : (sharedVars.btype !== undefined ? sharedVars.btype : 0)) ,2))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['vn84awd1z']) {
-        state.onceMap['vn84awd1z'] = true;
+      if (!state.onceMap['uuy9ib5s5']) {
+        state.onceMap['uuy9ib5s5'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -20396,8 +20602,8 @@ window.compiledDanmaku['danmaku_s2_19_bullet'] = function*(state, b, attacker, t
       }
       if (!!(_util.fuzzyEqual((vars.tien !== undefined ? vars.tien : (sharedVars.tien !== undefined ? sharedVars.tien : 0)) ,1))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['pe0z4zh8c']) {
-          state.onceMap['pe0z4zh8c'] = true;
+        if (!state.onceMap['0piy4bnl0']) {
+          state.onceMap['0piy4bnl0'] = true;
           if (vars['multf'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'multf')) { sharedVars['multf'] = 90; } else { vars['multf'] = 90; }
           if (vars['multlr'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'multlr')) { sharedVars['multlr'] = 0.2; } else { vars['multlr'] = 0.2; }
           if (!b || !b.isDestroyed) {
@@ -20409,8 +20615,8 @@ window.compiledDanmaku['danmaku_s2_19_bullet'] = function*(state, b, attacker, t
       }
       if (!!(_util.fuzzyEqual((vars.tien !== undefined ? vars.tien : (sharedVars.tien !== undefined ? sharedVars.tien : 0)) ,2))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['4xqf3acec']) {
-          state.onceMap['4xqf3acec'] = true;
+        if (!state.onceMap['tvl9fg8d5']) {
+          state.onceMap['tvl9fg8d5'] = true;
           if (vars['multf'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'multf')) { sharedVars['multf'] = 90; } else { vars['multf'] = 90; }
           if (vars['multlr'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'multlr')) { sharedVars['multlr'] = 0; } else { vars['multlr'] = 0; }
           if (!b || !b.isDestroyed) {
@@ -20448,8 +20654,8 @@ window.compiledDanmaku['danmaku_s2_19_bullet'] = function*(state, b, attacker, t
       }
       if (!!(_util.fuzzyEqual((vars.tien !== undefined ? vars.tien : (sharedVars.tien !== undefined ? sharedVars.tien : 0)) ,3))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['82ep18ojp']) {
-          state.onceMap['82ep18ojp'] = true;
+        if (!state.onceMap['09jlwxhc2']) {
+          state.onceMap['09jlwxhc2'] = true;
           if (vars['radius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'radius')) { sharedVars['radius'] = 0; } else { vars['radius'] = 0; }
           if (!b || !b.isDestroyed) {
             state.waitTimer = (30) / 60;
@@ -20535,7 +20741,7 @@ window.compiledDanmaku['danmaku_s2_20'] = function*(state, b, attacker, target, 
       for (let _loopIdx_192 = 0, _limit_192 = Math.round(30); _loopIdx_192 < _limit_192; _loopIdx_192++) {
         vars['i'] = _loopIdx_192;
         if (!!(!((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) % 300 < 90))) {
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -20551,7 +20757,7 @@ window.compiledDanmaku['danmaku_s2_20'] = function*(state, b, attacker, target, 
       for (let _loopIdx_193 = 0, _limit_193 = Math.round(30); _loopIdx_193 < _limit_193; _loopIdx_193++) {
         vars['i'] = _loopIdx_193;
         if (!!(!((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) % 300 < 90))) {
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -20570,7 +20776,7 @@ window.compiledDanmaku['danmaku_s2_20'] = function*(state, b, attacker, target, 
       for (let _loopIdx_194 = 0, _limit_194 = Math.round(30); _loopIdx_194 < _limit_194; _loopIdx_194++) {
         vars['i'] = _loopIdx_194;
         if (!!(!((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) % 300 < 90))) {
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -20592,7 +20798,7 @@ window.compiledDanmaku['danmaku_s2_20'] = function*(state, b, attacker, target, 
       for (let _loopIdx_195 = 0, _limit_195 = Math.round(30); _loopIdx_195 < _limit_195; _loopIdx_195++) {
         vars['i'] = _loopIdx_195;
         if (!!(!((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) % 300 < 90))) {
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "150", angle: "angle", radius: "20", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -20707,10 +20913,10 @@ window.compiledDanmaku['danmaku_s2_21'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "angle + 8.5714285715", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "angle + 8.5714285715", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (30); } else { vars['angle'] = (vars['angle'] || 0) + (30); }
@@ -20741,8 +20947,8 @@ window.compiledDanmaku['danmaku_s2_21_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['uwstrhol7']) {
-      state.onceMap['uwstrhol7'] = true;
+    if (!state.onceMap['0zim2wo83']) {
+      state.onceMap['0zim2wo83'] = true;
       if (vars['ram'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ram')) { sharedVars['ram'] = random(-1,1); } else { vars['ram'] = random(-1,1); }
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (60) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (120)))) {
@@ -20799,19 +21005,19 @@ window.compiledDanmaku['danmaku_s2_22'] = function*(state, b, attacker, target, 
     if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { sharedVars['r'] = random(-2,2); } else { vars['r'] = random(-2,2); }
     if (vars['henkouspd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'henkouspd')) { sharedVars['henkouspd'] = random(100,200); } else { vars['henkouspd'] = random(100,200); }
     if (vars['sa'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sa')) { sharedVars['sa'] = 0; } else { vars['sa'] = 0; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['sa'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sa')) { sharedVars['sa'] = -0.25; } else { vars['sa'] = -0.25; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['sa'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sa')) { sharedVars['sa'] = 0.25; } else { vars['sa'] = 0.25; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['sa'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sa')) { sharedVars['sa'] = 0.5; } else { vars['sa'] = 0.5; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_yellow", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_yellow", speed: "200", angle: "angle", radius: "40", hitRadius: "45", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(0,180)); } else { vars['angle'] = (vars['angle'] || 0) + (random(0,180)); }
@@ -20846,14 +21052,14 @@ window.compiledDanmaku['danmaku_s2_22_bullet'] = function*(state, b, attacker, t
       if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['89gbyr9wj']) {
-      state.onceMap['89gbyr9wj'] = true;
+    if (!state.onceMap['sye6ge36w']) {
+      state.onceMap['sye6ge36w'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 300; } else { vars['speed'] = 300; }
     }
     if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['r6ecdlwt3']) {
-        state.onceMap['r6ecdlwt3'] = true;
+      if (!state.onceMap['vrsdxwla4']) {
+        state.onceMap['vrsdxwla4'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -20958,7 +21164,7 @@ window.compiledDanmaku['danmaku_s2_23'] = [
       let _prev_i_196 = vars['i'];
       for (let _loopIdx_196 = 0, _limit_196 = Math.round(10); _loopIdx_196 < _limit_196; _loopIdx_196++) {
         vars['i'] = _loopIdx_196;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle +45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle +45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (5.5); } else { vars['angle'] = (vars['angle'] || 0) - (5.5); }
@@ -20971,7 +21177,7 @@ window.compiledDanmaku['danmaku_s2_23'] = [
       let _prev_i_197 = vars['i'];
       for (let _loopIdx_197 = 0, _limit_197 = Math.round(4); _loopIdx_197 < _limit_197; _loopIdx_197++) {
         vars['i'] = _loopIdx_197;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle + l + 45 + 45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "10 + w", distance: "3.5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle + l + 45 + 45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "10 + w", distance: "3.5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (90); } else { vars['l'] = (vars['l'] || 0) + (90); }
@@ -20984,7 +21190,7 @@ window.compiledDanmaku['danmaku_s2_23'] = [
       let _prev_i_198 = vars['i'];
       for (let _loopIdx_198 = 0, _limit_198 = Math.round(10); _loopIdx_198 < _limit_198; _loopIdx_198++) {
         vars['i'] = _loopIdx_198;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (5.5); } else { vars['angle'] = (vars['angle'] || 0) + (5.5); }
@@ -20997,7 +21203,7 @@ window.compiledDanmaku['danmaku_s2_23'] = [
       let _prev_i_199 = vars['i'];
       for (let _loopIdx_199 = 0, _limit_199 = Math.round(4); _loopIdx_199 < _limit_199; _loopIdx_199++) {
         vars['i'] = _loopIdx_199;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle + l + 90 + 45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "10 + w", distance: "3.5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "-angle + l + 90 + 45", radius: "10", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "10 + w", distance: "3.5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (90); } else { vars['l'] = (vars['l'] || 0) + (90); }
@@ -21036,10 +21242,10 @@ window.compiledDanmaku['danmaku_s2_23'] = [
       for (let _loopIdx_200 = 0, _limit_200 = Math.round(5); _loopIdx_200 < _limit_200; _loopIdx_200++) {
         vars['i'] = _loopIdx_200;
         if (vars['sd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sd'))) sharedVars['sd'] = (Number(sharedVars['sd']) || 0) + (40); } else { vars['sd'] = (vars['sd'] || 0) + (40); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "180 + 20", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3333ff", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "180 + 20", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3333ff", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "180 - 20", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3333ff", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "180 - 20", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3333ff", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -21073,8 +21279,8 @@ window.compiledDanmaku['danmaku_s2_23_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['98305sxkw']) {
-        state.onceMap['98305sxkw'] = true;
+      if (!state.onceMap['fbq4iuy8i']) {
+        state.onceMap['fbq4iuy8i'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "50", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -21149,10 +21355,10 @@ window.compiledDanmaku['danmaku_s2_24'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(0,360)); } else { vars['angle'] = (vars['angle'] || 0) + (random(0,360)); }
@@ -21189,7 +21395,7 @@ window.compiledDanmaku['danmaku_s2_24'] = [
       state.waitTimer = (240) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "200", angle: "angle", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -21279,7 +21485,7 @@ window.compiledDanmaku['danmaku_s2_25'] = function*(state, b, attacker, target, 
       let _prev_i_201 = vars['i'];
       for (let _loopIdx_201 = 0, _limit_201 = Math.round(45); _loopIdx_201 < _limit_201; _loopIdx_201++) {
         vars['i'] = _loopIdx_201;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'r'))) sharedVars['r'] = (Number(sharedVars['r']) || 0) + (2); } else { vars['r'] = (vars['r'] || 0) + (2); }
@@ -21292,7 +21498,7 @@ window.compiledDanmaku['danmaku_s2_25'] = function*(state, b, attacker, target, 
       let _prev_i_202 = vars['i'];
       for (let _loopIdx_202 = 0, _limit_202 = Math.round(45); _loopIdx_202 < _limit_202; _loopIdx_202++) {
         vars['i'] = _loopIdx_202;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'r'))) sharedVars['r'] = (Number(sharedVars['r']) || 0) - (2); } else { vars['r'] = (vars['r'] || 0) - (2); }
@@ -21308,7 +21514,7 @@ window.compiledDanmaku['danmaku_s2_25'] = function*(state, b, attacker, target, 
       let _prev_i_203 = vars['i'];
       for (let _loopIdx_203 = 0, _limit_203 = Math.round(90); _loopIdx_203 < _limit_203; _loopIdx_203++) {
         vars['i'] = _loopIdx_203;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'r'))) sharedVars['r'] = (Number(sharedVars['r']) || 0) + (1); } else { vars['r'] = (vars['r'] || 0) + (1); }
@@ -21321,7 +21527,7 @@ window.compiledDanmaku['danmaku_s2_25'] = function*(state, b, attacker, target, 
       let _prev_i_204 = vars['i'];
       for (let _loopIdx_204 = 0, _limit_204 = Math.round(90); _loopIdx_204 < _limit_204; _loopIdx_204++) {
         vars['i'] = _loopIdx_204;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "00", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200", angle: "-90 + r", radius: "0", hitRadius: "00", coordMode: "absolute", isAbsolute: "true", offsetX: "378", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'r'))) sharedVars['r'] = (Number(sharedVars['r']) || 0) - (1); } else { vars['r'] = (vars['r'] || 0) - (1); }
@@ -21358,14 +21564,14 @@ window.compiledDanmaku['danmaku_s2_25_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['zle1qqls6']) {
-      state.onceMap['zle1qqls6'] = true;
+    if (!state.onceMap['i5q86laox']) {
+      state.onceMap['i5q86laox'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = random(200,450); } else { vars['speed'] = random(200,450); }
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 5)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['1rjnf9wag']) {
-        state.onceMap['1rjnf9wag'] = true;
+      if (!state.onceMap['6455y0xnc']) {
+        state.onceMap['6455y0xnc'] = true;
         if (vars['radius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'radius')) { sharedVars['radius'] = 10; } else { vars['radius'] = 10; }
         vars['bulletImage'] = "bluenormal";
         vars['image'] = "bluenormal";
@@ -21458,7 +21664,7 @@ window.compiledDanmaku['danmaku_s2_26'] = function*(state, b, attacker, target, 
         for (let _loopIdx_206 = 0, _limit_206 = Math.round(10); _loopIdx_206 < _limit_206; _loopIdx_206++) {
           vars['i'] = _loopIdx_206;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (40); } else { vars['spd'] = (vars['spd'] || 0) + (40); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -21487,7 +21693,7 @@ window.compiledDanmaku['danmaku_s2_26'] = function*(state, b, attacker, target, 
         for (let _loopIdx_208 = 0, _limit_208 = Math.round(10); _loopIdx_208 < _limit_208; _loopIdx_208++) {
           vars['i'] = _loopIdx_208;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (40); } else { vars['spd'] = (vars['spd'] || 0) + (40); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -21525,8 +21731,8 @@ window.compiledDanmaku['danmaku_s2_26_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['shpb58fhk']) {
-      state.onceMap['shpb58fhk'] = true;
+    if (!state.onceMap['1fsxujpcu']) {
+      state.onceMap['1fsxujpcu'] = true;
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-2,2)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-2,2)); }
       if (!!(((function(){ if (vars.n !== undefined) { const n = vars.n; return (_util.fuzzyEqual((vars.tamac !== undefined ? vars.tamac : (sharedVars.tamac !== undefined ? sharedVars.tamac : 0)) ,1 + 7 * n)); } else { for (let n = 1; n <= 100000; n++) { if (_util.fuzzyEqual((vars.tamac !== undefined ? vars.tamac : (sharedVars.tamac !== undefined ? sharedVars.tamac : 0)) ,1 + 7 * n)) return true; } return false; } })()))) {
         vars['bulletImage'] = "redbig";
@@ -21629,7 +21835,7 @@ window.compiledDanmaku['danmaku_s2_27'] = function*(state, b, attacker, target, 
         for (let _loopIdx_210 = 0, _limit_210 = Math.round(10); _loopIdx_210 < _limit_210; _loopIdx_210++) {
           vars['i'] = _loopIdx_210;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (40); } else { vars['spd'] = (vars['spd'] || 0) + (40); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "15", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "15", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -21654,7 +21860,7 @@ window.compiledDanmaku['danmaku_s2_27'] = function*(state, b, attacker, target, 
         for (let _loopIdx_212 = 0, _limit_212 = Math.round(10); _loopIdx_212 < _limit_212; _loopIdx_212++) {
           vars['i'] = _loopIdx_212;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (40); } else { vars['spd'] = (vars['spd'] || 0) + (40); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "15", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "100 + spd", angle: "angle", radius: "15", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -21672,7 +21878,7 @@ window.compiledDanmaku['danmaku_s2_27'] = function*(state, b, attacker, target, 
       for (let _loopIdx_213 = 0, _limit_213 = Math.round(10); _loopIdx_213 < _limit_213; _loopIdx_213++) {
         vars['i'] = _loopIdx_213;
         if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (60); } else { vars['spd'] = (vars['spd'] || 0) + (60); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "20 + spd", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"anana":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "20 + spd", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"anana":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -21705,8 +21911,8 @@ window.compiledDanmaku['danmaku_s2_27_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyNotEqual((vars.anana !== undefined ? vars.anana : (sharedVars.anana !== undefined ? sharedVars.anana : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['klqd2s4u7']) {
-        state.onceMap['klqd2s4u7'] = true;
+      if (!state.onceMap['au2nnzvsu']) {
+        state.onceMap['au2nnzvsu'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-4,4)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-4,4)); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-60,60)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-60,60)); }
         if (!!(((function(){ if (vars.n !== undefined) { const n = vars.n; return (_util.fuzzyEqual((vars.tamac !== undefined ? vars.tamac : (sharedVars.tamac !== undefined ? sharedVars.tamac : 0)) ,1 + 7 * n)); } else { for (let n = 1; n <= 100000; n++) { if (_util.fuzzyEqual((vars.tamac !== undefined ? vars.tamac : (sharedVars.tamac !== undefined ? sharedVars.tamac : 0)) ,1 + 7 * n)) return true; } return false; } })()))) {
@@ -21800,13 +22006,13 @@ window.compiledDanmaku['danmaku_s2_28'] = function*(state, b, attacker, target, 
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (4.8); } else { vars['angle'] = (vars['angle'] || 0) + (4.8); }
       if (vars['iku'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'iku')) { sharedVars['iku'] = random(0,300); } else { vars['iku'] = random(0,300); }
       if (vars['iku'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'iku')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'iku'))) sharedVars['iku'] = (Number(sharedVars['iku']) || 0) + (random(-100,100)); } else { vars['iku'] = (vars['iku'] || 0) + (random(-100,100)); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"t":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"t":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"t":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"t":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"t":"3"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "0", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"t":"3"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -21825,7 +22031,7 @@ window.compiledDanmaku['danmaku_s2_28'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "300", angle: "angle + 5", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "300", angle: "angle + 5", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -21858,8 +22064,8 @@ window.compiledDanmaku['danmaku_s2_28_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['k8o636hxg']) {
-        state.onceMap['k8o636hxg'] = true;
+      if (!state.onceMap['jmavky1k1']) {
+        state.onceMap['jmavky1k1'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "iku", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -21936,16 +22142,16 @@ window.compiledDanmaku['danmaku_s2_29'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "-angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "-angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "-angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "200", angle: "-angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (7); } else { vars['angle'] = (vars['angle'] || 0) + (7); }
@@ -22026,10 +22232,10 @@ window.compiledDanmaku['danmaku_s2_30'] = function*(state, b, attacker, target, 
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-50,50)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-50,50)); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"gensoku":"300"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"gensoku":"300"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle + 1.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"gensoku":"300"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle + 1.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"gensoku":"300"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -22038,10 +22244,10 @@ window.compiledDanmaku['danmaku_s2_30'] = function*(state, b, attacker, target, 
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 90; } else { vars['angle'] = 90; }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-50,50)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-50,50)); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"gensoku":"200"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"gensoku":"200"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle + 1.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"gensoku":"200"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "200", angle: "angle + 1.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"gensoku":"200"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -22071,8 +22277,8 @@ window.compiledDanmaku['danmaku_s2_30_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ayklmc2bw']) {
-      state.onceMap['ayklmc2bw'] = true;
+    if (!state.onceMap['rwvmgkat3']) {
+      state.onceMap['rwvmgkat3'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "600", to: "gensoku", mode: "seconds", duration: "1", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -22128,7 +22334,7 @@ window.compiledDanmaku['danmaku_s2_31'] = function*(state, b, attacker, target, 
         let _prev_i_216 = vars['i'];
         for (let _loopIdx_216 = 0, _limit_216 = Math.round(10); _loopIdx_216 < _limit_216; _loopIdx_216++) {
           vars['i'] = _loopIdx_216;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (4); } else { vars['angle'] = (vars['angle'] || 0) + (4); }
@@ -22145,7 +22351,7 @@ window.compiledDanmaku['danmaku_s2_31'] = function*(state, b, attacker, target, 
         let _prev_i_217 = vars['i'];
         for (let _loopIdx_217 = 0, _limit_217 = Math.round(10); _loopIdx_217 < _limit_217; _loopIdx_217++) {
           vars['i'] = _loopIdx_217;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (4); } else { vars['angle'] = (vars['angle'] || 0) + (4); }
@@ -22164,7 +22370,7 @@ window.compiledDanmaku['danmaku_s2_31'] = function*(state, b, attacker, target, 
         let _prev_i_218 = vars['i'];
         for (let _loopIdx_218 = 0, _limit_218 = Math.round(10); _loopIdx_218 < _limit_218; _loopIdx_218++) {
           vars['i'] = _loopIdx_218;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (4); } else { vars['angle'] = (vars['angle'] || 0) + (4); }
@@ -22181,7 +22387,7 @@ window.compiledDanmaku['danmaku_s2_31'] = function*(state, b, attacker, target, 
         let _prev_i_219 = vars['i'];
         for (let _loopIdx_219 = 0, _limit_219 = Math.round(10); _loopIdx_219 < _limit_219; _loopIdx_219++) {
           vars['i'] = _loopIdx_219;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "oliveknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (4); } else { vars['angle'] = (vars['angle'] || 0) + (4); }
@@ -22251,11 +22457,11 @@ window.compiledDanmaku['danmaku_s2_32'] = function*(state, b, attacker, target, 
   while (true) {
     if (b && b.isDestroyed) break;
     if (vars['ra'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ra')) { sharedVars['ra'] = 120; } else { vars['ra'] = 120; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['ra'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ra')) { sharedVars['ra'] = -120; } else { vars['ra'] = -120; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (15); } else { vars['angle'] = (vars['angle'] || 0) + (15); }
@@ -22300,7 +22506,7 @@ window.compiledDanmaku['danmaku_s2_32_bullet'] = function*(state, b, attacker, t
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { sharedVars['dx'] = random(-20,20); } else { vars['dx'] = random(-20,20); }
       if (vars['dy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dy')) { sharedVars['dy'] = random(-20,20); } else { vars['dy'] = random(-20,20); }
       if (vars['dangle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dangle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dangle'))) sharedVars['dangle'] = (Number(sharedVars['dangle']) || 0) + (random(-15,15)); } else { vars['dangle'] = (vars['dangle'] || 0) + (random(-15,15)); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "50", angle: "angle + dangle", radius: "6", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "dx", offsetY: "dy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "50", angle: "angle + dangle", radius: "6", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "dx", offsetY: "dy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -22349,7 +22555,7 @@ window.compiledDanmaku['danmaku_s2_33'] = [
     for (let _loopIdx_220 = 0, _limit_220 = Math.round(4); _loopIdx_220 < _limit_220; _loopIdx_220++) {
       vars['i'] = _loopIdx_220;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { sharedVars['spd'] = random(100,900); } else { vars['spd'] = random(100,900); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "spd", angle: "angle + 0.5", radius: "6", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "-spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "spd", angle: "angle + 0.5", radius: "6", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "-spx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (1); } else { vars['angle'] = (vars['angle'] || 0) + (1); }
@@ -22387,7 +22593,7 @@ window.compiledDanmaku['danmaku_s2_33'] = [
     let _prev_i_221 = vars['i'];
     for (let _loopIdx_221 = 0, _limit_221 = Math.round(5); _loopIdx_221 < _limit_221; _loopIdx_221++) {
       vars['i'] = _loopIdx_221;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "mahoujin64", speed: "300", angle: "0", radius: "30", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "mahoujin64", speed: "300", angle: "0", radius: "30", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -22405,7 +22611,7 @@ window.compiledDanmaku['danmaku_s2_33'] = [
     let _prev_i_222 = vars['i'];
     for (let _loopIdx_222 = 0, _limit_222 = Math.round(2); _loopIdx_222 < _limit_222; _loopIdx_222++) {
       vars['i'] = _loopIdx_222;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "mahoujin64", speed: "300", angle: "180", radius: "30", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#fffffe", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "mahoujin64", speed: "300", angle: "180", radius: "30", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#fffffe", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -22443,7 +22649,7 @@ window.compiledDanmaku['danmaku_s2_33'] = [
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"IsNormal":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"IsNormal":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); } else { vars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); }
@@ -22480,8 +22686,8 @@ window.compiledDanmaku['danmaku_s2_33_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['q85ie0o7t']) {
-        state.onceMap['q85ie0o7t'] = true;
+      if (!state.onceMap['870jiwz3k']) {
+        state.onceMap['870jiwz3k'] = true;
         if (!!(_util.fuzzyNotEqual((vars.IsNormal !== undefined ? vars.IsNormal : (sharedVars.IsNormal !== undefined ? sharedVars.IsNormal : 0)) ,1))) {
           if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "180", mode: "seconds", duration: "1", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
             yield;
@@ -22509,7 +22715,7 @@ window.compiledDanmaku['danmaku_s2_33_bullet'] = function*(state, b, attacker, t
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); } else { vars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); }
@@ -22535,7 +22741,7 @@ window.compiledDanmaku['danmaku_s2_33_bullet'] = function*(state, b, attacker, t
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "400", angle: "angle", radius: "9", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "1", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); } else { vars['angle'] = (vars.motoangle !== undefined ? vars.motoangle : (sharedVars.motoangle !== undefined ? sharedVars.motoangle : 0)); }
@@ -22581,25 +22787,25 @@ window.compiledDanmaku['danmaku_s2_34'] = function*(state, b, attacker, target, 
   while (true) {
     if (b && b.isDestroyed) break;
     if (vars['ey'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ey')) { sharedVars['ey'] = 300; } else { vars['ey'] = 300; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "200", angle: "angle + 51.4285714286 * 1", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "200", angle: "angle + 51.4285714286 * 1", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "200", angle: "angle + 51.4285714286 * 2", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "200", angle: "angle + 51.4285714286 * 2", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowbig", speed: "200", angle: "angle + 51.4285714286 * 3", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowbig", speed: "200", angle: "angle + 51.4285714286 * 3", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limebig", speed: "200", angle: "angle + 51.4285714286 * 4", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limebig", speed: "200", angle: "angle + 51.4285714286 * 4", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cobaltbig", speed: "200", angle: "angle + 51.4285714286 * 5", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cobaltbig", speed: "200", angle: "angle + 51.4285714286 * 5", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplebig", speed: "200", angle: "angle + 51.4285714286 * 6", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplebig", speed: "200", angle: "angle + 51.4285714286 * 6", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "200", angle: "angle + 51.4285714286 * 7", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "200", angle: "angle + 51.4285714286 * 7", radius: "12", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (5); } else { vars['angle'] = (vars['angle'] || 0) + (5); }
@@ -22630,8 +22836,8 @@ window.compiledDanmaku['danmaku_s2_34_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ozt9qjcpl']) {
-      state.onceMap['ozt9qjcpl'] = true;
+    if (!state.onceMap['eojyioi8d']) {
+      state.onceMap['eojyioi8d'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "20", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -22706,14 +22912,14 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = Math.floor(Number(sharedVars['angle']) || 0); } else { vars['angle'] = Math.floor(Number(vars['angle']) || 0); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"66"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"66"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"40"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"40"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-40"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-40"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
@@ -22735,7 +22941,7 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
         }
       }
       if (!!((((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) >= (90) && ((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) <= (300)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"120"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"120"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
@@ -22752,7 +22958,7 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
       }
     }
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"120"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"120"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -22767,14 +22973,14 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
         yield;
       }
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"40"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"40"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-66"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-66"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-40"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-40"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
@@ -22796,7 +23002,7 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
         }
       }
       if (!!((((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) >= (90) && ((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) <= (300)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-120"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-120"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
@@ -22813,7 +23019,7 @@ window.compiledDanmaku['danmaku_s2_35'] = function*(state, b, attacker, target, 
       }
     }
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-120"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-120"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -22851,8 +23057,8 @@ window.compiledDanmaku['danmaku_s2_35_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['jyx261iwl']) {
-      state.onceMap['jyx261iwl'] = true;
+    if (!state.onceMap['kjkcldh1s']) {
+      state.onceMap['kjkcldh1s'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "2000", to: "500", mode: "frames", duration: "2", stepVal: "5", easing: "easeIn", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -22868,7 +23074,7 @@ window.compiledDanmaku['danmaku_s2_35_bullet'] = function*(state, b, attacker, t
         state.waitTimer = (30) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limenormal", speed: "0", angle: "angle", radius: "60", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limenormal", speed: "0", angle: "angle", radius: "60", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -22916,8 +23122,8 @@ window.compiledDanmaku['danmaku_s2_35_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['moz7xa7wz']) {
-      state.onceMap['moz7xa7wz'] = true;
+    if (!state.onceMap['rinnpt66x']) {
+      state.onceMap['rinnpt66x'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "0", mode: "frames", duration: "20", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -22968,7 +23174,7 @@ window.compiledDanmaku['danmaku_s2_36'] = function*(state, b, attacker, target, 
       let _prev_i_224 = vars['i'];
       for (let _loopIdx_224 = 0, _limit_224 = Math.round(10); _loopIdx_224 < _limit_224; _loopIdx_224++) {
         vars['i'] = _loopIdx_224;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "0", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "0", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'muki'))) sharedVars['muki'] = (Number(sharedVars['muki']) || 0) + (25 / 2); } else { vars['muki'] = (vars['muki'] || 0) + (25 / 2); }
@@ -22989,7 +23195,7 @@ window.compiledDanmaku['danmaku_s2_36'] = function*(state, b, attacker, target, 
       let _prev_i_226 = vars['i'];
       for (let _loopIdx_226 = 0, _limit_226 = Math.round(10); _loopIdx_226 < _limit_226; _loopIdx_226++) {
         vars['i'] = _loopIdx_226;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "200", angle: "angle", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "sx", offsetY: "sy", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "0", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "200", angle: "angle", radius: "40", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "sx", offsetY: "sy", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "0", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'muki'))) sharedVars['muki'] = (Number(sharedVars['muki']) || 0) + (60 / 2); } else { vars['muki'] = (vars['muki'] || 0) + (60 / 2); }
@@ -23025,8 +23231,8 @@ window.compiledDanmaku['danmaku_s2_36_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['yk0a67nde']) {
-        state.onceMap['yk0a67nde'] = true;
+      if (!state.onceMap['605h92ie0']) {
+        state.onceMap['605h92ie0'] = true;
         if (vars['ran'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ran')) { sharedVars['ran'] = random(95,180); } else { vars['ran'] = random(95,180); }
         if (vars['ran'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ran')) { sharedVars['ran'] = Math.floor(Number(sharedVars['ran']) || 0); } else { vars['ran'] = Math.floor(Number(vars['ran']) || 0); }
         if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "0", mode: "seconds", duration: "0.5", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
@@ -23121,8 +23327,8 @@ window.compiledDanmaku['danmaku_s2_36_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#3388ff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['92new1hnl']) {
-        state.onceMap['92new1hnl'] = true;
+      if (!state.onceMap['0ofkars6t']) {
+        state.onceMap['0ofkars6t'] = true;
         if (vars['ran'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ran')) { sharedVars['ran'] = random(95,180); } else { vars['ran'] = random(95,180); }
         if (vars['ran'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ran')) { sharedVars['ran'] = Math.floor(Number(sharedVars['ran']) || 0); } else { vars['ran'] = Math.floor(Number(vars['ran']) || 0); }
         if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "0", mode: "seconds", duration: "0.5", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
@@ -23260,7 +23466,7 @@ window.compiledDanmaku['danmaku_s2_37'] = [
     let _prev_i_227 = vars['i'];
     for (let _loopIdx_227 = 0, _limit_227 = Math.round(20); _loopIdx_227 < _limit_227; _loopIdx_227++) {
       vars['i'] = _loopIdx_227;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "100 + spd", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "100 + spd", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (12); } else { vars['spd'] = (vars['spd'] || 0) + (12); }
@@ -23279,7 +23485,7 @@ window.compiledDanmaku['danmaku_s2_37'] = [
     let _prev_i_228 = vars['i'];
     for (let _loopIdx_228 = 0, _limit_228 = Math.round(20); _loopIdx_228 < _limit_228; _loopIdx_228++) {
       vars['i'] = _loopIdx_228;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "100 + spd", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "100 + spd", angle: "angle", radius: "20", hitRadius: "6", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (12); } else { vars['spd'] = (vars['spd'] || 0) + (12); }
@@ -23318,13 +23524,13 @@ window.compiledDanmaku['danmaku_s2_37'] = [
         state.waitTimer = (90) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "100", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "100", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "200", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "300", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_green", speed: "300", angle: "0", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"kawaranu":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "don00", }, state, b, attacker, target, _util)) {
@@ -23359,8 +23565,8 @@ window.compiledDanmaku['danmaku_s2_37_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyNotEqual((vars.kawaranu !== undefined ? vars.kawaranu : (sharedVars.kawaranu !== undefined ? sharedVars.kawaranu : 0)),1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['9ur8y4wms']) {
-        state.onceMap['9ur8y4wms'] = true;
+      if (!state.onceMap['dl7ocwias']) {
+        state.onceMap['dl7ocwias'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (40) / 60;
           yield;
@@ -23422,7 +23628,7 @@ window.compiledDanmaku['danmaku_s2_38'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redarrow", speed: "300", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redarrow", speed: "300", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -23462,8 +23668,8 @@ window.compiledDanmaku['danmaku_s2_38_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['158xwleth']) {
-        state.onceMap['158xwleth'] = true;
+      if (!state.onceMap['edt5hyqhp']) {
+        state.onceMap['edt5hyqhp'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         vars['bulletImage'] = "light";
         vars['image'] = "light";
@@ -23516,7 +23722,7 @@ window.compiledDanmaku['danmaku_s2_38_bullet'] = function*(state, b, attacker, t
         for (let _loopIdx_230 = 0, _limit_230 = Math.round(3); _loopIdx_230 < _limit_230; _loopIdx_230++) {
           vars['i'] = _loopIdx_230;
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = random(0,360); } else { vars['angle'] = random(0,360); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "800 + spd", angle: "angle", radius: "50", hitRadius: "50", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "30", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "800 + spd", angle: "angle", radius: "50", hitRadius: "50", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "30", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) - (200); } else { vars['spd'] = (vars['spd'] || 0) - (200); }
@@ -23555,8 +23761,8 @@ window.compiledDanmaku['danmaku_s2_38_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['syeq0s9lx']) {
-      state.onceMap['syeq0s9lx'] = true;
+    if (!state.onceMap['b19rcxh5h']) {
+      state.onceMap['b19rcxh5h'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "speed / 5", mode: "seconds", duration: "0.4", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -23612,7 +23818,7 @@ window.compiledDanmaku['danmaku_s2_39'] = function*(state, b, attacker, target, 
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { sharedVars['dx'] = (vars.Rx !== undefined ? vars.Rx : (sharedVars.Rx !== undefined ? sharedVars.Rx : 0)) * sin((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 1); } else { vars['dx'] = (vars.Rx !== undefined ? vars.Rx : (sharedVars.Rx !== undefined ? sharedVars.Rx : 0)) * sin((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 1); }
       if (vars['dy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dy')) { sharedVars['dy'] = (vars.Ry !== undefined ? vars.Ry : (sharedVars.Ry !== undefined ? sharedVars.Ry : 0)) * sin((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 1.1); } else { vars['dy'] = (vars.Ry !== undefined ? vars.Ry : (sharedVars.Ry !== undefined ? sharedVars.Ry : 0)) * sin((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 1.1); }
       if (vars['aimAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'aimAngle')) { sharedVars['aimAngle'] = (vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 0.8; } else { vars['aimAngle'] = (vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) * 0.8; }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "aimAngle", radius: "50", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "ex + dx", offsetY: "ey + dy", color: "#ffcc00", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "aimAngle", radius: "50", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "ex + dx", offsetY: "ey + dy", color: "#ffcc00", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['t'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 't')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 't'))) sharedVars['t'] = (Number(sharedVars['t']) || 0) + (11 / 2); } else { vars['t'] = (vars['t'] || 0) + (11 / 2); }
@@ -23641,8 +23847,8 @@ window.compiledDanmaku['danmaku_s2_39_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['jukl60f0h']) {
-      state.onceMap['jukl60f0h'] = true;
+    if (!state.onceMap['240aqfdjh']) {
+      state.onceMap['240aqfdjh'] = true;
       if (!!((vars.dist !== undefined ? vars.dist : (sharedVars.dist !== undefined ? sharedVars.dist : 0)) < 60)) {
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -80000; } else { vars['y'] = -80000; }
       }
@@ -23714,10 +23920,10 @@ window.compiledDanmaku['danmaku_s2_40'] = [
       state.waitTimer = (2) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "ang", radius: "60", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "ang", radius: "60", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "-ang", radius: "60", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "-ang", radius: "60", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!!((((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) >= (3) && ((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) <= (5000)))) {
@@ -23761,7 +23967,7 @@ window.compiledDanmaku['danmaku_s2_40'] = [
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "8", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "8", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "don00", }, state, b, attacker, target, _util)) {
@@ -23793,8 +23999,8 @@ window.compiledDanmaku['danmaku_s2_40_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['uvpucmsvr']) {
-        state.onceMap['uvpucmsvr'] = true;
+      if (!state.onceMap['u7nns072p']) {
+        state.onceMap['u7nns072p'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "1200", to: "170", mode: "frames", duration: "20", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -23821,8 +24027,8 @@ window.compiledDanmaku['danmaku_s2_40_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['zbjq6ynta']) {
-        state.onceMap['zbjq6ynta'] = true;
+      if (!state.onceMap['d3uftas18']) {
+        state.onceMap['d3uftas18'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "1200", to: "300", mode: "frames", duration: "20", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -23870,10 +24076,10 @@ window.compiledDanmaku['danmaku_s2_41'] = function*(state, b, attacker, target, 
     let _prev_i_233 = vars['i'];
     for (let _loopIdx_233 = 0, _limit_233 = Math.round(100); _loopIdx_233 < _limit_233; _loopIdx_233++) {
       vars['i'] = _loopIdx_233;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "angle", radius: "0", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "angle", radius: "0", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "angle", radius: "0", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "angle", radius: "0", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) + random(0,90)); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) + random(0,90)); }
@@ -23914,8 +24120,8 @@ window.compiledDanmaku['danmaku_s2_41_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['x4apknqj0']) {
-      state.onceMap['x4apknqj0'] = true;
+    if (!state.onceMap['p2qs7m9y0']) {
+      state.onceMap['p2qs7m9y0'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "0", to: "15", mode: "frames", duration: "30", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -23976,22 +24182,22 @@ window.compiledDanmaku['danmaku_s2_42'] = function*(state, b, attacker, target, 
     let _prev_i_234 = vars['i'];
     for (let _loopIdx_234 = 0, _limit_234 = Math.round(35); _loopIdx_234 < _limit_234; _loopIdx_234++) {
       vars['i'] = _loopIdx_234;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1","kasoku":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1","kasoku":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1","kasoku":"1.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1","kasoku":"1.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"1.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"1.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1","kasoku":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "ag + frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1","kasoku":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "450", angle: "-ag - frame * 3", radius: "20", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1","kasoku":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -24096,7 +24302,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_235 = vars['i'];
     for (let _loopIdx_235 = 0, _limit_235 = Math.round(20); _loopIdx_235 < _limit_235; _loopIdx_235++) {
       vars['i'] = _loopIdx_235;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) + (70); } else { vars['dx'] = (vars['dx'] || 0) + (70); }
@@ -24110,7 +24316,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_236 = vars['i'];
     for (let _loopIdx_236 = 0, _limit_236 = Math.round(20); _loopIdx_236 < _limit_236; _loopIdx_236++) {
       vars['i'] = _loopIdx_236;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) + (70); } else { vars['dx'] = (vars['dx'] || 0) + (70); }
@@ -24124,7 +24330,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_237 = vars['i'];
     for (let _loopIdx_237 = 0, _limit_237 = Math.round(20); _loopIdx_237 < _limit_237; _loopIdx_237++) {
       vars['i'] = _loopIdx_237;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) + (70); } else { vars['dx'] = (vars['dx'] || 0) + (70); }
@@ -24137,7 +24343,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
       let _prev_i_239 = vars['i'];
       for (let _loopIdx_239 = 0, _limit_239 = Math.round(5); _loopIdx_239 < _limit_239; _loopIdx_239++) {
         vars['i'] = _loopIdx_239;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 - 20", radius: "10", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "-400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) + (14); } else { vars['dx'] = (vars['dx'] || 0) + (14); }
@@ -24157,7 +24363,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_240 = vars['i'];
     for (let _loopIdx_240 = 0, _limit_240 = Math.round(20); _loopIdx_240 < _limit_240; _loopIdx_240++) {
       vars['i'] = _loopIdx_240;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) - (70); } else { vars['dx'] = (vars['dx'] || 0) - (70); }
@@ -24171,7 +24377,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_241 = vars['i'];
     for (let _loopIdx_241 = 0, _limit_241 = Math.round(20); _loopIdx_241 < _limit_241; _loopIdx_241++) {
       vars['i'] = _loopIdx_241;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) - (70); } else { vars['dx'] = (vars['dx'] || 0) - (70); }
@@ -24185,7 +24391,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
     let _prev_i_242 = vars['i'];
     for (let _loopIdx_242 = 0, _limit_242 = Math.round(20); _loopIdx_242 < _limit_242; _loopIdx_242++) {
       vars['i'] = _loopIdx_242;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "20", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) - (70); } else { vars['dx'] = (vars['dx'] || 0) - (70); }
@@ -24198,7 +24404,7 @@ window.compiledDanmaku['danmaku_s2_43'] = function*(state, b, attacker, target, 
       let _prev_i_244 = vars['i'];
       for (let _loopIdx_244 = 0, _limit_244 = Math.round(5); _loopIdx_244 < _limit_244; _loopIdx_244++) {
         vars['i'] = _loopIdx_244;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "reddiamond", speed: "200", angle: "90 + 20", radius: "10", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "400 + dx", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['dx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'dx')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'dx'))) sharedVars['dx'] = (Number(sharedVars['dx']) || 0) - (14); } else { vars['dx'] = (vars['dx'] || 0) - (14); }
@@ -24234,8 +24440,8 @@ window.compiledDanmaku['danmaku_s2_43_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['k2oq3fv7p']) {
-      state.onceMap['k2oq3fv7p'] = true;
+    if (!state.onceMap['ejg5n9ic3']) {
+      state.onceMap['ejg5n9ic3'] = true;
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -24302,14 +24508,14 @@ window.compiledDanmaku['danmaku_s2_44'] = function*(state, b, attacker, target, 
     if (b && b.isDestroyed) break;
     if (vars['ey'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ey')) { sharedVars['ey'] = 350; } else { vars['ey'] = 350; }
     if (!!((vars.n !== undefined ? ((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) === 3 * vars.n) : (Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 3) >= 1 && Math.abs((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) - 3 * Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 3)) < 0.017)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "200", angle: "random(0,360)", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "200", angle: "random(0,360)", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "cardFrame * 7", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "cardFrame * 7", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "180 + cardFrame * 7", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200", angle: "180 + cardFrame * 7", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -24342,8 +24548,8 @@ window.compiledDanmaku['danmaku_s2_44_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['g9m9fl3fo']) {
-      state.onceMap['g9m9fl3fo'] = true;
+    if (!state.onceMap['901fkov48']) {
+      state.onceMap['901fkov48'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "500", to: "200", mode: "frames", duration: "40", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -24401,11 +24607,11 @@ window.compiledDanmaku['danmaku_s2_45'] = function*(state, b, attacker, target, 
     let _prev_i_245 = vars['i'];
     for (let _loopIdx_245 = 0, _limit_245 = Math.round(3); _loopIdx_245 < _limit_245; _loopIdx_245++) {
       vars['i'] = _loopIdx_245;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "300", angle: "90", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-600,600)", offsetY: "random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "300", angle: "90", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-600,600)", offsetY: "random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenkunai2", speed: "300", angle: "120", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-600,600)", offsetY: "random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenkunai2", speed: "300", angle: "120", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-600,600)", offsetY: "random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -24416,7 +24622,7 @@ window.compiledDanmaku['danmaku_s2_45'] = function*(state, b, attacker, target, 
     }
     vars['i'] = _prev_i_245;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (1000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplekunai2", speed: "300", angle: "90", radius: "12", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "tx + random(-60,60)", offsetY: "ey + random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplekunai2", speed: "300", angle: "90", radius: "12", hitRadius: "3", coordMode: "absolute", isAbsolute: "true", offsetX: "tx + random(-60,60)", offsetY: "ey + random(-50,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "6", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -24446,8 +24652,8 @@ window.compiledDanmaku['danmaku_s2_45_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['fqyrv4p0c']) {
-      state.onceMap['fqyrv4p0c'] = true;
+    if (!state.onceMap['fzyxzajho']) {
+      state.onceMap['fzyxzajho'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "900", to: "300 + random(-200,150)", mode: "frames", duration: "20", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -24503,7 +24709,7 @@ window.compiledDanmaku['danmaku_s2_46'] = function*(state, b, attacker, target, 
     let _prev_i_246 = vars['i'];
     for (let _loopIdx_246 = 0, _limit_246 = Math.round(52); _loopIdx_246 < _limit_246; _loopIdx_246++) {
       vars['i'] = _loopIdx_246;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "90", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "90", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24524,7 +24730,7 @@ window.compiledDanmaku['danmaku_s2_46'] = function*(state, b, attacker, target, 
     let _prev_i_247 = vars['i'];
     for (let _loopIdx_247 = 0, _limit_247 = Math.round(60); _loopIdx_247 < _limit_247; _loopIdx_247++) {
       vars['i'] = _loopIdx_247;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "180", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "180", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24545,7 +24751,7 @@ window.compiledDanmaku['danmaku_s2_46'] = function*(state, b, attacker, target, 
     let _prev_i_248 = vars['i'];
     for (let _loopIdx_248 = 0, _limit_248 = Math.round(54); _loopIdx_248 < _limit_248; _loopIdx_248++) {
       vars['i'] = _loopIdx_248;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "-90", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "-90", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24566,7 +24772,7 @@ window.compiledDanmaku['danmaku_s2_46'] = function*(state, b, attacker, target, 
     let _prev_i_249 = vars['i'];
     for (let _loopIdx_249 = 0, _limit_249 = Math.round(60); _loopIdx_249 < _limit_249; _loopIdx_249++) {
       vars['i'] = _loopIdx_249;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "0", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkbig", speed: "300", angle: "0", radius: "60", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "spx", offsetY: "spy", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24602,8 +24808,8 @@ window.compiledDanmaku['danmaku_s2_46_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['xc37zrj5m']) {
-      state.onceMap['xc37zrj5m'] = true;
+    if (!state.onceMap['eqm531q6r']) {
+      state.onceMap['eqm531q6r'] = true;
       vars['bulletImage'] = "pinknormal";
       vars['image'] = "pinknormal";
       if (b) b.bulletImage = "pinknormal";
@@ -24665,7 +24871,7 @@ window.compiledDanmaku['danmaku_s2_47'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai", speed: "300", angle: "90 + random(-70,70)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-30,30)", offsetY: "random(-30,30)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai", speed: "300", angle: "90 + random(-70,70)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-30,30)", offsetY: "random(-30,30)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -24692,7 +24898,7 @@ window.compiledDanmaku['danmaku_s2_47'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "300", angle: "frame * 1.985", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "300", angle: "frame * 1.985", radius: "25", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24723,14 +24929,14 @@ window.compiledDanmaku['danmaku_s2_47'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (1000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"c":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"c":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
         state.waitTimer = (60) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"c":"-1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"c":"-1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -24761,16 +24967,16 @@ window.compiledDanmaku['danmaku_s2_47'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (vars['angleg'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angleg')) { sharedVars['angleg'] = 8* sin((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) * 5); } else { vars['angleg'] = 8* sin((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) * 5); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 + 35 + angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "300", offsetY: "100", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 + 35 + angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "300", offsetY: "100", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 - 35 - angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "-300", offsetY: "100", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 - 35 - angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "-300", offsetY: "100", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 + 20 - angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "200", offsetY: "-50", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 + 20 - angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "200", offsetY: "-50", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 - 20 + angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "-200", offsetY: "-50", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplescale", speed: "2000", angle: "90 - 20 + angleg", radius: "12", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "-200", offsetY: "-50", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (b && b.isDestroyed) break;
@@ -24806,7 +25012,7 @@ window.compiledDanmaku['danmaku_s2_47'] = [
       if (_util.executeBlock({ type: 'play_sound', soundName: "don00", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenbig2", speed: "400", angle: "angle", radius: "40", hitRadius: "25", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "15", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenbig2", speed: "400", angle: "angle", radius: "40", hitRadius: "25", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "15", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -24833,22 +25039,22 @@ window.compiledDanmaku['danmaku_s2_47'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 + 80", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 + 80", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 - 80", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 - 80", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 + 35", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 + 35", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "400 - g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 - 35", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "600", angle: "90 - 35", radius: "12", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "-400 + g", offsetY: "-150", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -24921,8 +25127,8 @@ window.compiledDanmaku['danmaku_s2_47_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['wcr38avby']) {
-      state.onceMap['wcr38avby'] = true;
+    if (!state.onceMap['q8q8gq4q2']) {
+      state.onceMap['q8q8gq4q2'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "-minus", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -24972,10 +25178,10 @@ window.compiledDanmaku['danmaku_s2_48'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redstar", speed: "50", angle: "angle + random(-10,10)", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-160,160)", offsetY: "random(-160,160)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"muki":"2"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redstar", speed: "50", angle: "angle + random(-10,10)", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-160,160)", offsetY: "random(-160,160)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"muki":"2"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redstar", speed: "50", angle: "angle + random(-10,10)", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-160,160)", offsetY: "random(-160,160)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"muki":"-2"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redstar", speed: "50", angle: "angle + random(-10,10)", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-160,160)", offsetY: "random(-160,160)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"muki":"-2"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25006,8 +25212,8 @@ window.compiledDanmaku['danmaku_s2_48_bullet'] = function*(state, b, attacker, t
     }
     if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['fcex5qvbc']) {
-      state.onceMap['fcex5qvbc'] = true;
+    if (!state.onceMap['4u05qg9cs']) {
+      state.onceMap['4u05qg9cs'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "50", to: "10", mode: "seconds", duration: "0.4", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -25059,16 +25265,16 @@ window.compiledDanmaku['danmaku_s2_49'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (2000) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (20000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,30)", angle: "90 + 20 + random(-7,7)", radius: "random(9,10)", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,1200)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,30)", angle: "90 + 20 + random(-7,7)", radius: "random(9,10)", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,1200)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(200,630)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(200,630)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(100,530)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(100,530)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -25077,16 +25283,16 @@ window.compiledDanmaku['danmaku_s2_49'] = [
       }
     }
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 + 20 + random(-7,7)", radius: "random(9,10)", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,1200)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 + 20 + random(-7,7)", radius: "random(9,10)", hitRadius: "6", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,1200)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(200,630)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(200,630)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(100,530)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(100,530)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "200 + random(-30,330)", angle: "90 - 10 + random(-7,7)", radius: "4", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-300,800)", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"d":"0","auraRange":"random(3,4)"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -25118,9 +25324,9 @@ window.compiledDanmaku['danmaku_s2_49'] = [
     if (b && b.isDestroyed) break;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (2000)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['s2qmab6mn']) {
-        state.onceMap['s2qmab6mn'] = true;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "0", angle: "angle", radius: "600", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"effect":"1"}, }, state, b, attacker, target, _util)) {
+      if (!state.onceMap['rmgbajhv7']) {
+        state.onceMap['rmgbajhv7'] = true;
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "0", angle: "angle", radius: "600", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"effect":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -25153,8 +25359,8 @@ window.compiledDanmaku['danmaku_s2_49_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.effect !== undefined ? vars.effect : (sharedVars.effect !== undefined ? sharedVars.effect : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['1ua4m6r1n']) {
-        state.onceMap['1ua4m6r1n'] = true;
+      if (!state.onceMap['xe4cdrzxk']) {
+        state.onceMap['xe4cdrzxk'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "2", mode: "seconds", duration: "1", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -25213,7 +25419,7 @@ window.compiledDanmaku['danmaku_s2_50'] = function*(state, b, attacker, target, 
     let _prev_i_250 = vars['i'];
     for (let _loopIdx_250 = 0, _limit_250 = Math.round(3); _loopIdx_250 < _limit_250; _loopIdx_250++) {
       vars['i'] = _loopIdx_250;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "250", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "15", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_red", speed: "250", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "15", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (20.2); } else { vars['angle'] = (vars['angle'] || 0) + (20.2); }
@@ -25226,7 +25432,7 @@ window.compiledDanmaku['danmaku_s2_50'] = function*(state, b, attacker, target, 
     let _prev_i_251 = vars['i'];
     for (let _loopIdx_251 = 0, _limit_251 = Math.round(5); _loopIdx_251 < _limit_251; _loopIdx_251++) {
       vars['i'] = _loopIdx_251;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "250", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "15", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_light_blue", speed: "250", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "15", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (14.2); } else { vars['angle'] = (vars['angle'] || 0) - (14.2); }
@@ -25259,8 +25465,8 @@ window.compiledDanmaku['danmaku_s2_50_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['uhq7lepbc']) {
-      state.onceMap['uhq7lepbc'] = true;
+    if (!state.onceMap['i9h3kxw41']) {
+      state.onceMap['i9h3kxw41'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (40) / 60;
         yield;
@@ -25336,13 +25542,13 @@ window.compiledDanmaku['danmaku_s2_51'] = function*(state, b, attacker, target, 
       let _prev_i_253 = vars['i'];
       for (let _loopIdx_253 = 0, _limit_253 = Math.round(3); _loopIdx_253 < _limit_253; _loopIdx_253++) {
         vars['i'] = _loopIdx_253;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "0", angle: "angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "120 + angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"plus":"120"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "120 + angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"plus":"120"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greennormal", speed: "0", angle: "240 + angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ff88", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"plus":"240"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greennormal", speed: "0", angle: "240 + angle", radius: "9", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ff88", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"plus":"240"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (3.87578); } else { vars['angle'] = (vars['angle'] || 0) + (3.87578); }
@@ -25383,8 +25589,8 @@ window.compiledDanmaku['danmaku_s2_51_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['eypgvqtku']) {
-      state.onceMap['eypgvqtku'] = true;
+    if (!state.onceMap['c2ueigphh']) {
+      state.onceMap['c2ueigphh'] = true;
       if (vars['hitRadius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hitRadius')) { sharedVars['hitRadius'] = 0; } else { vars['hitRadius'] = 0; }
       if (_util.executeBlock({ type: 'advance', distance: "susmu", }, state, b, attacker, target, _util)) {
         yield;
@@ -25468,40 +25674,40 @@ window.compiledDanmaku['danmaku_s2_52'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangekunai", speed: "125", angle: "frame * 4.5134", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangekunai", speed: "125", angle: "frame * 4.5134", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
-      yield;
-    }
-    if (!b || !b.isDestroyed) {
-      state.waitTimer = (4) / 60;
-      yield;
-    }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai", speed: "80", angle: "frame * 46.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "20", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
-      yield;
-    }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldkunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
       state.waitTimer = (4) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenkunai", speed: "90", angle: "frame * 4.5134", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai", speed: "80", angle: "frame * 46.3", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "20", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkkunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldkunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
       state.waitTimer = (4) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai", speed: "40", angle: "frame * 53", radius: "10", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenkunai", speed: "90", angle: "frame * 4.5134", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitekunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkkunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (!b || !b.isDestroyed) {
+      state.waitTimer = (4) / 60;
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai", speed: "40", angle: "frame * 53", radius: "10", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitekunai2", speed: "250", angle: "-frame * 8", radius: "10", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25590,10 +25796,10 @@ window.compiledDanmaku['danmaku_s2_53'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "300 + random(-80,50)", angle: "frame * 2", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"susumu":"400","kakudo":"-150"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "300 + random(-80,50)", angle: "frame * 2", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"susumu":"400","kakudo":"-150"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellownormal", speed: "300 + random(-80,50)", angle: "-frame * 2", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"susumu":"400","kakudo":"150"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellownormal", speed: "300 + random(-80,50)", angle: "-frame * 2", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"susumu":"400","kakudo":"150"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25623,8 +25829,8 @@ window.compiledDanmaku['danmaku_s2_53_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['u8sqw5na4']) {
-      state.onceMap['u8sqw5na4'] = true;
+    if (!state.onceMap['rsnzecjro']) {
+      state.onceMap['rsnzecjro'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "susumu-100", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -25718,7 +25924,7 @@ window.compiledDanmaku['danmaku_s2_54'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "350", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1","muki":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "350", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1","muki":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25733,7 +25939,7 @@ window.compiledDanmaku['danmaku_s2_54'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "350", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1","muki":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "350", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1","muki":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25764,8 +25970,8 @@ window.compiledDanmaku['danmaku_s2_54_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0)),1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2w2wvcklb']) {
-        state.onceMap['2w2wvcklb'] = true;
+      if (!state.onceMap['l2ou7b4cc']) {
+        state.onceMap['l2ou7b4cc'] = true;
         if (vars['tanaka'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'tanaka')) { sharedVars['tanaka'] = 0; } else { vars['tanaka'] = 0; }
         if (vars['tana2'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'tana2')) { sharedVars['tana2'] = 0; } else { vars['tana2'] = 0; }
         if (vars['tana3'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'tana3')) { sharedVars['tana3'] = 0; } else { vars['tana3'] = 0; }
@@ -25786,7 +25992,7 @@ window.compiledDanmaku['danmaku_s2_54_bullet'] = function*(state, b, attacker, t
       }
       if (!!((vars.n !== undefined ? ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) === 4 * vars.n) : (Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 4) >= 1 && Math.abs((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) - 4 * Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 4)) < 0.017)))) {
         if (vars['ta'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ta')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'ta'))) sharedVars['ta'] = (Number(sharedVars['ta']) || 0) + (24); } else { vars['ta'] = (vars['ta'] || 0) + (24); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluesimple", speed: "0", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"2","ang":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluesimple", speed: "0", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"2","ang":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -25810,14 +26016,14 @@ window.compiledDanmaku['danmaku_s2_54_bullet'] = function*(state, b, attacker, t
         if (!!(_util.fuzzyEqual((vars.m !== undefined ? vars.m : (sharedVars.m !== undefined ? sharedVars.m : 0)),0))) {
           if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { sharedVars['m'] = 1; } else { vars['m'] = 1; }
           if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { sharedVars['r'] = 1; } else { vars['r'] = 1; }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "25", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3","c":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "25", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3","c":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
         if (!!(_util.fuzzyEqual((vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0)),0))) {
           if (!!(_util.fuzzyEqual((vars.m !== undefined ? vars.m : (sharedVars.m !== undefined ? sharedVars.m : 0)),1))) {
             if (vars['m'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'm')) { sharedVars['m'] = 0; } else { vars['m'] = 0; }
-            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "25", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3","c":"-1"}, }, state, b, attacker, target, _util)) {
+            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "0", angle: "angle", radius: "25", hitRadius: "7", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3","c":"-1"}, }, state, b, attacker, target, _util)) {
               yield;
             }
           }
@@ -25855,8 +26061,8 @@ window.compiledDanmaku['danmaku_s2_54_magic'] = function*(state, b, attacker, ta
     if (!!(_util.fuzzyEqual((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0)) ,2))) {
       if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (60) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (61)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['zca9zaboh']) {
-          state.onceMap['zca9zaboh'] = true;
+        if (!state.onceMap['yfrhxctq9']) {
+          state.onceMap['yfrhxctq9'] = true;
           if (vars['moto'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'moto')) { sharedVars['moto'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['moto'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
           if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
             yield;
@@ -25883,8 +26089,8 @@ window.compiledDanmaku['danmaku_s2_54_magic'] = function*(state, b, attacker, ta
       }
       if (!!(_util.fuzzyEqual((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)),310 - (vars.tanaka !== undefined ? vars.tanaka : (sharedVars.tanaka !== undefined ? sharedVars.tanaka : 0)) * 2))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['phiou1x86']) {
-          state.onceMap['phiou1x86'] = true;
+        if (!state.onceMap['4jt0ago61']) {
+          state.onceMap['4jt0ago61'] = true;
           if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "400", mode: "frames", duration: "40", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -25929,7 +26135,7 @@ window.compiledDanmaku['danmaku_s2_55'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot_raw", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluesimple", speed: "400", angle: "random(0,360)", radius: "26", hitRadius: "24", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluesimple", speed: "400", angle: "random(0,360)", radius: "26", hitRadius: "24", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "50", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -25959,16 +26165,16 @@ window.compiledDanmaku['danmaku_s2_55_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['kkf8vbmgs']) {
-      state.onceMap['kkf8vbmgs'] = true;
+    if (!state.onceMap['zq4bzpnfz']) {
+      state.onceMap['zq4bzpnfz'] = true;
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot_raw", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
     if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['1wjzfxizz']) {
-        state.onceMap['1wjzfxizz'] = true;
+      if (!state.onceMap['mg3o2runh']) {
+        state.onceMap['mg3o2runh'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 50; } else { vars['speed'] = 50; }
         if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "0", mode: "frames", duration: "10", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
@@ -26031,8 +26237,8 @@ window.compiledDanmaku['danmaku_s2_55_bullet'] = function*(state, b, attacker, t
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (300) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (301)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['msd2e9cbo']) {
-        state.onceMap['msd2e9cbo'] = true;
+      if (!state.onceMap['l9qfvztgh']) {
+        state.onceMap['l9qfvztgh'] = true;
         if (_util.executeBlock({ type: 'play_sound', soundName: "boon01", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -26054,8 +26260,8 @@ window.compiledDanmaku['danmaku_s2_55_bullet'] = function*(state, b, attacker, t
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (360) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (40000)))) {
       if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['4nlvb387g']) {
-          state.onceMap['4nlvb387g'] = true;
+        if (!state.onceMap['x2j5eudhf']) {
+          state.onceMap['x2j5eudhf'] = true;
           if (_util.executeBlock({ type: 'play_sound', soundName: "change", }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -26099,7 +26305,7 @@ window.compiledDanmaku['danmaku_s2_55_bullet'] = function*(state, b, attacker, t
               }
             }
           }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "150 + random(-30,30)", angle: "random(0,360)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "150 + random(-30,30)", angle: "random(0,360)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -26147,16 +26353,16 @@ window.compiledDanmaku['danmaku_s2_56'] = function*(state, b, attacker, target, 
     let _prev_i_254 = vars['i'];
     for (let _loopIdx_254 = 0, _limit_254 = Math.round(30); _loopIdx_254 < _limit_254; _loopIdx_254++) {
       vars['i'] = _loopIdx_254;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangeamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangeamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"not":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"not":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangeamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"not":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangeamulet", speed: "200 + random(-150,200)", angle: "random(0,360)", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"not":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -26291,7 +26497,7 @@ window.compiledDanmaku['danmaku_s2_57'] = function*(state, b, attacker, target, 
     let _prev_i_255 = vars['i'];
     for (let _loopIdx_255 = 0, _limit_255 = Math.round(360); _loopIdx_255 < _limit_255; _loopIdx_255++) {
       vars['i'] = _loopIdx_255;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellownormal", speed: "180", angle: "an", radius: "60", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"bt":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellownormal", speed: "180", angle: "an", radius: "60", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"bt":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['an'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'an')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'an'))) sharedVars['an'] = (Number(sharedVars['an']) || 0) + (2); } else { vars['an'] = (vars['an'] || 0) + (2); }
@@ -26325,16 +26531,16 @@ window.compiledDanmaku['danmaku_s2_57_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.bt !== undefined ? vars.bt : (sharedVars.bt !== undefined ? sharedVars.bt : 0)),1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['yn8wtu48e']) {
-        state.onceMap['yn8wtu48e'] = true;
+      if (!state.onceMap['er76vw04g']) {
+        state.onceMap['er76vw04g'] = true;
         if (vars['iti2x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'iti2x')) { sharedVars['iti2x'] = (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)); } else { vars['iti2x'] = (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)); }
         if (vars['iti2y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'iti2y')) { sharedVars['iti2y'] = (vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)); } else { vars['iti2y'] = (vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)); }
       }
       if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = (vars.iti2x !== undefined ? vars.iti2x : (sharedVars.iti2x !== undefined ? sharedVars.iti2x : 0)); } else { vars['x'] = (vars.iti2x !== undefined ? vars.iti2x : (sharedVars.iti2x !== undefined ? sharedVars.iti2x : 0)); }
       if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = (vars.iti2y !== undefined ? vars.iti2y : (sharedVars.iti2y !== undefined ? sharedVars.iti2y : 0)); } else { vars['y'] = (vars.iti2y !== undefined ? vars.iti2y : (sharedVars.iti2y !== undefined ? sharedVars.iti2y : 0)); }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['kvxoktv8l']) {
-        state.onceMap['kvxoktv8l'] = true;
+      if (!state.onceMap['koyuyd37m']) {
+        state.onceMap['koyuyd37m'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "speed", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -26434,7 +26640,7 @@ window.compiledDanmaku['danmaku_s2_58'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "200", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyankunai2", speed: "200", angle: "angle", radius: "20", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
   }
@@ -26508,7 +26714,7 @@ window.compiledDanmaku['danmaku_s2_58_bullet'] = function*(state, b, attacker, t
           }
         }
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "100", angle: "angle + random(-10,10)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "100", angle: "angle + random(-10,10)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -999; } else { vars['y'] = -999; }
@@ -26556,7 +26762,7 @@ window.compiledDanmaku['danmaku_s2_59'] = [
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloweye", speed: "400 + random(-100,100)", angle: "0 + random(-30,30)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-60,60)", offsetY: "random(-60,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloweye", speed: "400 + random(-100,100)", angle: "0 + random(-30,30)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-60,60)", offsetY: "random(-60,60)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -26584,7 +26790,7 @@ window.compiledDanmaku['danmaku_s2_59'] = [
     if (b && b.isDestroyed) break;
     if (vars['kijun'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kijun')) { sharedVars['kijun'] = (vars.ty !== undefined ? vars.ty : (sharedVars.ty !== undefined ? sharedVars.ty : 0)) - 100; } else { vars['kijun'] = (vars.ty !== undefined ? vars.ty : (sharedVars.ty !== undefined ? sharedVars.ty : 0)) - 100; }
     if (!!((vars.kijun !== undefined ? vars.kijun : (sharedVars.kijun !== undefined ? sharedVars.kijun : 0)) < (vars.ey !== undefined ? vars.ey : (sharedVars.ey !== undefined ? sharedVars.ey : 0)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloweye", speed: "1000", angle: "90 + random(-30,30)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "40", distance: "181", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloweye", speed: "1000", angle: "90 + random(-30,30)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "40", distance: "181", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -26663,7 +26869,7 @@ window.compiledDanmaku['danmaku_s2_59_bullet'] = function*(state, b, attacker, t
       if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = 0; } else { vars['spriteAngle'] = 0; }
     }
     if (!!((vars.n !== undefined ? ((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) === 15 * vars.n) : (Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 15) >= 1 && Math.abs((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) - 15 * Math.round((vars.cardFrame !== undefined ? vars.cardFrame : (sharedVars.cardFrame !== undefined ? sharedVars.cardFrame : 0)) / 15)) < 0.017)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "0", angle: "90", radius: "15", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redscale", speed: "0", angle: "90", radius: "15", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -26693,8 +26899,8 @@ window.compiledDanmaku['danmaku_s2_59_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['z8m1vw97a']) {
-      state.onceMap['z8m1vw97a'] = true;
+    if (!state.onceMap['wx4xd1ax9']) {
+      state.onceMap['wx4xd1ax9'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "200 + random(-50,50)", mode: "frames", duration: "30", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -26766,7 +26972,7 @@ window.compiledDanmaku['danmaku_s2_60'] = function*(state, b, attacker, target, 
     let _prev_i_257 = vars['i'];
     for (let _loopIdx_257 = 0, _limit_257 = Math.round(18); _loopIdx_257 < _limit_257; _loopIdx_257++) {
       vars['i'] = _loopIdx_257;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dddddd", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "30", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#dddddd", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -26799,13 +27005,13 @@ window.compiledDanmaku['danmaku_s2_60_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ck6xmj8hr']) {
-        state.onceMap['ck6xmj8hr'] = true;
+      if (!state.onceMap['2e25a0u5q']) {
+        state.onceMap['2e25a0u5q'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = Math.max(1 / 60, 2.9);
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueamulet", speed: "150", angle: "angle + 175", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueamulet", speed: "150", angle: "angle + 175", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -8000; } else { vars['y'] = -8000; }
@@ -26813,13 +27019,13 @@ window.compiledDanmaku['danmaku_s2_60_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#fffffe").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['7o7po08c7']) {
-        state.onceMap['7o7po08c7'] = true;
+      if (!state.onceMap['qfyf5n4b0']) {
+        state.onceMap['qfyf5n4b0'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = Math.max(1 / 60, 2.9);
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueamulet", speed: "150", angle: "angle - 175", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueamulet", speed: "150", angle: "angle - 175", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -8000; } else { vars['y'] = -8000; }
@@ -26852,8 +27058,8 @@ window.compiledDanmaku['danmaku_s2_60_magic'] = function*(state, b, attacker, ta
     }
     if (b && typeof window !== 'undefined' && window.requestBulletLayerChange) window.requestBulletLayerChange(b, 'front');
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['bqusqw73y']) {
-      state.onceMap['bqusqw73y'] = true;
+    if (!state.onceMap['o4le9675f']) {
+      state.onceMap['o4le9675f'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (80) / 60;
         yield;
@@ -26887,13 +27093,13 @@ window.compiledDanmaku['danmaku_s2_61'] = function*(state, b, attacker, target, 
     if (b && b.isDestroyed) break;
     if (vars['sx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sx')) { sharedVars['sx'] = random(-200,200); } else { vars['sx'] = random(-200,200); }
     if (vars['sy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sy')) { sharedVars['sy'] = random(-100,200); } else { vars['sy'] = random(-100,200); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowsimple", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "50", customVars: {"ato":"200","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowsimple", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "50", customVars: {"ato":"200","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "50", customVars: {"ato":"200","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "50", customVars: {"ato":"200","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ffaa33", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"ato":"120","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "130", angle: "aa", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ffaa33", health: "200", destroyResist: "true", blend: "lighter", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"ato":"120","t":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'play_sound', soundName: "don00", }, state, b, attacker, target, _util)) {
@@ -26909,7 +27115,7 @@ window.compiledDanmaku['danmaku_s2_61'] = function*(state, b, attacker, target, 
       let _prev_i_259 = vars['i'];
       for (let _loopIdx_259 = 0, _limit_259 = Math.round(2); _loopIdx_259 < _limit_259; _loopIdx_259++) {
         vars['i'] = _loopIdx_259;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "200 + random(-150,50)", angle: "random(-5,5) + frame * 4", radius: "12", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"t":"2"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "200 + random(-150,50)", angle: "random(-5,5) + frame * 4", radius: "12", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "sx", offsetY: "sy", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"t":"2"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -26948,8 +27154,8 @@ window.compiledDanmaku['danmaku_s2_61_bullet'] = function*(state, b, attacker, t
     if (!!(_util.fuzzyEqual((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)) ,1))) {
       if (b && typeof window !== 'undefined' && window.requestBulletLayerChange) window.requestBulletLayerChange(b, 'back');
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['r2qkxjyf6']) {
-        state.onceMap['r2qkxjyf6'] = true;
+      if (!state.onceMap['gjkh1b7kc']) {
+        state.onceMap['gjkh1b7kc'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "0", to: "ato", mode: "frames", duration: "40", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -26971,8 +27177,8 @@ window.compiledDanmaku['danmaku_s2_61_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0)),2))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tj245lht7']) {
-        state.onceMap['tj245lht7'] = true;
+      if (!state.onceMap['zqv89xegp']) {
+        state.onceMap['zqv89xegp'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "1000", to: "200 + random(-150,50)", mode: "frames", duration: "20", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -27024,7 +27230,7 @@ window.compiledDanmaku['danmaku_s2_62'] = function*(state, b, attacker, target, 
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (33333) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (50000)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "180 + angle", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "71", distance: "5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "180 + angle", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "71", distance: "5", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (1); } else { vars['angle'] = (vars['angle'] || 0) + (1); }
@@ -27041,7 +27247,7 @@ window.compiledDanmaku['danmaku_s2_62'] = function*(state, b, attacker, target, 
       }
     }
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (16666) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (33333)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "180 + angle", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "180 + angle", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "21", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (2); } else { vars['angle'] = (vars['angle'] || 0) - (2); }
@@ -27058,7 +27264,7 @@ window.compiledDanmaku['danmaku_s2_62'] = function*(state, b, attacker, target, 
       }
     }
     if (!!((((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) >= (0) && ((vars.enemyHp !== undefined ? vars.enemyHp : (sharedVars.enemyHp !== undefined ? sharedVars.enemyHp : 0))) <= (16666)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "10", hitRadius: "8", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "30", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "200", angle: "angle", radius: "10", hitRadius: "8", coordMode: "absolute", isAbsolute: "true", offsetX: "384", offsetY: "448", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "30", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (1.5); } else { vars['angle'] = (vars['angle'] || 0) + (1.5); }
@@ -27136,13 +27342,13 @@ window.compiledDanmaku['danmaku_s2_63'] = function*(state, b, attacker, target, 
       let _prev_i_261 = vars['i'];
       for (let _loopIdx_261 = 0, _limit_261 = Math.round(2); _loopIdx_261 < _limit_261; _loopIdx_261++) {
         vars['i'] = _loopIdx_261;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (2.5); } else { vars['angle'] = (vars['angle'] || 0) + (2.5); }
@@ -27172,13 +27378,13 @@ window.compiledDanmaku['danmaku_s2_63'] = function*(state, b, attacker, target, 
       let _prev_i_263 = vars['i'];
       for (let _loopIdx_263 = 0, _limit_263 = Math.round(2); _loopIdx_263 < _limit_263; _loopIdx_263++) {
         vars['i'] = _loopIdx_263;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (2.5); } else { vars['angle'] = (vars['angle'] || 0) - (2.5); }
@@ -27208,22 +27414,22 @@ window.compiledDanmaku['danmaku_s2_63'] = function*(state, b, attacker, target, 
       let _prev_i_265 = vars['i'];
       for (let _loopIdx_265 = 0, _limit_265 = Math.round(2); _loopIdx_265 < _limit_265; _loopIdx_265++) {
         vars['i'] = _loopIdx_265;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "350", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3"}, }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"5"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (2.5); } else { vars['angle'] = (vars['angle'] || 0) + (2.5); }
@@ -27251,19 +27457,19 @@ window.compiledDanmaku['danmaku_s2_63'] = function*(state, b, attacker, target, 
     for (let _loopIdx_266 = 0, _limit_266 = Math.round(72); _loopIdx_266 < _limit_266; _loopIdx_266++) {
       vars['i'] = _loopIdx_266;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (0.013); } else { vars['spd'] = (vars['spd'] || 0) + (0.013); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "-angle * 1.10464", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"0","bt2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "-angle * 1.10464", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"0","bt2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1","bt2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1","bt2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"2","bt2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "400", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"2","bt2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "500", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3","bt2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "500", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3","bt2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "600", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"3.5","bt2":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "600", angle: "-angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"3.5","bt2":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (6); } else { vars['angle'] = (vars['angle'] || 0) + (6); }
@@ -27318,8 +27524,8 @@ window.compiledDanmaku['danmaku_s2_63_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['my2c0s77b']) {
-      state.onceMap['my2c0s77b'] = true;
+    if (!state.onceMap['76j11jdtg']) {
+      state.onceMap['76j11jdtg'] = true;
       if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 300; } else { vars['y'] = 300; }
     }
     vars['bulletImage'] = "tyoudan";
@@ -27328,8 +27534,8 @@ window.compiledDanmaku['danmaku_s2_63_bullet'] = function*(state, b, attacker, t
     if (vars['radius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'radius')) { sharedVars['radius'] = 25; } else { vars['radius'] = 25; }
     if (!!((((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0))) >= (0) && ((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0))) <= (5)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ujrqp7i8m']) {
-        state.onceMap['ujrqp7i8m'] = true;
+      if (!state.onceMap['n3q98t7z1']) {
+        state.onceMap['n3q98t7z1'] = true;
         if (!!(_util.fuzzyEqual((vars.bt2 !== undefined ? vars.bt2 : (sharedVars.bt2 !== undefined ? sharedVars.bt2 : 0)) ,1))) {
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)) * (1 - (vars.spd !== undefined ? vars.spd : (sharedVars.spd !== undefined ? sharedVars.spd : 0))); } else { vars['speed'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)) * (1 - (vars.spd !== undefined ? vars.spd : (sharedVars.spd !== undefined ? sharedVars.spd : 0))); }
         }
@@ -27418,10 +27624,10 @@ window.compiledDanmaku['danmaku_s2_64'] = function*(state, b, attacker, target, 
     let _prev_i_267 = vars['i'];
     for (let _loopIdx_267 = 0, _limit_267 = Math.round(60); _loopIdx_267 < _limit_267; _loopIdx_267++) {
       vars['i'] = _loopIdx_267;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200 + random(50,150)", angle: "angle + random(-5,5)", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200 + random(50,150)", angle: "angle + random(-5,5)", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200 + random(50,150)", angle: "180 + -angle + random(-5,5)", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_red", speed: "200 + random(50,150)", angle: "180 + -angle + random(-5,5)", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (3.5 * 0.56); } else { vars['angle'] = (vars['angle'] || 0) + (3.5 * 0.56); }
@@ -27458,8 +27664,8 @@ window.compiledDanmaku['danmaku_s2_64_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tq2xwftm2']) {
-        state.onceMap['tq2xwftm2'] = true;
+      if (!state.onceMap['7bdrbjtvy']) {
+        state.onceMap['7bdrbjtvy'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)) / 1.3; } else { vars['speed'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)) / 1.3; }
         if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 10)) {
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 0 + 12; } else { vars['angle'] = 0 + 12; }
@@ -27534,7 +27740,7 @@ window.compiledDanmaku['danmaku_s2_65'] = function*(state, b, attacker, target, 
         for (let _loopIdx_270 = 0, _limit_270 = Math.round(3); _loopIdx_270 < _limit_270; _loopIdx_270++) {
           vars['i'] = _loopIdx_270;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (70); } else { vars['spd'] = (vars['spd'] || 0) + (70); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -27561,7 +27767,7 @@ window.compiledDanmaku['danmaku_s2_65'] = function*(state, b, attacker, target, 
         for (let _loopIdx_273 = 0, _limit_273 = Math.round(3); _loopIdx_273 < _limit_273; _loopIdx_273++) {
           vars['i'] = _loopIdx_273;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (70); } else { vars['spd'] = (vars['spd'] || 0) + (70); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -27594,7 +27800,7 @@ window.compiledDanmaku['danmaku_s2_65'] = function*(state, b, attacker, target, 
         for (let _loopIdx_276 = 0, _limit_276 = Math.round(3); _loopIdx_276 < _limit_276; _loopIdx_276++) {
           vars['i'] = _loopIdx_276;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (70); } else { vars['spd'] = (vars['spd'] || 0) + (70); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -27621,7 +27827,7 @@ window.compiledDanmaku['danmaku_s2_65'] = function*(state, b, attacker, target, 
         for (let _loopIdx_279 = 0, _limit_279 = Math.round(3); _loopIdx_279 < _limit_279; _loopIdx_279++) {
           vars['i'] = _loopIdx_279;
           if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (70); } else { vars['spd'] = (vars['spd'] || 0) + (70); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "100 + spd", angle: "angle", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -27665,8 +27871,8 @@ window.compiledDanmaku['danmaku_s2_65_bullet'] = function*(state, b, attacker, t
       vars['blend'] = "lighter";
       if (b) b.blend = "lighter";
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tu7dki3bc']) {
-        state.onceMap['tu7dki3bc'] = true;
+      if (!state.onceMap['cvsm3naj5']) {
+        state.onceMap['cvsm3naj5'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (40) / 60;
           yield;
@@ -27734,10 +27940,10 @@ window.compiledDanmaku['danmaku_s2_66'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "300", angle: "90", radius: "20", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,968)", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"a":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "300", angle: "90", radius: "20", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,968)", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"a":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "300", angle: "90", radius: "20", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,968)", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"a":"-1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "300", angle: "90", radius: "20", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,968)", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"a":"-1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -27767,8 +27973,8 @@ window.compiledDanmaku['danmaku_s2_66_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['rtfbkbaot']) {
-      state.onceMap['rtfbkbaot'] = true;
+    if (!state.onceMap['2p8hmo6sp']) {
+      state.onceMap['2p8hmo6sp'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (random(20,140)) / 60;
         yield;
@@ -27828,7 +28034,7 @@ window.compiledDanmaku['danmaku_s2_67'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "tyoudan", speed: "600", angle: "-90", radius: "30", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "70", destroyResist: "false", blend: "source-over", way: "12", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "tyoudan", speed: "600", angle: "-90", radius: "30", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "70", destroyResist: "false", blend: "source-over", way: "12", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -27858,8 +28064,8 @@ window.compiledDanmaku['danmaku_s2_67_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['g0urh9otq']) {
-      state.onceMap['g0urh9otq'] = true;
+    if (!state.onceMap['ts1450txa']) {
+      state.onceMap['ts1450txa'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "150", mode: "frames", duration: "30", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -27930,7 +28136,7 @@ window.compiledDanmaku['danmaku_s2_67_bullet'] = function*(state, b, attacker, t
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "30", angle: "angle", radius: "11", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redkunai2", speed: "30", angle: "angle", radius: "11", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)); } else { vars['angle'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)); }
@@ -27961,8 +28167,8 @@ window.compiledDanmaku['danmaku_s2_67_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['om08isubc']) {
-      state.onceMap['om08isubc'] = true;
+    if (!state.onceMap['bm3m2abs9']) {
+      state.onceMap['bm3m2abs9'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (60) / 60;
         yield;
@@ -27995,7 +28201,7 @@ window.compiledDanmaku['danmaku_s2_68'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cobaltscale", speed: "220", angle: "angle", radius: "15", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "10", distance: "180", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cobaltscale", speed: "220", angle: "angle", radius: "15", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "10", distance: "180", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (16.615); } else { vars['angle'] = (vars['angle'] || 0) + (16.615); }
@@ -28022,7 +28228,7 @@ window.compiledDanmaku['danmaku_s2_68'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "300", angle: "random(0,360)", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "300", angle: "random(0,360)", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -28053,8 +28259,8 @@ window.compiledDanmaku['danmaku_s2_68_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['x9omq7zbg']) {
-      state.onceMap['x9omq7zbg'] = true;
+    if (!state.onceMap['9ih6k75g0']) {
+      state.onceMap['9ih6k75g0'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (110) / 60;
         yield;
@@ -28117,7 +28323,7 @@ window.compiledDanmaku['danmaku_s2_69'] = function*(state, b, attacker, target, 
       let _prev_i_281 = vars['i'];
       for (let _loopIdx_281 = 0, _limit_281 = Math.round(15); _loopIdx_281 < _limit_281; _loopIdx_281++) {
         vars['i'] = _loopIdx_281;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200 + spd", angle: "angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200 + spd", angle: "angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) - (15); } else { vars['spd'] = (vars['spd'] || 0) - (15); }
@@ -28144,7 +28350,7 @@ window.compiledDanmaku['danmaku_s2_69'] = function*(state, b, attacker, target, 
       let _prev_i_282 = vars['i'];
       for (let _loopIdx_282 = 0, _limit_282 = Math.round(15); _loopIdx_282 < _limit_282; _loopIdx_282++) {
         vars['i'] = _loopIdx_282;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200 + spd", angle: "angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200 + spd", angle: "angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "3", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) - (15); } else { vars['spd'] = (vars['spd'] || 0) - (15); }
@@ -28322,21 +28528,21 @@ window.compiledDanmaku['danmaku_s2_71'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limenormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "limenormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloworb", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yelloworb", speed: "500", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
     vars['i'] = _prev_i_285;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "200", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"ensyutu":"1"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "200", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"ensyutu":"1"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -28368,8 +28574,8 @@ window.compiledDanmaku['danmaku_s2_71_bullet'] = function*(state, b, attacker, t
     if ((String((vars.image !== undefined ? vars.image : (sharedVars.image !== undefined ? sharedVars.image : ""))).trim().toLowerCase() !== String("whitebig").trim().toLowerCase())) {
       if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['jvkebpzan']) {
-          state.onceMap['jvkebpzan'] = true;
+        if (!state.onceMap['93flokgoo']) {
+          state.onceMap['93flokgoo'] = true;
           {
             let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
             let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -28416,8 +28622,8 @@ window.compiledDanmaku['danmaku_s2_71_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) ,(vars.aa !== undefined ? vars.aa : (sharedVars.aa !== undefined ? sharedVars.aa : 0))))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['psawp02g2']) {
-        state.onceMap['psawp02g2'] = true;
+      if (!state.onceMap['0iqyemffx']) {
+        state.onceMap['0iqyemffx'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         vars['bulletImage'] = "whitebig";
         vars['image'] = "whitebig";
@@ -28489,7 +28695,7 @@ window.compiledDanmaku['danmaku_s2_72'] = function*(state, b, attacker, target, 
     for (let _loopIdx_287 = 0, _limit_287 = Math.round(40); _loopIdx_287 < _limit_287; _loopIdx_287++) {
       vars['i'] = _loopIdx_287;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) - (5); } else { vars['spd'] = (vars['spd'] || 0) - (5); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redeye", speed: "200", angle: "gg", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"c":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redeye", speed: "200", angle: "gg", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"c":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['gg'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'gg')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'gg'))) sharedVars['gg'] = (Number(sharedVars['gg']) || 0) + (12.6 + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 5)); } else { vars['gg'] = (vars['gg'] || 0) + (12.6 + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 5)); }
@@ -28509,7 +28715,7 @@ window.compiledDanmaku['danmaku_s2_72'] = function*(state, b, attacker, target, 
     for (let _loopIdx_288 = 0, _limit_288 = Math.round(40); _loopIdx_288 < _limit_288; _loopIdx_288++) {
       vars['i'] = _loopIdx_288;
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) - (5); } else { vars['spd'] = (vars['spd'] || 0) - (5); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueeye", speed: "200", angle: "-gg", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"c":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueeye", speed: "200", angle: "-gg", radius: "11", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"c":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['gg'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'gg')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'gg'))) sharedVars['gg'] = (Number(sharedVars['gg']) || 0) + (12.6 + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 5)); } else { vars['gg'] = (vars['gg'] || 0) + (12.6 + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 5)); }
@@ -28546,8 +28752,8 @@ window.compiledDanmaku['danmaku_s2_72_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['h96i1q14c']) {
-      state.onceMap['h96i1q14c'] = true;
+    if (!state.onceMap['elupolg0x']) {
+      state.onceMap['elupolg0x'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "spd", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -28704,10 +28910,10 @@ window.compiledDanmaku['danmaku_s2_73'] = function*(state, b, attacker, target, 
     for (let _loopIdx_289 = 0, _limit_289 = Math.round(100); _loopIdx_289 < _limit_289; _loopIdx_289++) {
       vars['i'] = _loopIdx_289;
       if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'a'))) sharedVars['a'] = (Number(sharedVars['a']) || 0) - (8); } else { vars['a'] = (vars['a'] || 0) - (8); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "200", angle: "frame * 6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "200", angle: "frame * 6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200", angle: "45+frame *6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200", angle: "45+frame *6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -28722,10 +28928,10 @@ window.compiledDanmaku['danmaku_s2_73'] = function*(state, b, attacker, target, 
       vars['i'] = _loopIdx_290;
       if (vars['t'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 't')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 't'))) sharedVars['t'] = (Number(sharedVars['t']) || 0) - (4); } else { vars['t'] = (vars['t'] || 0) - (4); }
       if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'a'))) sharedVars['a'] = (Number(sharedVars['a']) || 0) + (8); } else { vars['a'] = (vars['a'] || 0) + (8); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "40", angle: "frame * 5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "40", angle: "frame * 5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "40", angle: "45+frame *5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "40", angle: "45+frame *5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -28740,10 +28946,10 @@ window.compiledDanmaku['danmaku_s2_73'] = function*(state, b, attacker, target, 
     for (let _loopIdx_291 = 0, _limit_291 = Math.round(100); _loopIdx_291 < _limit_291; _loopIdx_291++) {
       vars['i'] = _loopIdx_291;
       if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'a'))) sharedVars['a'] = (Number(sharedVars['a']) || 0) - (8); } else { vars['a'] = (vars['a'] || 0) - (8); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "200", angle: "-frame * 6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "200", angle: "-frame * 6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200", angle: "-45-frame *6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "200", angle: "-45-frame *6.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -28758,10 +28964,10 @@ window.compiledDanmaku['danmaku_s2_73'] = function*(state, b, attacker, target, 
       vars['i'] = _loopIdx_292;
       if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'a'))) sharedVars['a'] = (Number(sharedVars['a']) || 0) + (8); } else { vars['a'] = (vars['a'] || 0) + (8); }
       if (vars['t'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 't')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 't'))) sharedVars['t'] = (Number(sharedVars['t']) || 0) - (4); } else { vars['t'] = (vars['t'] || 0) - (4); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "40", angle: "-frame * 5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "40", angle: "-frame * 5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "40", angle: "-45-frame *5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "40", angle: "-45-frame *5.55", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"2","btp":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -28796,8 +29002,8 @@ window.compiledDanmaku['danmaku_s2_73_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['vz4ho1udf']) {
-      state.onceMap['vz4ho1udf'] = true;
+    if (!state.onceMap['jzy2qz9nq']) {
+      state.onceMap['jzy2qz9nq'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "a", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -28819,8 +29025,8 @@ window.compiledDanmaku['danmaku_s2_73_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0)),2))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['anw6ighdk']) {
-        state.onceMap['anw6ighdk'] = true;
+      if (!state.onceMap['lxykssisw']) {
+        state.onceMap['lxykssisw'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = ((vars.t !== undefined ? vars.t : (sharedVars.t !== undefined ? sharedVars.t : 0))) / 60;
           yield;
@@ -28869,14 +29075,14 @@ window.compiledDanmaku['danmaku_s2_74'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300 + random(-100,400)", angle: "0 + random(-30,30)", radius: "40", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300 + random(-100,400)", angle: "0 + random(-30,30)", radius: "40", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
       state.waitTimer = (60) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300 + random(-100,400)", angle: "180 + random(-30,30)", radius: "40", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300 + random(-100,400)", angle: "180 + random(-30,30)", radius: "40", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -28906,8 +29112,8 @@ window.compiledDanmaku['danmaku_s2_74_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['4eu7bmp9e']) {
-      state.onceMap['4eu7bmp9e'] = true;
+    if (!state.onceMap['kcceshay2']) {
+      state.onceMap['kcceshay2'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "40", mode: "seconds", duration: "0.5", stepVal: "5", easing: "easeInOut", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -28918,15 +29124,15 @@ window.compiledDanmaku['danmaku_s2_74_bullet'] = function*(state, b, attacker, t
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-10,10)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-10,10)); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "200", angle: "angle", radius: "25", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "onryou_blue", speed: "200", angle: "angle", radius: "25", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)); } else { vars['angle'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)); }
     }
     if (!!((vars.isDestroyed !== undefined ? vars.isDestroyed : (sharedVars.isDestroyed !== undefined ? sharedVars.isDestroyed : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['360npra8y']) {
-        state.onceMap['360npra8y'] = true;
+      if (!state.onceMap['r49nsrebd']) {
+        state.onceMap['r49nsrebd'] = true;
         if (typeof cpu !== 'undefined' && cpu) {
           cpu.hp = Math.max(0, cpu.hp + (-200));
           vars['enemyHp'] = cpu.hp;
@@ -28975,14 +29181,14 @@ window.compiledDanmaku['danmaku_s2_75'] = function*(state, b, attacker, target, 
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowsimple", speed: "400", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-100,100)", offsetY: "150 + random(-100,100)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowsimple", speed: "400", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-100,100)", offsetY: "150 + random(-100,100)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
       state.waitTimer = (50) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "600", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-100,100)", offsetY: "150 + random(-100,100)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "600", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-100,100)", offsetY: "150 + random(-100,100)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -29012,8 +29218,8 @@ window.compiledDanmaku['danmaku_s2_75_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['uxrs75sa6']) {
-      state.onceMap['uxrs75sa6'] = true;
+    if (!state.onceMap['pa7rv6udd']) {
+      state.onceMap['pa7rv6udd'] = true;
       if (vars['moto'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'moto')) { sharedVars['moto'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); } else { vars['moto'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); }
       if (vars['moto'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'moto')) { sharedVars['moto'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)) * 0.5; } else { vars['moto'] = (vars.moto !== undefined ? vars.moto : (sharedVars.moto !== undefined ? sharedVars.moto : 0)) * 0.5; }
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "50", mode: "frames", duration: "40", stepVal: "5", easing: "easeInOut", }, state, b, attacker, target, _util)) {
@@ -29029,15 +29235,15 @@ window.compiledDanmaku['danmaku_s2_75_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) > 906)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['gudii561q']) {
-        state.onceMap['gudii561q'] = true;
+      if (!state.onceMap['tg424gib8']) {
+        state.onceMap['tg424gib8'] = true;
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 0 -20; } else { vars['y'] = 0 -20; }
       }
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) < 0)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2e8xtfjxl']) {
-        state.onceMap['2e8xtfjxl'] = true;
+      if (!state.onceMap['jfc47zi8n']) {
+        state.onceMap['jfc47zi8n'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (30) / 60;
           yield;
@@ -29051,8 +29257,8 @@ window.compiledDanmaku['danmaku_s2_75_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) > 768)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['po6euyq0v']) {
-        state.onceMap['po6euyq0v'] = true;
+      if (!state.onceMap['ijwagbd4n']) {
+        state.onceMap['ijwagbd4n'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (30) / 60;
           yield;
@@ -29108,7 +29314,7 @@ window.compiledDanmaku['danmaku_s2_76'] = function*(state, b, attacker, target, 
       state.waitTimer = (2) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquaamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquaamulet", speed: "300", angle: "angle", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "2", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (21.01); } else { vars['angle'] = (vars['angle'] || 0) + (21.01); }
@@ -29136,20 +29342,20 @@ window.compiledDanmaku['danmaku_s2_76_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tumm3s02m']) {
-        state.onceMap['tumm3s02m'] = true;
+      if (!state.onceMap['i0w77quy4']) {
+        state.onceMap['i0w77quy4'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (90); } else { vars['angle'] = (vars['angle'] || 0) - (90); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) * -2; } else { vars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) * -2; }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (90); } else { vars['angle'] = (vars['angle'] || 0) + (90); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "500", angle: "angle", radius: "2", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "1.5", shrinkTime: "0.01", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "500", angle: "angle", radius: "2", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "1.5", shrinkTime: "0.01", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
           state.waitTimer = (110) / 60;
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "player_knife", speed: "500", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.01", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "player_knife", speed: "500", angle: "angle", radius: "8", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.01", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -9999; } else { vars['y'] = -9999; }
@@ -29201,7 +29407,7 @@ window.compiledDanmaku['danmaku_s2_77'] = [
       state.waitTimer = (3) / 60;
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquanormal", speed: "600", angle: "agg", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"btp":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquanormal", speed: "600", angle: "agg", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "8", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"btp":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['agg'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'agg')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'agg'))) sharedVars['agg'] = (Number(sharedVars['agg']) || 0) + (30.42); } else { vars['agg'] = (vars['agg'] || 0) + (30.42); }
@@ -29231,7 +29437,7 @@ window.compiledDanmaku['danmaku_s2_77'] = [
     if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "120", angle: "angle", radius: "30", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "120", angle: "angle", radius: "30", hitRadius: "15", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
   }
@@ -29260,21 +29466,21 @@ window.compiledDanmaku['danmaku_s2_77_bullet'] = function*(state, b, attacker, t
     if (!!(_util.fuzzyEqual((vars.btp !== undefined ? vars.btp : (sharedVars.btp !== undefined ? sharedVars.btp : 0)) ,1))) {
       if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['6h1pwulzf']) {
-          state.onceMap['6h1pwulzf'] = true;
+        if (!state.onceMap['wucpv1pce']) {
+          state.onceMap['wucpv1pce'] = true;
           if (vars['radius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'radius')) { sharedVars['radius'] = 15; } else { vars['radius'] = 15; }
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) - (90); } else { vars['angle'] = (vars['angle'] || 0) - (90); }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) *99; } else { vars['angle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)) *99; }
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (90); } else { vars['angle'] = (vars['angle'] || 0) + (90); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "500", angle: "angle", radius: "1", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "1.5", shrinkTime: "0.01", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "500", angle: "angle", radius: "1", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "1.5", shrinkTime: "0.01", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (!b || !b.isDestroyed) {
             state.waitTimer = (110) / 60;
             yield;
           }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "player_knife", speed: "500", angle: "angle", radius: "8", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.01", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "player_knife", speed: "500", angle: "angle", radius: "8", hitRadius: "2", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.01", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = -9999; } else { vars['y'] = -9999; }
@@ -29339,10 +29545,10 @@ window.compiledDanmaku['danmaku_s2_78'] = function*(state, b, attacker, target, 
         if (vars['ba'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ba')) { sharedVars['ba'] = random(0,360); } else { vars['ba'] = random(0,360); }
         if (vars['rx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'rx')) { sharedVars['rx'] = (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)); } else { vars['rx'] = (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)); }
         if (vars['ry'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ry')) { sharedVars['ry'] = (vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) + 100; } else { vars['ry'] = (vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) + 100; }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "1600", angle: "ra", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "rx", offsetY: "ry", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"pa":"ba","ps":"2000","px0":"bx","py0":"by"}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "rednormal", speed: "1600", angle: "ra", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "rx", offsetY: "ry", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"pa":"ba","ps":"2000","px0":"bx","py0":"by"}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "2000", angle: "ba", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"pa":"ra","ps":"1600","px0":"rx","py0":"ry"}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "2000", angle: "ba", radius: "10", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"pa":"ra","ps":"1600","px0":"rx","py0":"ry"}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -29380,8 +29586,8 @@ window.compiledDanmaku['danmaku_s2_78_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['bti3pengm']) {
-      state.onceMap['bti3pengm'] = true;
+    if (!state.onceMap['namx7v86e']) {
+      state.onceMap['namx7v86e'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "500", mode: "frames", duration: "4", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -29395,8 +29601,8 @@ window.compiledDanmaku['danmaku_s2_78_bullet'] = function*(state, b, attacker, t
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (194) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (195)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ic32gjdby']) {
-        state.onceMap['ic32gjdby'] = true;
+      if (!state.onceMap['i7wdwoh5t']) {
+        state.onceMap['i7wdwoh5t'] = true;
         if (vars['D'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'D')) { sharedVars['D'] = ((vars.ps !== undefined ? vars.ps : (sharedVars.ps !== undefined ? sharedVars.ps : 0)) + 500) / 2 * 4 / 60 + 500 / 2 * 40 / 60; } else { vars['D'] = ((vars.ps !== undefined ? vars.ps : (sharedVars.ps !== undefined ? sharedVars.ps : 0)) + 500) / 2 * 4 / 60 + 500 / 2 * 40 / 60; }
         if (vars['nx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'nx')) { sharedVars['nx'] = (vars.px0 !== undefined ? vars.px0 : (sharedVars.px0 !== undefined ? sharedVars.px0 : 0)) + (vars.D !== undefined ? vars.D : (sharedVars.D !== undefined ? sharedVars.D : 0)) * cos((vars.pa !== undefined ? vars.pa : (sharedVars.pa !== undefined ? sharedVars.pa : 0))); } else { vars['nx'] = (vars.px0 !== undefined ? vars.px0 : (sharedVars.px0 !== undefined ? sharedVars.px0 : 0)) + (vars.D !== undefined ? vars.D : (sharedVars.D !== undefined ? sharedVars.D : 0)) * cos((vars.pa !== undefined ? vars.pa : (sharedVars.pa !== undefined ? sharedVars.pa : 0))); }
         if (vars['ny'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ny')) { sharedVars['ny'] = (vars.py0 !== undefined ? vars.py0 : (sharedVars.py0 !== undefined ? sharedVars.py0 : 0)) + (vars.D !== undefined ? vars.D : (sharedVars.D !== undefined ? sharedVars.D : 0)) * sin((vars.pa !== undefined ? vars.pa : (sharedVars.pa !== undefined ? sharedVars.pa : 0))); } else { vars['ny'] = (vars.py0 !== undefined ? vars.py0 : (sharedVars.py0 !== undefined ? sharedVars.py0 : 0)) + (vars.D !== undefined ? vars.D : (sharedVars.D !== undefined ? sharedVars.D : 0)) * sin((vars.pa !== undefined ? vars.pa : (sharedVars.pa !== undefined ? sharedVars.pa : 0))); }
@@ -29474,7 +29680,7 @@ window.compiledDanmaku['danmaku_s2_79'] = function*(state, b, attacker, target, 
         vars['i'] = _loopIdx_296;
         if (vars['sss'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sss')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sss'))) sharedVars['sss'] = (Number(sharedVars['sss']) || 0) + (2); } else { vars['sss'] = (vars['sss'] || 0) + (2); }
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (8 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['angle'] = (vars['angle'] || 0) + (8 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "0", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"tnk":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "none", speed: "0", angle: "angle", radius: "6", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"tnk":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -29493,16 +29699,16 @@ window.compiledDanmaku['danmaku_s2_79'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "200", angle: "angle", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "200", angle: "angle", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "300", angle: "-angle2", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "300", angle: "-angle2", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "400", angle: "angle3", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "400", angle: "angle3", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "500", angle: "-angle4", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "500", angle: "-angle4", radius: "15", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"tnk":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29522,7 +29728,7 @@ window.compiledDanmaku['danmaku_s2_79'] = function*(state, b, attacker, target, 
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "250", angle: "20", radius: "45", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluebig2", speed: "250", angle: "20", radius: "45", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -29551,8 +29757,8 @@ window.compiledDanmaku['danmaku_s2_79_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.tnk !== undefined ? vars.tnk : (sharedVars.tnk !== undefined ? sharedVars.tnk : 0)),1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['0g9my1jzp']) {
-        state.onceMap['0g9my1jzp'] = true;
+      if (!state.onceMap['h7wq7nc5o']) {
+        state.onceMap['h7wq7nc5o'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "sss", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -29563,7 +29769,7 @@ window.compiledDanmaku['danmaku_s2_79_bullet'] = function*(state, b, attacker, t
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "200", angle: "angle", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "200", angle: "angle", radius: "0", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 9999; } else { vars['y'] = 9999; }
@@ -29572,8 +29778,8 @@ window.compiledDanmaku['danmaku_s2_79_bullet'] = function*(state, b, attacker, t
     if (!!(_util.fuzzyEqual((vars.tnk !== undefined ? vars.tnk : (sharedVars.tnk !== undefined ? sharedVars.tnk : 0)),2))) {
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { sharedVars['spd'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); } else { vars['spd'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); }
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['karyt6jl2']) {
-        state.onceMap['karyt6jl2'] = true;
+      if (!state.onceMap['s0jj298om']) {
+        state.onceMap['s0jj298om'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "spd", mode: "seconds", duration: "4", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -29605,8 +29811,8 @@ window.compiledDanmaku['danmaku_s2_79_magic'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['87qcetgd2']) {
-      state.onceMap['87qcetgd2'] = true;
+    if (!state.onceMap['bzzrmzjnn']) {
+      state.onceMap['bzzrmzjnn'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (10) / 60;
         yield;
@@ -29654,7 +29860,7 @@ window.compiledDanmaku['danmaku_s3_0'] = function*(state, b, attacker, target, _
     let _prev_i_299 = vars['i'];
     for (let _loopIdx_299 = 0, _limit_299 = Math.round(50); _loopIdx_299 < _limit_299; _loopIdx_299++) {
       vars['i'] = _loopIdx_299;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "250", angle: "frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "250", angle: "frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29670,7 +29876,7 @@ window.compiledDanmaku['danmaku_s3_0'] = function*(state, b, attacker, target, _
     let _prev_i_300 = vars['i'];
     for (let _loopIdx_300 = 0, _limit_300 = Math.round(50); _loopIdx_300 < _limit_300; _loopIdx_300++) {
       vars['i'] = _loopIdx_300;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "250", angle: "-frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "250", angle: "-frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29707,8 +29913,8 @@ window.compiledDanmaku['danmaku_s3_0_bullet'] = function*(state, b, attacker, ta
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (90) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (90)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['4kigkx29l']) {
-        state.onceMap['4kigkx29l'] = true;
+      if (!state.onceMap['vy5t417hp']) {
+        state.onceMap['vy5t417hp'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0)) * 120); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0)) * 120); }
         if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spriteAngle'))) sharedVars['spriteAngle'] = (Number(sharedVars['spriteAngle']) || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0)) * 120); } else { vars['spriteAngle'] = (vars['spriteAngle'] || 0) + ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0)) * 120); }
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "300", mode: "seconds", duration: "1", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
@@ -29761,7 +29967,7 @@ window.compiledDanmaku['danmaku_s3_0_boss2'] = function*(state, b, attacker, tar
     let _prev_i_301 = vars['i'];
     for (let _loopIdx_301 = 0, _limit_301 = Math.round(25); _loopIdx_301 < _limit_301; _loopIdx_301++) {
       vars['i'] = _loopIdx_301;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "250", angle: "-frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "250", angle: "-frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29777,7 +29983,7 @@ window.compiledDanmaku['danmaku_s3_0_boss2'] = function*(state, b, attacker, tar
     let _prev_i_302 = vars['i'];
     for (let _loopIdx_302 = 0, _limit_302 = Math.round(25); _loopIdx_302 < _limit_302; _loopIdx_302++) {
       vars['i'] = _loopIdx_302;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "250", angle: "frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "250", angle: "frame * 2.1254", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29856,10 +30062,10 @@ window.compiledDanmaku['danmaku_s3_1'] = function*(state, b, attacker, target, _
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!(_util.fuzzyEqual((vars.phase !== undefined ? vars.phase : (sharedVars.phase !== undefined ? sharedVars.phase : 0)) ,0))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "600", angle: "frame * 1.54", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "600", angle: "frame * 1.54", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "600", angle: "-frame * 1.54", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "600", angle: "-frame * 1.54", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -29903,15 +30109,15 @@ window.compiledDanmaku['danmaku_s3_1_bullet'] = function*(state, b, attacker, ta
     if (vars['s'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 's')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 's'))) sharedVars['s'] = (Number(sharedVars['s']) || 0) + (1); } else { vars['s'] = (vars['s'] || 0) + (1); }
     if (!!(_util.fuzzyEqual((vars.phase !== undefined ? vars.phase : (sharedVars.phase !== undefined ? sharedVars.phase : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['8kb8p6738']) {
-        state.onceMap['8kb8p6738'] = true;
+      if (!state.onceMap['qzxyq3ero']) {
+        state.onceMap['qzxyq3ero'] = true;
         vars['bulletImage'] = "whitekunai2";
         vars['image'] = "whitekunai2";
         if (b) b.bulletImage = "whitekunai2";
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['q7hgg5vwp']) {
-          state.onceMap['q7hgg5vwp'] = true;
+        if (!state.onceMap['fgu0dltu6']) {
+          state.onceMap['fgu0dltu6'] = true;
           if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { sharedVars['a'] = random(0,50); } else { vars['a'] = random(0,50); }
         }
         if (!b || !b.isDestroyed) {
@@ -29981,7 +30187,7 @@ window.compiledDanmaku['danmaku_s3_1_boss2'] = function*(state, b, attacker, tar
     let _prev_i_303 = vars['i'];
     for (let _loopIdx_303 = 0, _limit_303 = Math.round(10); _loopIdx_303 < _limit_303; _loopIdx_303++) {
       vars['i'] = _loopIdx_303;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "3", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "3", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (15); } else { vars['spd'] = (vars['spd'] || 0) + (15); }
@@ -29998,7 +30204,7 @@ window.compiledDanmaku['danmaku_s3_1_boss2'] = function*(state, b, attacker, tar
     let _prev_i_304 = vars['i'];
     for (let _loopIdx_304 = 0, _limit_304 = Math.round(10); _loopIdx_304 < _limit_304; _loopIdx_304++) {
       vars['i'] = _loopIdx_304;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "7", distance: "3", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"img":"2"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redknife", speed: "200 + spd", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "7", distance: "3", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"img":"2"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['spd'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spd')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'spd'))) sharedVars['spd'] = (Number(sharedVars['spd']) || 0) + (15); } else { vars['spd'] = (vars['spd'] || 0) + (15); }
@@ -30041,21 +30247,21 @@ window.compiledDanmaku['danmaku_s3_1_boss2_bullet'] = function*(state, b, attack
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ktg13losy']) {
-      state.onceMap['ktg13losy'] = true;
+    if (!state.onceMap['u48dgg2la']) {
+      state.onceMap['u48dgg2la'] = true;
       if (vars['moto'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'moto')) { sharedVars['moto'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); } else { vars['moto'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); }
     }
     if (!!(_util.fuzzyEqual((vars.phase !== undefined ? vars.phase : (sharedVars.phase !== undefined ? sharedVars.phase : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['v3s204e93']) {
-        state.onceMap['v3s204e93'] = true;
+      if (!state.onceMap['rlk70kob2']) {
+        state.onceMap['rlk70kob2'] = true;
         vars['bulletImage'] = "whiteknife";
         vars['image'] = "whiteknife";
         if (b) b.bulletImage = "whiteknife";
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['5ez7oxchy']) {
-          state.onceMap['5ez7oxchy'] = true;
+        if (!state.onceMap['1p5qf706m']) {
+          state.onceMap['1p5qf706m'] = true;
           if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { sharedVars['a'] = random(0,50); } else { vars['a'] = random(0,50); }
         }
         if (!b || !b.isDestroyed) {
@@ -30142,7 +30348,7 @@ window.compiledDanmaku['danmaku_s3_2'] = function*(state, b, attacker, target, _
       yield;
     }
     if (vars['timeScale'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'timeScale')) { sharedVars['timeScale'] = 1 / 3; } else { vars['timeScale'] = 1 / 3; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "9600", angle: "0", radius: "2", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.44", shrinkTime: "0.05", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "9600", angle: "0", radius: "2", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.44", shrinkTime: "0.05", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -30153,10 +30359,10 @@ window.compiledDanmaku['danmaku_s3_2'] = function*(state, b, attacker, target, _
     if (_util.executeBlock({ type: 'play_sound', soundName: "laser", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "0", radius: "24", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#99ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.38", shrinkTime: "0.35", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "0", radius: "24", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#99ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.38", shrinkTime: "0.35", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "0", radius: "8", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.015", keepTime: "0.42", shrinkTime: "0.3", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "0", radius: "8", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "-20", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.015", keepTime: "0.42", shrinkTime: "0.3", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['slashDir'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'slashDir')) { sharedVars['slashDir'] = 1; } else { vars['slashDir'] = 1; }
@@ -30207,7 +30413,7 @@ window.compiledDanmaku['danmaku_s3_2'] = function*(state, b, attacker, target, _
       yield;
     }
     if (vars['timeScale'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'timeScale')) { sharedVars['timeScale'] = 1 / 3; } else { vars['timeScale'] = 1 / 3; }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "9600", angle: "180", radius: "2", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.44", shrinkTime: "0.05", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "9600", angle: "180", radius: "2", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.44", shrinkTime: "0.05", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -30218,10 +30424,10 @@ window.compiledDanmaku['danmaku_s3_2'] = function*(state, b, attacker, target, _
     if (_util.executeBlock({ type: 'play_sound', soundName: "laser", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "180", radius: "24", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#99ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.38", shrinkTime: "0.35", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "180", radius: "24", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#99ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.02", keepTime: "0.38", shrinkTime: "0.35", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "180", radius: "8", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.015", keepTime: "0.42", shrinkTime: "0.3", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "6600", angle: "180", radius: "8", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "788", offsetY: "slashY", color: "#ffffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.015", keepTime: "0.42", shrinkTime: "0.3", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (vars['slashDir'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'slashDir')) { sharedVars['slashDir'] = -1; } else { vars['slashDir'] = -1; }
@@ -30320,7 +30526,7 @@ window.compiledDanmaku['danmaku_s3_2_boss2'] = function*(state, b, attacker, tar
     for (let _loopIdx_307 = 0, _limit_307 = Math.round(10); _loopIdx_307 < _limit_307; _loopIdx_307++) {
       vars['i'] = _loopIdx_307;
       if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (50); } else { vars['l'] = (vars['l'] || 0) + (50); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -30335,7 +30541,7 @@ window.compiledDanmaku['danmaku_s3_2_boss2'] = function*(state, b, attacker, tar
     for (let _loopIdx_308 = 0, _limit_308 = Math.round(10); _loopIdx_308 < _limit_308; _loopIdx_308++) {
       vars['i'] = _loopIdx_308;
       if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (50); } else { vars['l'] = (vars['l'] || 0) + (50); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -30350,7 +30556,7 @@ window.compiledDanmaku['danmaku_s3_2_boss2'] = function*(state, b, attacker, tar
     for (let _loopIdx_309 = 0, _limit_309 = Math.round(10); _loopIdx_309 < _limit_309; _loopIdx_309++) {
       vars['i'] = _loopIdx_309;
       if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (50); } else { vars['l'] = (vars['l'] || 0) + (50); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -30365,7 +30571,7 @@ window.compiledDanmaku['danmaku_s3_2_boss2'] = function*(state, b, attacker, tar
     for (let _loopIdx_310 = 0, _limit_310 = Math.round(10); _loopIdx_310 < _limit_310; _loopIdx_310++) {
       vars['i'] = _loopIdx_310;
       if (vars['l'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'l')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'l'))) sharedVars['l'] = (Number(sharedVars['l']) || 0) + (50); } else { vars['l'] = (vars['l'] || 0) + (50); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "25", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-0.5"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -30398,8 +30604,8 @@ window.compiledDanmaku['danmaku_s3_2_boss2_bullet'] = function*(state, b, attack
     }
     if (!!(((_util.fuzzyEqual((vars.slashed !== undefined ? vars.slashed : (sharedVars.slashed !== undefined ? sharedVars.slashed : 0)) ,0 )&& (vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (70) && (_util.fuzzyEqual((vars.slashed !== undefined ? vars.slashed : (sharedVars.slashed !== undefined ? sharedVars.slashed : 0)) ,0 )&& (vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (80)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['jdzbcj0oh']) {
-        state.onceMap['jdzbcj0oh'] = true;
+      if (!state.onceMap['ooiamzw1y']) {
+        state.onceMap['ooiamzw1y'] = true;
         if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['angle'] = (vars['angle'] || 0) + (180 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "l", mode: "frames", duration: "20", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
@@ -30409,8 +30615,8 @@ window.compiledDanmaku['danmaku_s3_2_boss2_bullet'] = function*(state, b, attack
     }
     if (!!(_util.fuzzyEqual((vars.slashed !== undefined ? vars.slashed : (sharedVars.slashed !== undefined ? sharedVars.slashed : 0)) ,0 )&& (vars.boss1Hp !== undefined ? vars.boss1Hp : (sharedVars.boss1Hp !== undefined ? sharedVars.boss1Hp : 0)) > 0 &&_util.fuzzyEqual( (vars.slashActive !== undefined ? vars.slashActive : (sharedVars.slashActive !== undefined ? sharedVars.slashActive : 0)) ,1 )&& abs((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) - (vars.slashY !== undefined ? vars.slashY : (sharedVars.slashY !== undefined ? sharedVars.slashY : 0))) <= (vars.slashWidth !== undefined ? vars.slashWidth : (sharedVars.slashWidth !== undefined ? sharedVars.slashWidth : 0)) && ((_util.fuzzyEqual((vars.slashDir !== undefined ? vars.slashDir : (sharedVars.slashDir !== undefined ? sharedVars.slashDir : 0)) ,1 )&& (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) <= (vars.slashX !== undefined ? vars.slashX : (sharedVars.slashX !== undefined ? sharedVars.slashX : 0))) || (_util.fuzzyEqual((vars.slashDir !== undefined ? vars.slashDir : (sharedVars.slashDir !== undefined ? sharedVars.slashDir : 0)) ,-1 )&& (vars.x !== undefined ? vars.x : (sharedVars.x !== undefined ? sharedVars.x : 0)) >= (vars.slashX !== undefined ? vars.slashX : (sharedVars.slashX !== undefined ? sharedVars.slashX : 0)))))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['pgd8p93tn']) {
-        state.onceMap['pgd8p93tn'] = true;
+      if (!state.onceMap['gbg296rdf']) {
+        state.onceMap['gbg296rdf'] = true;
         if (vars['slashed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'slashed')) { sharedVars['slashed'] = 1; } else { vars['slashed'] = 1; }
         vars['bulletImage'] = "whiteknife";
         vars['image'] = "whiteknife";
@@ -30478,28 +30684,28 @@ window.compiledDanmaku['danmaku_s3_3'] = function*(state, b, attacker, target, _
   if (vars['ex'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ex')) { sharedVars['ex'] = (vars.bx !== undefined ? vars.bx : (sharedVars.bx !== undefined ? sharedVars.bx : 0)); } else { vars['ex'] = (vars.bx !== undefined ? vars.bx : (sharedVars.bx !== undefined ? sharedVars.bx : 0)); }
   if (vars['ey'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ey')) { sharedVars['ey'] = (vars.by !== undefined ? vars.by : (sharedVars.by !== undefined ? sharedVars.by : 0)); } else { vars['ey'] = (vars.by !== undefined ? vars.by : (sharedVars.by !== undefined ? sharedVars.by : 0)); }
   if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = 1; } else { vars['muki'] = 1; }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r1 + 15", offsetY: "by - r1", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"0","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r1 + 15", offsetY: "by - r1", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"0","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r1", offsetY: "by - r1 + 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"90","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r1", offsetY: "by - r1 + 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"90","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r1 - 15", offsetY: "by + r1", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"180","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r1 - 15", offsetY: "by + r1", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"180","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r1", offsetY: "by + r1 - 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"270","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r1", offsetY: "by + r1 - 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"270","multf":"r1 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r2 + 15", offsetY: "by - r2", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"0","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r2 + 15", offsetY: "by - r2", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"0","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r2", offsetY: "by - r2 + 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"90","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r2", offsetY: "by - r2 + 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"90","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r2 - 15", offsetY: "by + r2", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"180","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx + r2 - 15", offsetY: "by + r2", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"180","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
-  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r2", offsetY: "by + r2 - 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"spriteAngle":"270","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
+  if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purplelaser", speed: "0", angle: "angle", radius: "10", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "bx - r2", offsetY: "by + r2 - 15", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"spriteAngle":"270","multf":"r2 / 15","multlr":"0.9","step":"99"}, additive: "true", }, state, b, attacker, target, _util)) {
     yield;
   }
   while (true) {
@@ -30511,7 +30717,7 @@ window.compiledDanmaku['danmaku_s3_3'] = function*(state, b, attacker, target, _
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "frame * 0.941", radius: "15", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "frame * 0.941", radius: "15", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "4", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
   }
@@ -30622,7 +30828,7 @@ window.compiledDanmaku['danmaku_s3_3_boss2'] = function*(state, b, attacker, tar
     let _prev_i_311 = vars['i'];
     for (let _loopIdx_311 = 0, _limit_311 = Math.round(40); _loopIdx_311 < _limit_311; _loopIdx_311++) {
       vars['i'] = _loopIdx_311;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "random(50,400)", angle: "random(0,360)", radius: "random(6,20)", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"step":"120"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "random(50,400)", angle: "random(0,360)", radius: "random(6,20)", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffffff", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"step":"120"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -30655,7 +30861,7 @@ window.compiledDanmaku['danmaku_s3_3_boss2'] = function*(state, b, attacker, tar
         let _prev_i_314 = vars['i'];
         for (let _loopIdx_314 = 0, _limit_314 = Math.round(20); _loopIdx_314 < _limit_314; _loopIdx_314++) {
           vars['i'] = _loopIdx_314;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "1000 + random(-300,300)", angle: "angle + random(-6,6)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-30,30)", offsetY: "random(-30,30)", color: "#ffdd33", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "1000 + random(-300,300)", angle: "angle + random(-6,6)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-30,30)", offsetY: "random(-30,30)", color: "#ffdd33", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -30693,8 +30899,8 @@ window.compiledDanmaku['danmaku_s3_3_boss2_bullet'] = function*(state, b, attack
     }
     if (!!(_util.fuzzyEqual((vars.step !== undefined ? vars.step : (sharedVars.step !== undefined ? sharedVars.step : 0)) ,120))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['1z5h8tdpk']) {
-        state.onceMap['1z5h8tdpk'] = true;
+      if (!state.onceMap['9knewrb73']) {
+        state.onceMap['9knewrb73'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "speed", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -30769,7 +30975,7 @@ window.compiledDanmaku['danmaku_s3_4'] = function*(state, b, attacker, target, _
     let _prev_i_315 = vars['i'];
     for (let _loopIdx_315 = 0, _limit_315 = Math.round(60); _loopIdx_315 < _limit_315; _loopIdx_315++) {
       vars['i'] = _loopIdx_315;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquadiamond", speed: "700", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "71", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "aquadiamond", speed: "700", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "71", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -30851,7 +31057,7 @@ window.compiledDanmaku['danmaku_s3_4_boss2'] = function*(state, b, attacker, tar
     }
     if (vars['ikix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ikix')) { sharedVars['ikix'] = 750; } else { vars['ikix'] = 750; }
     if (vars['ikiy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ikiy')) { sharedVars['ikiy'] = 300 + random(-100,100); } else { vars['ikiy'] = 300 + random(-100,100); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "50", angle: "0", radius: "20", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "-100", offsetY: "0", color: "#ff3322", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.05", keepTime: "0.05", shrinkTime: "0.1", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "50", angle: "0", radius: "20", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "-100", offsetY: "0", color: "#ff3322", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.05", keepTime: "0.05", shrinkTime: "0.1", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'tween_var', name: "ex", from: "10", to: "750", mode: "frames", duration: "8", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
@@ -30866,7 +31072,7 @@ window.compiledDanmaku['danmaku_s3_4_boss2'] = function*(state, b, attacker, tar
     }
     if (vars['ikix'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ikix')) { sharedVars['ikix'] = 10; } else { vars['ikix'] = 10; }
     if (vars['ikiy'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ikiy')) { sharedVars['ikiy'] = 300 + random(-100,100); } else { vars['ikiy'] = 300 + random(-100,100); }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "50", angle: "180", radius: "20", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "100", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.05", keepTime: "0.05", shrinkTime: "0.1", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "50", angle: "180", radius: "20", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "100", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.05", keepTime: "0.05", shrinkTime: "0.1", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'tween_var', name: "ex", from: "700", to: "10", mode: "frames", duration: "8", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
@@ -30902,8 +31108,8 @@ window.compiledDanmaku['danmaku_s3_4_boss2_bullet'] = function*(state, b, attack
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['7ulgzm4qt']) {
-      state.onceMap['7ulgzm4qt'] = true;
+    if (!state.onceMap['wa8bu03m6']) {
+      state.onceMap['wa8bu03m6'] = true;
       if (_util.executeBlock({ type: 'aim_at_coord', targetX: "ikix", targetY: "ikiy", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -30915,7 +31121,7 @@ window.compiledDanmaku['danmaku_s3_4_boss2_bullet'] = function*(state, b, attack
     }
     if (vars['r'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'r')) { sharedVars['r'] = random(0,4); } else { vars['r'] = random(0,4); }
     if (!!((((vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0))) >= (0) && ((vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0))) <= (1)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "random(150,300)", angle: "-90 + random(-20,20)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greendiamond", speed: "random(150,300)", angle: "-90 + random(-20,20)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -30994,7 +31200,7 @@ window.compiledDanmaku['danmaku_s3_5'] = function*(state, b, attacker, target, _
         for (let _loopIdx_318 = 0, _limit_318 = Math.round(3); _loopIdx_318 < _limit_318; _loopIdx_318++) {
           vars['j'] = _loopIdx_318;
           if (vars['n'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'n')) { sharedVars['n'] = (vars.k !== undefined ? vars.k : (sharedVars.k !== undefined ? sharedVars.k : 0)) * 3 + (vars.j !== undefined ? vars.j : (sharedVars.j !== undefined ? sharedVars.j : 0)); } else { vars['n'] = (vars.k !== undefined ? vars.k : (sharedVars.k !== undefined ? sharedVars.k : 0)) * 3 + (vars.j !== undefined ? vars.j : (sharedVars.j !== undefined ? sharedVars.j : 0)); }
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "frame * 9 + j * 3", radius: "12", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "ax + (bx - ax) * n / 36", offsetY: "ay + (by - ay) * n / 36", color: "#66ccff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"kind":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "frame * 9 + j * 3", radius: "12", hitRadius: "4", coordMode: "absolute", isAbsolute: "true", offsetX: "ax + (bx - ax) * n / 36", offsetY: "ay + (by - ay) * n / 36", color: "#66ccff", health: "200", destroyResist: "true", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"kind":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -31038,8 +31244,8 @@ window.compiledDanmaku['danmaku_s3_5_bullet'] = function*(state, b, attacker, ta
     }
     if ((String((vars.touchColor !== undefined ? vars.touchColor : (sharedVars.touchColor !== undefined ? sharedVars.touchColor : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['vuydphnrc']) {
-        state.onceMap['vuydphnrc'] = true;
+      if (!state.onceMap['jfb9u8m9z']) {
+        state.onceMap['jfb9u8m9z'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (30) / 60;
           yield;
@@ -31055,8 +31261,8 @@ window.compiledDanmaku['danmaku_s3_5_bullet'] = function*(state, b, attacker, ta
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (60000) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (90000)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['542oussm5']) {
-        state.onceMap['542oussm5'] = true;
+      if (!state.onceMap['wzmrp7eli']) {
+        state.onceMap['wzmrp7eli'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "200", mode: "seconds", duration: "1", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -31123,7 +31329,7 @@ window.compiledDanmaku['danmaku_s3_5_boss2'] = function*(state, b, attacker, tar
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "angle", radius: "15", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "angle", radius: "15", hitRadius: "", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -31145,23 +31351,23 @@ window.compiledDanmaku['danmaku_s3_5_boss2'] = function*(state, b, attacker, tar
     let _prev_i_320 = vars['i'];
     for (let _loopIdx_320 = 0, _limit_320 = Math.round(10); _loopIdx_320 < _limit_320; _loopIdx_320++) {
       vars['i'] = _loopIdx_320;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "90 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "384 + random(-350,350)", offsetY: "random(-200,0)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "90 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "384 + random(-350,350)", offsetY: "random(-200,0)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
         state.waitTimer = (6) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "0 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,0)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "0 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,0)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "180 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "760 + random(0,200)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "180 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "760 + random(0,200)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "0 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,0)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "0 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "random(-200,0)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "180 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "760 + random(0,200)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsimple", speed: "0", angle: "180 + random(-15,15)", radius: "15", hitRadius: "", coordMode: "absolute", isAbsolute: "true", offsetX: "760 + random(0,200)", offsetY: "350 + random(-350,350)", color: "#ff3333", health: "200", destroyResist: "true", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"multf":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -31193,8 +31399,8 @@ window.compiledDanmaku['danmaku_s3_5_boss2_bullet'] = function*(state, b, attack
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['hsakoh0qr']) {
-      state.onceMap['hsakoh0qr'] = true;
+    if (!state.onceMap['fl8l6tqax']) {
+      state.onceMap['fl8l6tqax'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "multf", from: "0", to: "20", mode: "frames", duration: "40", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -31263,10 +31469,10 @@ window.compiledDanmaku['danmaku_s3_6'] = function*(state, b, attacker, target, _
         state.waitTimer = (20) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -31292,10 +31498,10 @@ window.compiledDanmaku['danmaku_s3_6'] = function*(state, b, attacker, target, _
         state.waitTimer = (20) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "pinkheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -31399,10 +31605,10 @@ window.compiledDanmaku['danmaku_s3_6_boss2'] = function*(state, b, attacker, tar
         state.waitTimer = (20) / 60;
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowheart", speed: "200", angle: "-frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueheart", speed: "200", angle: "frame * 0.2", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "12", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -31430,8 +31636,8 @@ window.compiledDanmaku['danmaku_s3_6_boss2_bullet'] = function*(state, b, attack
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['c551e0zv7']) {
-      state.onceMap['c551e0zv7'] = true;
+    if (!state.onceMap['fgc5zws21']) {
+      state.onceMap['fgc5zws21'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "600", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -31489,8 +31695,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,1))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['s7om11nlj']) {
-      state.onceMap['s7om11nlj'] = true;
+    if (!state.onceMap['oi0ce62zl']) {
+      state.onceMap['oi0ce62zl'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 1000);
         vars['enemyHp'] = cpu.hp;
@@ -31502,7 +31708,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
     }
     while (true) {
       if (b && b.isDestroyed) break;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_normal", speed: "500 + random(-100,100)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-150,150)", offsetY: "random(-150,150)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_normal", speed: "500 + random(-100,100)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "random(-150,150)", offsetY: "random(-150,150)", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -31532,8 +31738,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,2))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['h491rtjna']) {
-      state.onceMap['h491rtjna'] = true;
+    if (!state.onceMap['videz0mqx']) {
+      state.onceMap['videz0mqx'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 200);
         vars['enemyHp'] = cpu.hp;
@@ -31566,10 +31772,10 @@ window.compiledDanmaku['danmaku_s3_7'] = [
       if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "tyoudan", speed: "110", angle: "angle + 180", radius: "25", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#3388ff", health: "100", destroyResist: "false", blend: "source-over", way: "72", distance: "270", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "tyoudan", speed: "110", angle: "angle + 180", radius: "25", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#3388ff", health: "100", destroyResist: "false", blend: "source-over", way: "72", distance: "270", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "player_missile", speed: "100", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "36", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "player_missile", speed: "100", angle: "angle", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "36", distance: "90", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -31603,10 +31809,10 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   while (true) {
     if (b && b.isDestroyed) break;
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,2))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "300", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "300", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "500", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowgun", speed: "500", angle: "random(0,360)", radius: "30", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "5", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -31639,8 +31845,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,3))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['0vjiukskh']) {
-      state.onceMap['0vjiukskh'] = true;
+    if (!state.onceMap['uckgyiqn5']) {
+      state.onceMap['uckgyiqn5'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 2000);
         vars['enemyHp'] = cpu.hp;
@@ -31659,10 +31865,10 @@ window.compiledDanmaku['danmaku_s3_7'] = [
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "0 + random(-10,10)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "10", distanceType: "step", growTime: "0.05", keepTime: "0.01", shrinkTime: "0.4", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "0 + random(-10,10)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "10", distanceType: "step", growTime: "0.05", keepTime: "0.01", shrinkTime: "0.4", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "180 + random(-10,10)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "10", distanceType: "step", growTime: "0.05", keepTime: "0.01", shrinkTime: "0.4", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "180 + random(-10,10)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "10", distanceType: "step", growTime: "0.05", keepTime: "0.01", shrinkTime: "0.4", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -31685,8 +31891,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,4))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['vac0x5mo1']) {
-      state.onceMap['vac0x5mo1'] = true;
+    if (!state.onceMap['073i7tf6o']) {
+      state.onceMap['073i7tf6o'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 800);
         vars['enemyHp'] = cpu.hp;
@@ -31705,7 +31911,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "-90 + random(-40,40)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#00aa00", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "180", distanceType: "total", growTime: "0.04", keepTime: "0.01", shrinkTime: "0.6", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "300", angle: "-90 + random(-40,40)", radius: "9", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#00aa00", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "180", distanceType: "total", growTime: "0.04", keepTime: "0.01", shrinkTime: "0.6", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'tween_var', name: "ex", from: "ex", to: "384 + random(-200,200)", mode: "frames", duration: "10", stepVal: "5", easing: "easeOut", }, state, b, attacker, target, _util)) {
@@ -31734,8 +31940,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,5))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['k573pjxxh']) {
-      state.onceMap['k573pjxxh'] = true;
+    if (!state.onceMap['xprn8s5v1']) {
+      state.onceMap['xprn8s5v1'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 1000);
         vars['enemyHp'] = cpu.hp;
@@ -31751,7 +31957,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
           state.waitTimer = (30) / 60;
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -31767,7 +31973,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
           state.waitTimer = (30) / 60;
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -31783,7 +31989,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
           state.waitTimer = (30) / 60;
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -31799,7 +32005,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
           state.waitTimer = (30) / 60;
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "300", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -31813,7 +32019,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
         }
       }
       if (!!((((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) >= (16) && ((vars.cardSecond !== undefined ? vars.cardSecond : (sharedVars.cardSecond !== undefined ? sharedVars.cardSecond : 0))) <= (9999)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "700 + random(-300,300)", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "player_knife", speed: "700 + random(-300,300)", angle: "random(0,360)", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "18", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -31843,8 +32049,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,6))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['2ky0ig9n7']) {
-      state.onceMap['2ky0ig9n7'] = true;
+    if (!state.onceMap['ud3mv0i10']) {
+      state.onceMap['ud3mv0i10'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 600);
         vars['enemyHp'] = cpu.hp;
@@ -31869,7 +32075,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
         if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
           yield;
         }
-        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "bluenormal", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "50", destroyResist: "false", blend: "lighter", way: "9", distance: "30", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "bluenormal", speed: "300", angle: "angle", radius: "20", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "50", destroyResist: "false", blend: "lighter", way: "9", distance: "30", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -31903,8 +32109,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,7))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['or031eedv']) {
-      state.onceMap['or031eedv'] = true;
+    if (!state.onceMap['mj7poz3r2']) {
+      state.onceMap['mj7poz3r2'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 1500);
         vars['enemyHp'] = cpu.hp;
@@ -31919,7 +32125,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300", angle: "-90 + random(-30,30)", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "12", distance: "220", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300", angle: "-90 + random(-30,30)", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "12", distance: "220", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -31933,7 +32139,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
       let _prev_i_326 = vars['i'];
       for (let _loopIdx_326 = 0, _limit_326 = Math.round(10); _loopIdx_326 < _limit_326; _loopIdx_326++) {
         vars['i'] = _loopIdx_326;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300", angle: "90", radius: "40", hitRadius: "30", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "10", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"sss":"1"}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "300", angle: "90", radius: "40", hitRadius: "30", coordMode: "absolute", isAbsolute: "true", offsetX: "g", offsetY: "10", color: "#ff3333", health: "100", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"sss":"1"}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (vars['g'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'g')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'g'))) sharedVars['g'] = (Number(sharedVars['g']) || 0) + (76.8); } else { vars['g'] = (vars['g'] || 0) + (76.8); }
@@ -31963,8 +32169,8 @@ window.compiledDanmaku['danmaku_s3_7'] = [
   }
   if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,8))) {
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['4xlqb17fe']) {
-      state.onceMap['4xlqb17fe'] = true;
+    if (!state.onceMap['argipa2kt']) {
+      state.onceMap['argipa2kt'] = true;
       if (typeof cpu !== 'undefined' && cpu) {
         cpu.hp = Math.max(0, 350);
         vars['enemyHp'] = cpu.hp;
@@ -31998,7 +32204,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
         let _prev_j_328 = vars['j'];
         for (let _loopIdx_328 = 0, _limit_328 = Math.round(5); _loopIdx_328 < _limit_328; _loopIdx_328++) {
           vars['j'] = _loopIdx_328;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"0"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#3388ff", health: "200", destroyResist: "false", blend: "source-over", way: "36", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"0"}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['sak'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sak')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sak'))) sharedVars['sak'] = (Number(sharedVars['sak']) || 0) + (100); } else { vars['sak'] = (vars['sak'] || 0) + (100); }
@@ -32027,7 +32233,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
         let _prev_j_330 = vars['j'];
         for (let _loopIdx_330 = 0, _limit_330 = Math.round(5); _loopIdx_330 < _limit_330; _loopIdx_330++) {
           vars['j'] = _loopIdx_330;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['sak'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sak')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sak'))) sharedVars['sak'] = (Number(sharedVars['sak']) || 0) + (100); } else { vars['sak'] = (vars['sak'] || 0) + (100); }
@@ -32045,7 +32251,7 @@ window.compiledDanmaku['danmaku_s3_7'] = [
         let _prev_j_331 = vars['j'];
         for (let _loopIdx_331 = 0, _limit_331 = Math.round(5); _loopIdx_331 < _limit_331; _loopIdx_331++) {
           vars['j'] = _loopIdx_331;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "tyoudan", speed: "200", angle: "angle", radius: "26", hitRadius: "10", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"muki":"-1"}, }, state, b, attacker, target, _util)) {
             yield;
           }
           if (vars['sak'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sak')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sak'))) sharedVars['sak'] = (Number(sharedVars['sak']) || 0) + (100); } else { vars['sak'] = (vars['sak'] || 0) + (100); }
@@ -32084,8 +32290,8 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,3))) {
       if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['78yg8p0vz']) {
-          state.onceMap['78yg8p0vz'] = true;
+        if (!state.onceMap['4gcqylbzk']) {
+          state.onceMap['4gcqylbzk'] = true;
           {
             let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
             let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -32133,8 +32339,8 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,4))) {
       if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['z5lycyt3z']) {
-          state.onceMap['z5lycyt3z'] = true;
+        if (!state.onceMap['wt23xkk52']) {
+          state.onceMap['wt23xkk52'] = true;
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = 90; } else { vars['angle'] = 90; }
           if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 800; } else { vars['speed'] = 800; }
         }
@@ -32142,8 +32348,8 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
     }
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,6))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['12cq81g3b']) {
-        state.onceMap['12cq81g3b'] = true;
+      if (!state.onceMap['jfscsoye4']) {
+        state.onceMap['jfscsoye4'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-50,50)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-50,50)); }
       }
       if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (0) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (120)))) {
@@ -32154,8 +32360,8 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
     }
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,7))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['tz8ekvovc']) {
-        state.onceMap['tz8ekvovc'] = true;
+      if (!state.onceMap['jm48j7ibt']) {
+        state.onceMap['jm48j7ibt'] = true;
         if (!!(_util.fuzzyNotEqual((vars.sss !== undefined ? vars.sss : (sharedVars.sss !== undefined ? sharedVars.sss : 0)) ,1))) {
           if (_util.executeBlock({ type: 'advance', distance: "100", }, state, b, attacker, target, _util)) {
             yield;
@@ -32169,7 +32375,7 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
         let _prev_i_332 = vars['i'];
         for (let _loopIdx_332 = 0, _limit_332 = Math.round(10); _loopIdx_332 < _limit_332; _loopIdx_332++) {
           vars['i'] = _loopIdx_332;
-          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "200 + random(-50,50)", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+          if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "200 + random(-50,50)", angle: "random(0,360)", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
             yield;
           }
         }
@@ -32180,8 +32386,8 @@ window.compiledDanmaku['danmaku_s3_7_bullet'] = function*(state, b, attacker, ta
     if (!!(_util.fuzzyEqual((vars.shottype !== undefined ? vars.shottype : (sharedVars.shottype !== undefined ? sharedVars.shottype : 0)) ,8))) {
       if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= ((vars.l !== undefined ? vars.l : (sharedVars.l !== undefined ? sharedVars.l : 0))) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= ((vars.l !== undefined ? vars.l : (sharedVars.l !== undefined ? sharedVars.l : 0)))))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['q465cvy7b']) {
-          state.onceMap['q465cvy7b'] = true;
+        if (!state.onceMap['thmcyqlrk']) {
+          state.onceMap['thmcyqlrk'] = true;
           if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "speed + sak", mode: "frames", duration: "30", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
             yield;
           }
@@ -32231,7 +32437,7 @@ window.compiledDanmaku['danmaku_s3_8'] = function*(state, b, attacker, target, _
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "300 + random(-90,90)", angle: "90 + random(-1,1)", radius: "20", hitRadius: "100", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "lighter", way: "9", distance: "0", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"auraRange":"6"}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "300 + random(-90,90)", angle: "90 + random(-1,1)", radius: "20", hitRadius: "100", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "lighter", way: "9", distance: "0", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"auraRange":"6"}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'play_sound', soundName: "don00", }, state, b, attacker, target, _util)) {
@@ -32267,8 +32473,8 @@ window.compiledDanmaku['danmaku_s3_8_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['jzr6gol57']) {
-      state.onceMap['jzr6gol57'] = true;
+    if (!state.onceMap['7q1gpcxdr']) {
+      state.onceMap['7q1gpcxdr'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "radius", from: "30", to: "10", mode: "frames", duration: "200", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -32310,10 +32516,10 @@ window.compiledDanmaku['danmaku_s3_8_boss2'] = function*(state, b, attacker, tar
   function* _userFn_0(state, b, attacker, target, _util) {
     let _saved = [];
     try {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "0", angle: "random(0,360)", radius: "11", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "32", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"susumu":"50","tik":"10"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "0", angle: "random(0,360)", radius: "11", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "32", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"susumu":"50","tik":"10"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "0", angle: "random(0,360)", radius: "11", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "32", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"susumu":"90","tik":"0"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluekunai2", speed: "0", angle: "random(0,360)", radius: "11", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "32", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"susumu":"90","tik":"0"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       return 0;
@@ -32434,8 +32640,8 @@ window.compiledDanmaku['danmaku_s3_8_boss2_bullet'] = function*(state, b, attack
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['mo8emno9w']) {
-      state.onceMap['mo8emno9w'] = true;
+    if (!state.onceMap['lrwkr5bei']) {
+      state.onceMap['lrwkr5bei'] = true;
       if (_util.executeBlock({ type: 'advance', distance: "susumu", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -32495,7 +32701,7 @@ window.compiledDanmaku['danmaku_s3_9'] = function*(state, b, attacker, target, _
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "700 + random(-100,100)", angle: "-90 + random(-10,10)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-80,80)", offsetY: "random(-80,80)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "7", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig2", speed: "700 + random(-100,100)", angle: "-90 + random(-10,10)", radius: "40", hitRadius: "20", coordMode: "relative", isAbsolute: "false", offsetX: "random(-80,80)", offsetY: "random(-80,80)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "7", distance: "35", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
       yield;
     }
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
@@ -32535,12 +32741,12 @@ window.compiledDanmaku['danmaku_s3_9_bullet'] = function*(state, b, attacker, ta
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['z9m1sn9al']) {
-      state.onceMap['z9m1sn9al'] = true;
+    if (!state.onceMap['0hzj11xm6']) {
+      state.onceMap['0hzj11xm6'] = true;
       if (vars['aaa'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'aaa')) { sharedVars['aaa'] = random(-5,5); } else { vars['aaa'] = random(-5,5); }
     }
     if (!!((vars.n !== undefined ? ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) === 2 * vars.n) : (Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 2) >= 1 && Math.abs((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) - 2 * Math.round((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) / 2)) < 0.017)))) {
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "200", angle: "cardFrame * aaa", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redbig", speed: "200", angle: "cardFrame * aaa", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffaa33", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -32570,8 +32776,8 @@ window.compiledDanmaku['danmaku_s3_9_magic'] = function*(state, b, attacker, tar
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['hdf07qiwe']) {
-      state.onceMap['hdf07qiwe'] = true;
+    if (!state.onceMap['kmhcwzzsk']) {
+      state.onceMap['kmhcwzzsk'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "10", to: "200", mode: "seconds", duration: "3", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -32609,7 +32815,7 @@ window.compiledDanmaku['danmaku_s3_9_boss2'] = function*(state, b, attacker, tar
       if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "360", angle: "frame * 4.21", radius: "25", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "40", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "360", angle: "frame * 4.21", radius: "25", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "40", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -32645,8 +32851,8 @@ window.compiledDanmaku['danmaku_s3_9_boss2_bullet'] = function*(state, b, attack
     }
     if (!!((vars.isBounced !== undefined ? vars.isBounced : (sharedVars.isBounced !== undefined ? sharedVars.isBounced : 0)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2ttlybrtx']) {
-        state.onceMap['2ttlybrtx'] = true;
+      if (!state.onceMap['s3rzetg40']) {
+        state.onceMap['s3rzetg40'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -32732,8 +32938,8 @@ window.compiledDanmaku['danmaku_s3_10'] = function*(state, b, attacker, target, 
     if (b && b.isDestroyed) break;
     if (vars['ng'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ng')) { sharedVars['ng'] = 450; } else { vars['ng'] = 450; }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['7js3jfjrv']) {
-      state.onceMap['7js3jfjrv'] = true;
+    if (!state.onceMap['gdpwu3f7r']) {
+      state.onceMap['gdpwu3f7r'] = true;
       if (vars['s'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 's')) { sharedVars['s'] = 1; } else { vars['s'] = 1; }
     }
     if (vars['ag'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'ag')) { sharedVars['ag'] = -450; } else { vars['ag'] = -450; }
@@ -32743,7 +32949,7 @@ window.compiledDanmaku['danmaku_s3_10'] = function*(state, b, attacker, target, 
       let _prev_i_335 = vars['i'];
       for (let _loopIdx_335 = 0, _limit_335 = Math.round(50); _loopIdx_335 < _limit_335; _loopIdx_335++) {
         vars['i'] = _loopIdx_335;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "50", angle: "ag", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "28", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "50", angle: "ag", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "28", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
@@ -32757,7 +32963,7 @@ window.compiledDanmaku['danmaku_s3_10'] = function*(state, b, attacker, target, 
       let _prev_i_336 = vars['i'];
       for (let _loopIdx_336 = 0, _limit_336 = Math.round(50); _loopIdx_336 < _limit_336; _loopIdx_336++) {
         vars['i'] = _loopIdx_336;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "50", angle: "ag", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "30", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "cyandiamond", speed: "50", angle: "ag", radius: "12", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "9", distance: "30", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
@@ -32797,8 +33003,8 @@ window.compiledDanmaku['danmaku_s3_10_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['3bg01cuwm']) {
-      state.onceMap['3bg01cuwm'] = true;
+    if (!state.onceMap['u0ycjhaqg']) {
+      state.onceMap['u0ycjhaqg'] = true;
       vars['bulletImage'] = "bluebig2";
       vars['image'] = "bluebig2";
       if (b) b.bulletImage = "bluebig2";
@@ -32813,7 +33019,7 @@ window.compiledDanmaku['danmaku_s3_10_bullet'] = function*(state, b, attacker, t
       }
       if (vars['als'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'als')) { sharedVars['als'] = random(0,9); } else { vars['als'] = random(0,9); }
       if (!!((((vars.als !== undefined ? vars.als : (sharedVars.als !== undefined ? sharedVars.als : 0))) >= (0) && ((vars.als !== undefined ? vars.als : (sharedVars.als !== undefined ? sharedVars.als : 0))) <= (1)))) {
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "200", angle: "random(0,360)", radius: "13", hitRadius: "1", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluediamond", speed: "200", angle: "random(0,360)", radius: "13", hitRadius: "1", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
           yield;
         }
       }
@@ -32889,7 +33095,7 @@ window.compiledDanmaku['danmaku_s3_11'] = function*(state, b, attacker, target, 
     let _prev_i_337 = vars['i'];
     for (let _loopIdx_337 = 0, _limit_337 = Math.round(12); _loopIdx_337 < _limit_337; _loopIdx_337++) {
       vars['i'] = _loopIdx_337;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "0", angle: "90 + 15 + angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.6", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "0", angle: "90 + 15 + angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#33ffff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.6", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (30); } else { vars['angle'] = (vars['angle'] || 0) + (30); }
@@ -32902,7 +33108,7 @@ window.compiledDanmaku['danmaku_s3_11'] = function*(state, b, attacker, target, 
     let _prev_i_338 = vars['i'];
     for (let _loopIdx_338 = 0, _limit_338 = Math.round(12); _loopIdx_338 < _limit_338; _loopIdx_338++) {
       vars['i'] = _loopIdx_338;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "0", angle: "90 + angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.6", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "trail", bulletImage: "none", speed: "0", angle: "90 + angle", radius: "40", hitRadius: "30", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ffdd33", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.6", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (30); } else { vars['angle'] = (vars['angle'] || 0) + (30); }
@@ -32946,8 +33152,8 @@ window.compiledDanmaku['danmaku_s3_11_bullet'] = function*(state, b, attacker, t
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['fufyaphy0']) {
-      state.onceMap['fufyaphy0'] = true;
+    if (!state.onceMap['yhf12xky3']) {
+      state.onceMap['yhf12xky3'] = true;
       if (!b || !b.isDestroyed) {
         state.waitTimer = (1) / 60;
         yield;
@@ -32956,18 +33162,18 @@ window.compiledDanmaku['danmaku_s3_11_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#33ffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['vy0wxep02']) {
-        state.onceMap['vy0wxep02'] = true;
+      if (!state.onceMap['mfvb19ra4']) {
+        state.onceMap['mfvb19ra4'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (1) / 60;
           yield;
         }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"gl":"1","lg":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"gl":"1","lg":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"gl":"1","lg":"180"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluenormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"gl":"1","lg":"180"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'advance', distance: "20", }, state, b, attacker, target, _util)) {
@@ -32976,18 +33182,18 @@ window.compiledDanmaku['danmaku_s3_11_bullet'] = function*(state, b, attacker, t
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffdd33").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['4vy1x91xo']) {
-        state.onceMap['4vy1x91xo'] = true;
+      if (!state.onceMap['lrjopxrc2']) {
+        state.onceMap['lrjopxrc2'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (1) / 60;
           yield;
         }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"gl":"-1","lg":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"gl":"-1","lg":"0"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"gl":"-1","lg":"180"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "goldnormal", speed: "0", angle: "angle", radius: "50", hitRadius: "0", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#888888", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"gl":"-1","lg":"180"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (_util.executeBlock({ type: 'advance', distance: "20", }, state, b, attacker, target, _util)) {
@@ -33021,8 +33227,8 @@ window.compiledDanmaku['danmaku_s3_11_magic'] = function*(state, b, attacker, ta
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#888888").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['phnonohv5']) {
-        state.onceMap['phnonohv5'] = true;
+      if (!state.onceMap['61sn6zuhh']) {
+        state.onceMap['61sn6zuhh'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (70) / 60;
           yield;
@@ -33067,12 +33273,12 @@ window.compiledDanmaku['danmaku_s3_12'] = [
     vars['enemyMaxHp'] = cpu.maxHp;
   }
   if (!state.onceMap) state.onceMap = {};
-  if (!state.onceMap['1agv8xvgx']) {
-    state.onceMap['1agv8xvgx'] = true;
+  if (!state.onceMap['z6wp4upj9']) {
+    state.onceMap['z6wp4upj9'] = true;
     let _prev_i_339 = vars['i'];
     for (let _loopIdx_339 = 0, _limit_339 = Math.round(200); _loopIdx_339 < _limit_339; _loopIdx_339++) {
       vars['i'] = _loopIdx_339;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "90", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "random(-190,886)", color: "#8888ff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"saki":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "0", angle: "90", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "random(-190,886)", color: "#8888ff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"saki":"1"}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
     }
@@ -33105,7 +33311,7 @@ window.compiledDanmaku['danmaku_s3_12'] = [
       let _prev_i_340 = vars['i'];
       for (let _loopIdx_340 = 0, _limit_340 = Math.round(150); _loopIdx_340 < _limit_340; _loopIdx_340++) {
         vars['i'] = _loopIdx_340;
-        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "400", angle: "90", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "-80", color: "#8888ff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+        if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "light", speed: "400", angle: "90", radius: "0", hitRadius: "0", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "-80", color: "#8888ff", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
           yield;
         }
         if (!b || !b.isDestroyed) {
@@ -33149,8 +33355,8 @@ window.compiledDanmaku['danmaku_s3_12_bullet'] = function*(state, b, attacker, t
     }
     if (vars['auraRange'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'auraRange')) { sharedVars['auraRange'] = 2.4; } else { vars['auraRange'] = 2.4; }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['m777fu5n4']) {
-      state.onceMap['m777fu5n4'] = true;
+    if (!state.onceMap['jvyotdxye']) {
+      state.onceMap['jvyotdxye'] = true;
       if (!!((vars.dist !== undefined ? vars.dist : (sharedVars.dist !== undefined ? sharedVars.dist : 0)) > 50)) {
         if (vars['radius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'radius')) { sharedVars['radius'] = 25; } else { vars['radius'] = 25; }
         if (vars['hitRadius'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hitRadius')) { sharedVars['hitRadius'] = 15; } else { vars['hitRadius'] = 15; }
@@ -33158,8 +33364,8 @@ window.compiledDanmaku['danmaku_s3_12_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.saki !== undefined ? vars.saki : (sharedVars.saki !== undefined ? sharedVars.saki : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['bkr3c16uo']) {
-        state.onceMap['bkr3c16uo'] = true;
+      if (!state.onceMap['0vji6zbjk']) {
+        state.onceMap['0vji6zbjk'] = true;
         if (!b || !b.isDestroyed) {
           state.waitTimer = (30) / 60;
           yield;
@@ -33218,7 +33424,7 @@ window.compiledDanmaku['danmaku_s3_12_boss2'] = function*(state, b, attacker, ta
     let _prev_i_341 = vars['i'];
     for (let _loopIdx_341 = 0, _limit_341 = Math.round(16); _loopIdx_341 < _limit_341; _loopIdx_341++) {
       vars['i'] = _loopIdx_341;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluearrow", speed: "300", angle: "frame * 0.5", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluearrow", speed: "300", angle: "frame * 0.5", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -33241,7 +33447,7 @@ window.compiledDanmaku['danmaku_s3_12_boss2'] = function*(state, b, attacker, ta
     let _prev_i_342 = vars['i'];
     for (let _loopIdx_342 = 0, _limit_342 = Math.round(16); _loopIdx_342 < _limit_342; _loopIdx_342++) {
       vars['i'] = _loopIdx_342;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluearrow", speed: "300", angle: "-frame * 0.5", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "bluearrow", speed: "300", angle: "-frame * 0.5", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "24", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -33277,8 +33483,8 @@ window.compiledDanmaku['danmaku_s3_12_boss2_bullet'] = function*(state, b, attac
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['7f0uwupu0']) {
-      state.onceMap['7f0uwupu0'] = true;
+    if (!state.onceMap['ovf9b9mex']) {
+      state.onceMap['ovf9b9mex'] = true;
       if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "speed", to: "0", mode: "seconds", duration: "2", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -33335,13 +33541,13 @@ window.compiledDanmaku['danmaku_s3_13'] = [
   }
   while (true) {
     if (b && b.isDestroyed) break;
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "350", angle: "-90 + 30 + s + random(-5,5)", radius: "25", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "2", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "350", angle: "-90 + 30 + s + random(-5,5)", radius: "25", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "2", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "350", angle: "-90 - 30 - s + random(-5,5)", radius: "25", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "2", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueknife", speed: "350", angle: "-90 - 30 - s + random(-5,5)", radius: "25", hitRadius: "8", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "2", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenknife", speed: "150", angle: "-90", radius: "25", hitRadius: "8", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenknife", speed: "150", angle: "-90", radius: "25", hitRadius: "8", coordMode: "absolute", isAbsolute: "true", offsetX: "random(0,768)", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -33406,10 +33612,10 @@ window.compiledDanmaku['danmaku_s3_13'] = [
     let _prev_i_343 = vars['i'];
     for (let _loopIdx_343 = 0, _limit_343 = Math.round(76); _loopIdx_343 < _limit_343; _loopIdx_343++) {
       vars['i'] = _loopIdx_343;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitelaser", speed: "200", angle: "0", radius: "5", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "0 + sn", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitelaser", speed: "200", angle: "0", radius: "5", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "0 + sn", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitelaser", speed: "200", angle: "180", radius: "5", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "768 - sn", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "whitelaser", speed: "200", angle: "180", radius: "5", hitRadius: "5", coordMode: "absolute", isAbsolute: "true", offsetX: "768 - sn", offsetY: "ey", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['sn'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'sn')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'sn'))) sharedVars['sn'] = (Number(sharedVars['sn']) || 0) + (10); } else { vars['sn'] = (vars['sn'] || 0) + (10); }
@@ -33447,8 +33653,8 @@ window.compiledDanmaku['danmaku_s3_13_bullet'] = function*(state, b, attacker, t
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['2hgy2pb3r']) {
-        state.onceMap['2hgy2pb3r'] = true;
+      if (!state.onceMap['0map4qwi8']) {
+        state.onceMap['0map4qwi8'] = true;
         if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = 900; } else { vars['y'] = 900; }
       }
     }
@@ -33504,7 +33710,7 @@ window.compiledDanmaku['danmaku_s3_13_boss2'] = function*(state, b, attacker, ta
     let _prev_i_344 = vars['i'];
     for (let _loopIdx_344 = 0, _limit_344 = Math.round(60); _loopIdx_344 < _limit_344; _loopIdx_344++) {
       vars['i'] = _loopIdx_344;
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200 + random(-100,100)", angle: "-angle + random(-20,20)", radius: "10", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "90", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redsmall", speed: "200 + random(-100,100)", angle: "-angle + random(-20,20)", radius: "10", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "3", distance: "90", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -33537,8 +33743,8 @@ window.compiledDanmaku['danmaku_s3_13_boss2_bullet'] = function*(state, b, attac
     }
     if (!!((vars.y !== undefined ? vars.y : (sharedVars.y !== undefined ? sharedVars.y : 0)) < 10)) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['usv2969hr']) {
-        state.onceMap['usv2969hr'] = true;
+      if (!state.onceMap['7o1o08e0i']) {
+        state.onceMap['7o1o08e0i'] = true;
         {
           let _curX = (vars['x'] !== undefined ? Number(vars['x']) : (b ? b.x : 0));
           let _curY = (vars['y'] !== undefined ? Number(vars['y']) : (b ? b.y : 0));
@@ -33636,19 +33842,19 @@ window.compiledDanmaku['danmaku_s3_14'] = function*(state, b, attacker, target, 
       if (vars['a'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'a')) { sharedVars['a'] = (vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0)) - 90 + 180 * (vars.i !== undefined ? vars.i : (sharedVars.i !== undefined ? sharedVars.i : 0)) / ((vars.count !== undefined ? vars.count : (sharedVars.count !== undefined ? sharedVars.count : 0)) - 1); } else { vars['a'] = (vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0)) - 90 + 180 * (vars.i !== undefined ? vars.i : (sharedVars.i !== undefined ? sharedVars.i : 0)) / ((vars.count !== undefined ? vars.count : (sharedVars.count !== undefined ? sharedVars.count : 0)) - 1); }
       if (vars['bx'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'bx')) { sharedVars['bx'] = (vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0)) * cos((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0))); } else { vars['bx'] = (vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0)) * cos((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0))); }
       if (vars['by'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'by')) { sharedVars['by'] = (vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0)) * sin((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0))); } else { vars['by'] = (vars.r !== undefined ? vars.r : (sharedVars.r !== undefined ? sharedVars.r : 0)) * sin((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0))); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx", offsetY: "by", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (vars['back'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'back')) { sharedVars['back'] = 50 * cos((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0)) - (vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); } else { vars['back'] = 50 * cos((vars.a !== undefined ? vars.a : (sharedVars.a !== undefined ? sharedVars.a : 0)) - (vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); }
       if (vars['bx2'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'bx2')) { sharedVars['bx2'] = (vars.bx !== undefined ? vars.bx : (sharedVars.bx !== undefined ? sharedVars.bx : 0)) - (vars.back !== undefined ? vars.back : (sharedVars.back !== undefined ? sharedVars.back : 0)) * cos((vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); } else { vars['bx2'] = (vars.bx !== undefined ? vars.bx : (sharedVars.bx !== undefined ? sharedVars.bx : 0)) - (vars.back !== undefined ? vars.back : (sharedVars.back !== undefined ? sharedVars.back : 0)) * cos((vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); }
       if (vars['by2'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'by2')) { sharedVars['by2'] = (vars.by !== undefined ? vars.by : (sharedVars.by !== undefined ? sharedVars.by : 0)) - (vars.back !== undefined ? vars.back : (sharedVars.back !== undefined ? sharedVars.back : 0)) * sin((vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); } else { vars['by2'] = (vars.by !== undefined ? vars.by : (sharedVars.by !== undefined ? sharedVars.by : 0)) - (vars.back !== undefined ? vars.back : (sharedVars.back !== undefined ? sharedVars.back : 0)) * sin((vars.base !== undefined ? vars.base : (sharedVars.base !== undefined ? sharedVars.base : 0))); }
-      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx2", offsetY: "by2", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
+      if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangebig", speed: "0", angle: "a", radius: "50", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "bx2", offsetY: "by2", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "100", customVars: {"bowPart":"1"}, }, state, b, attacker, target, _util)) {
         yield;
       }
       if (!b || !b.isDestroyed) {
@@ -33665,7 +33871,7 @@ window.compiledDanmaku['danmaku_s3_14'] = function*(state, b, attacker, target, 
     if (_util.executeBlock({ type: 'play_sound', soundName: "shot", }, state, b, attacker, target, _util)) {
       yield;
     }
-    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "500", angle: "base", radius: "60", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "300", destroyResist: "false", blend: "source-over", way: "5", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"bowPart":"3"}, }, state, b, attacker, target, _util)) {
+    if (_util.executeBlock({ type: 'bullet', bulletType: "life", bulletImage: "haniwa", speed: "500", angle: "base", radius: "60", hitRadius: "40", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "300", destroyResist: "false", blend: "source-over", way: "5", distance: "20", distanceType: "step", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"bowPart":"3"}, }, state, b, attacker, target, _util)) {
       yield;
     }
     if (!b || !b.isDestroyed) {
@@ -33696,8 +33902,8 @@ window.compiledDanmaku['danmaku_s3_14_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.bowPart !== undefined ? vars.bowPart : (sharedVars.bowPart !== undefined ? sharedVars.bowPart : 0)) ,1))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['6cf7h0hae']) {
-        state.onceMap['6cf7h0hae'] = true;
+      if (!state.onceMap['1y5ulvvgy']) {
+        state.onceMap['1y5ulvvgy'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "transparency", from: "100", to: "0", mode: "frames", duration: "10", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -33707,8 +33913,8 @@ window.compiledDanmaku['danmaku_s3_14_bullet'] = function*(state, b, attacker, t
       }
       if (!!(_util.fuzzyEqual((vars.bowBreak !== undefined ? vars.bowBreak : (sharedVars.bowBreak !== undefined ? sharedVars.bowBreak : 0)) ,1))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['m1o6tduf5']) {
-          state.onceMap['m1o6tduf5'] = true;
+        if (!state.onceMap['myf7q2wwn']) {
+          state.onceMap['myf7q2wwn'] = true;
           if (!b || !b.isDestroyed) {
             state.waitTimer = (30) / 60;
             yield;
@@ -33722,29 +33928,29 @@ window.compiledDanmaku['danmaku_s3_14_bullet'] = function*(state, b, attacker, t
     }
     if (!!(_util.fuzzyEqual((vars.bowPart !== undefined ? vars.bowPart : (sharedVars.bowPart !== undefined ? sharedVars.bowPart : 0)) ,3))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['f0yx4eit0']) {
-        state.onceMap['f0yx4eit0'] = true;
+      if (!state.onceMap['5hywa9o43']) {
+        state.onceMap['5hywa9o43'] = true;
         if (_util.executeBlock({ type: 'tween_var', name: "speed", from: "0", to: "600", mode: "frames", duration: "40", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
           yield;
         }
       }
       if (!!((vars.isTouchEdge !== undefined ? vars.isTouchEdge : (sharedVars.isTouchEdge !== undefined ? sharedVars.isTouchEdge : 0)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['jymy5dvx4']) {
-          state.onceMap['jymy5dvx4'] = true;
+        if (!state.onceMap['o4sokyh6r']) {
+          state.onceMap['o4sokyh6r'] = true;
           let _prev_i_346 = vars['i'];
           for (let _loopIdx_346 = 0, _limit_346 = Math.round(15); _loopIdx_346 < _limit_346; _loopIdx_346++) {
             vars['i'] = _loopIdx_346;
-            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowdiamond", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
+            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowdiamond", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
               yield;
             }
-            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
+            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangediamond", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
               yield;
             }
-            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
+            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowkunai2", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
               yield;
             }
-            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangekunai2", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
+            if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "orangekunai2", speed: "random(50,350)", angle: "random(0,360)", radius: "12", hitRadius: "3", coordMode: "relative", isAbsolute: "false", offsetX: "", offsetY: "", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {"accel":"-0.1"}, }, state, b, attacker, target, _util)) {
               yield;
             }
           }
@@ -33758,6 +33964,228 @@ window.compiledDanmaku['danmaku_s3_14_bullet'] = function*(state, b, attacker, t
   }
 };
 window.compiledDanmaku['danmaku_s3_14_magic'] = function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+};
+
+window.compiledDanmaku['danmaku_s3_15'] = [
+  function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+  while (true) {
+    if (b && b.isDestroyed) break;
+    if (_util.executeBlock({ type: 'bullet', bulletType: "laser", bulletImage: "rednormal", speed: "0", angle: "frame", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "random(-200,200)", offsetY: "random(-200,200)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "30", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.5", activeTime: "1", warningWidth: "2", warningImage: "whitenormal", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "laser", bulletImage: "yellownormal", speed: "0", angle: "frame + 72 * 1", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "random(-200,200)", offsetY: "random(-200,200)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "30", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.5", activeTime: "1", warningWidth: "2", warningImage: "whitenormal", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "laser", bulletImage: "greennormal", speed: "0", angle: "frame + 72 * 2", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "random(-200,200)", offsetY: "random(-200,200)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "30", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.5", activeTime: "1", warningWidth: "2", warningImage: "whitenormal", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "laser", bulletImage: "bluenormal", speed: "0", angle: "frame +72 * 3", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "random(-200,200)", offsetY: "random(-200,200)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "30", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.5", activeTime: "1", warningWidth: "2", warningImage: "whitenormal", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "laser", bulletImage: "purplenormal", speed: "0", angle: "frame + 72 * 4", radius: "20", hitRadius: "5", coordMode: "relative", isAbsolute: "false", offsetX: "random(-200,200)", offsetY: "random(-200,200)", color: "#ff3333", health: "200", destroyResist: "false", blend: "lighter", way: "1", distance: "", distanceType: "total", growTime: "0.5", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "30", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.5", activeTime: "1", warningWidth: "2", warningImage: "whitenormal", originOrb: "true", transparency: "0", customVars: {}, additive: "true", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (!b || !b.isDestroyed) {
+      state.waitTimer = (10) / 60;
+      yield;
+    }
+  }
+},
+  function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+  while (true) {
+    if (b && b.isDestroyed) break;
+    if (_util.executeBlock({ type: 'tween_var', name: "ddd", from: "0", to: "900", mode: "frames", duration: "600", stepVal: "5", easing: "linear", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (!b || !b.isDestroyed) {
+      state.waitTimer = (601) / 60;
+      yield;
+    }
+  }
+}
+];
+window.compiledDanmaku['danmaku_s3_15_bullet'] = function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+  while (true) {
+    if (typeof cpu !== 'undefined' && cpu) {
+      vars['enemyHp'] = cpu.hp;
+      vars['enemyMaxHp'] = cpu.maxHp;
+    }
+    if (!state.onceMap) state.onceMap = {};
+    if (!state.onceMap['qvrk914my']) {
+      state.onceMap['qvrk914my'] = true;
+      if (vars['x'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'x')) { sharedVars['x'] = (vars.ex !== undefined ? vars.ex : (sharedVars.ex !== undefined ? sharedVars.ex : 0)); } else { vars['x'] = (vars.ex !== undefined ? vars.ex : (sharedVars.ex !== undefined ? sharedVars.ex : 0)); }
+      if (vars['y'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'y')) { sharedVars['y'] = (vars.ey !== undefined ? vars.ey : (sharedVars.ey !== undefined ? sharedVars.ey : 0)); } else { vars['y'] = (vars.ey !== undefined ? vars.ey : (sharedVars.ey !== undefined ? sharedVars.ey : 0)); }
+      if (_util.executeBlock({ type: 'advance', distance: "ddd", }, state, b, attacker, target, _util)) {
+        yield;
+      }
+      if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.ddd !== undefined ? vars.ddd : (sharedVars.ddd !== undefined ? sharedVars.ddd : 0)) * 0.5); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.ddd !== undefined ? vars.ddd : (sharedVars.ddd !== undefined ? sharedVars.ddd : 0)) * 0.5); }
+      if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (180); } else { vars['angle'] = (vars['angle'] || 0) + (180); }
+      if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
+    }
+    vars['blend'] = "lighter";
+    if (b) b.blend = "lighter";
+    if (b && b.isDestroyed) break;
+    state.waitTimer = Math.max(state.waitTimer || 0, state.dt || 0.0167);
+    yield;
+  }
+};
+window.compiledDanmaku['danmaku_s3_15_magic'] = function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+};
+
+window.compiledDanmaku['danmaku_s3_15_boss2'] = [
+  function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+  while (true) {
+    if (b && b.isDestroyed) break;
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "redamulet", speed: "200", angle: "angle + 72 * 0", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "yellowamulet", speed: "200", angle: "angle + 72 * 1", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "greenamulet", speed: "200", angle: "angle + 72 * 2", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "blueamulet", speed: "200", angle: "angle + 72 * 3", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (_util.executeBlock({ type: 'bullet', bulletType: "normal", bulletImage: "purpleamulet", speed: "200", angle: "angle + 72 * 4", radius: "12", hitRadius: "4", coordMode: "relative", isAbsolute: "false", offsetX: "0", offsetY: "0", color: "#ff3333", health: "200", destroyResist: "false", blend: "source-over", way: "1", distance: "", distanceType: "total", growTime: "0.2", keepTime: "0.3", shrinkTime: "0.5", round: "true", laserWidth: "20", laserLength: "1200", hitLength: "", laserOffset: "0", hitOffset: "0", warningTime: "1.0", activeTime: "1.5", warningWidth: "4", warningImage: "whitesimple", originOrb: "true", transparency: "0", customVars: {}, }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) * 0.325); } else { vars['angle'] = (vars['angle'] || 0) + ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0)) * 0.325); }
+    if (!b || !b.isDestroyed) {
+      state.waitTimer = (2) / 60;
+      yield;
+    }
+  }
+},
+  function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+  while (true) {
+    if (b && b.isDestroyed) break;
+    if (_util.executeBlock({ type: 'moving', x: "384", y: "180", frames: "60", randX: "250", randY: "30", }, state, b, attacker, target, _util)) {
+      yield;
+    }
+    if (!b || !b.isDestroyed) {
+      state.waitTimer = (300) / 60;
+      yield;
+    }
+  }
+}
+];
+window.compiledDanmaku['danmaku_s3_15_boss2_bullet'] = function*(state, b, attacker, target, _util) {
+  let vars = state.variables;
+  const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
+  const random = _util.rand;
+  const rand = _util.rand;
+  const seedrandom = _util.seedrandom;
+  const floor = Math.floor;
+  const trunc = Math.trunc || Math.floor;
+  const int = Math.trunc || Math.floor;
+  const round = Math.round;
+  const ceil = Math.ceil;
+  if (typeof cpu !== 'undefined' && cpu) {
+    vars['enemyHp'] = cpu.hp;
+    vars['enemyMaxHp'] = cpu.maxHp;
+  }
+};
+window.compiledDanmaku['danmaku_s3_15_boss2_magic'] = function*(state, b, attacker, target, _util) {
   let vars = state.variables;
   const sharedVars = (_util && _util.getSharedVars) ? _util.getSharedVars() : ((typeof window !== 'undefined' && window.cardSharedVars) ? window.cardSharedVars : {});
   const random = _util.rand;
