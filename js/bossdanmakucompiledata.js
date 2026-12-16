@@ -951,8 +951,8 @@ window.compiledBossDanmaku['spell_rush1_1_bullet'] = window.compiledDanmaku['spe
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#999999").trim().toLowerCase())) {
       if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (20) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (21)))) {
         if (!state.onceMap) state.onceMap = {};
-        if (!state.onceMap['pllqabcrr']) {
-          state.onceMap['pllqabcrr'] = true;
+        if (!state.onceMap['q8wxtu7lu']) {
+          state.onceMap['q8wxtu7lu'] = true;
           if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (10 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); } else { vars['angle'] = (vars['angle'] || 0) + (10 * (vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))); }
           if (vars['spriteAngle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'spriteAngle')) { sharedVars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['spriteAngle'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
         }
@@ -1125,8 +1125,8 @@ window.compiledBossDanmaku['spell_rush1_2_bullet'] = window.compiledDanmaku['spe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['3r8m6yd1q']) {
-        state.onceMap['3r8m6yd1q'] = true;
+      if (!state.onceMap['906sjae6r']) {
+        state.onceMap['906sjae6r'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -1364,8 +1364,8 @@ window.compiledBossDanmaku['spell_rush1_3_bullet'] = window.compiledDanmaku['spe
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (2) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (5)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['zoj6i1qqo']) {
-        state.onceMap['zoj6i1qqo'] = true;
+      if (!state.onceMap['jfd1kd4ka']) {
+        state.onceMap['jfd1kd4ka'] = true;
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 30000; } else { vars['speed'] = 30000; }
       }
     }
@@ -1498,8 +1498,8 @@ window.compiledBossDanmaku['spell_rush1_4'] = window.compiledDanmaku['spell_rush
   while (true) {
     if (b && b.isDestroyed) break;
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['ln648f6xr']) {
-      state.onceMap['ln648f6xr'] = true;
+    if (!state.onceMap['qoc9umzce']) {
+      state.onceMap['qoc9umzce'] = true;
       if (_util.executeBlock({ type: 'spawn_bullet_resist', bulletType: "normal", color: "#ff3333", speed: "700", angle: "0", offsetX: "0", offsetY: "100", radius: "10", bulletImage: "knife", coordMode: "absolute", hitRadius: "10", }, state, b, attacker, target, _util)) {
         yield;
       }
@@ -2195,8 +2195,8 @@ window.compiledBossDanmaku['spell_rush1_6_bullet'] = window.compiledDanmaku['spe
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (180) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (99999)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['pvg6owg16']) {
-        state.onceMap['pvg6owg16'] = true;
+      if (!state.onceMap['00p6v6sjx']) {
+        state.onceMap['00p6v6sjx'] = true;
         if (vars['imanokakudo'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'imanokakudo')) { sharedVars['imanokakudo'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); } else { vars['imanokakudo'] = (vars.angle !== undefined ? vars.angle : (sharedVars.angle !== undefined ? sharedVars.angle : 0)); }
       }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { sharedVars['angle'] = (vars.imanokakudo !== undefined ? vars.imanokakudo : (sharedVars.imanokakudo !== undefined ? sharedVars.imanokakudo : 0)); } else { vars['angle'] = (vars.imanokakudo !== undefined ? vars.imanokakudo : (sharedVars.imanokakudo !== undefined ? sharedVars.imanokakudo : 0)); }
@@ -2918,8 +2918,8 @@ window.compiledBossDanmaku['spell_rush1_9_bullet'] = window.compiledDanmaku['spe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#00ffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['3pc5y09ri']) {
-        state.onceMap['3pc5y09ri'] = true;
+      if (!state.onceMap['p56ycwplp']) {
+        state.onceMap['p56ycwplp'] = true;
         if (vars['hozon'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'hozon')) { sharedVars['hozon'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); } else { vars['hozon'] = (vars.speed !== undefined ? vars.speed : (sharedVars.speed !== undefined ? sharedVars.speed : 0)); }
         if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { sharedVars['speed'] = 0; } else { vars['speed'] = 0; }
         if (!b || !b.isDestroyed) {
@@ -3103,8 +3103,8 @@ window.compiledBossDanmaku['spell_rush2_non_1_bullet'] = window.compiledDanmaku[
     }
     if (!!((((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) >= (60) && ((vars.frame !== undefined ? vars.frame : (sharedVars.frame !== undefined ? sharedVars.frame : 0))) <= (61)))) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['ncriz8enp']) {
-        state.onceMap['ncriz8enp'] = true;
+      if (!state.onceMap['1mppda0u1']) {
+        state.onceMap['1mppda0u1'] = true;
         if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
         if (_util.executeBlock({ type: 'spawn_way', bulletType: "normal", color: "#ff3333", speed: "200", angle: "angle", count: "5", spread: "30", offsetX: "0", offsetY: "0", radius: "7", bulletImage: "star", coordMode: "relative", hitRadius: "4", }, state, b, attacker, target, _util)) {
           yield;
@@ -3202,8 +3202,8 @@ window.compiledBossDanmaku['spell_rush2_1_bullet'] = window.compiledDanmaku['spe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['tevohanv1']) {
-      state.onceMap['tevohanv1'] = true;
+    if (!state.onceMap['g9s87rnam']) {
+      state.onceMap['g9s87rnam'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-50,150)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-50,150)); }
       if (vars['angle'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'angle')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'angle'))) sharedVars['angle'] = (Number(sharedVars['angle']) || 0) + (random(-5,5)); } else { vars['angle'] = (vars['angle'] || 0) + (random(-5,5)); }
       if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
@@ -3559,8 +3559,8 @@ window.compiledBossDanmaku['spell_rush2_non_3_bullet'] = window.compiledDanmaku[
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['x6m7q7pix']) {
-      state.onceMap['x6m7q7pix'] = true;
+    if (!state.onceMap['9t3zeepmo']) {
+      state.onceMap['9t3zeepmo'] = true;
       if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
       if (!!((((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) >= (-1) && ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) <= (0)))) {
         if (vars['kakudo'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kakudo')) { sharedVars['kakudo'] = -3; } else { vars['kakudo'] = -3; }
@@ -3574,8 +3574,8 @@ window.compiledBossDanmaku['spell_rush2_non_3_bullet'] = window.compiledDanmaku[
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['d2olagoys']) {
-        state.onceMap['d2olagoys'] = true;
+      if (!state.onceMap['i2koi7x6a']) {
+        state.onceMap['i2koi7x6a'] = true;
         if (_util.executeBlock({ type: 'aim_at_target', }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -3700,8 +3700,8 @@ window.compiledBossDanmaku['spell_rush2_3_bullet'] = window.compiledDanmaku['spe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['i5pjl66xw']) {
-      state.onceMap['i5pjl66xw'] = true;
+    if (!state.onceMap['i06xqhlwp']) {
+      state.onceMap['i06xqhlwp'] = true;
       if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
       if (!!((((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) >= (-1) && ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) <= (0)))) {
         if (vars['kakudo'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kakudo')) { sharedVars['kakudo'] = -3; } else { vars['kakudo'] = -3; }
@@ -3790,8 +3790,8 @@ window.compiledBossDanmaku['spell_rush2_non_4_bullet'] = window.compiledDanmaku[
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['rsk761bi5']) {
-      state.onceMap['rsk761bi5'] = true;
+    if (!state.onceMap['5ba2mm6wg']) {
+      state.onceMap['5ba2mm6wg'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(0,200)); } else { vars['speed'] = (vars['speed'] || 0) + (random(0,200)); }
       if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
       if (!!((((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) >= (-1) && ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) <= (0)))) {
@@ -3892,8 +3892,8 @@ window.compiledBossDanmaku['spell_rush2_4_bullet'] = window.compiledDanmaku['spe
       vars['enemyMaxHp'] = cpu.maxHp;
     }
     if (!state.onceMap) state.onceMap = {};
-    if (!state.onceMap['xjpyhqxzu']) {
-      state.onceMap['xjpyhqxzu'] = true;
+    if (!state.onceMap['0knm4bawp']) {
+      state.onceMap['0knm4bawp'] = true;
       if (vars['speed'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'speed')) { if (!(typeof window !== 'undefined' && window.isScriptVarConst && window.isScriptVarConst(state, 'speed'))) sharedVars['speed'] = (Number(sharedVars['speed']) || 0) + (random(-100,20)); } else { vars['speed'] = (vars['speed'] || 0) + (random(-100,20)); }
       if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
       if (!!((((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) >= (-1) && ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) <= (0)))) {
@@ -4070,8 +4070,8 @@ window.compiledBossDanmaku['spell_rush2_5_bullet'] = window.compiledDanmaku['spe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffffff").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['88chlbu34']) {
-        state.onceMap['88chlbu34'] = true;
+      if (!state.onceMap['72u5io4a6']) {
+        state.onceMap['72u5io4a6'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "30", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -4087,8 +4087,8 @@ window.compiledBossDanmaku['spell_rush2_5_bullet'] = window.compiledDanmaku['spe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ff3333").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['qqs67jlho']) {
-        state.onceMap['qqs67jlho'] = true;
+      if (!state.onceMap['r07khzol5']) {
+        state.onceMap['r07khzol5'] = true;
         if (_util.executeBlock({ type: 'advance', distance: "30", }, state, b, attacker, target, _util)) {
           yield;
         }
@@ -4119,8 +4119,8 @@ window.compiledBossDanmaku['spell_rush2_5_bullet'] = window.compiledDanmaku['spe
     }
     if ((String((vars.color !== undefined ? vars.color : (sharedVars.color !== undefined ? sharedVars.color : ""))).trim().toLowerCase() === String("#ffaa33").trim().toLowerCase())) {
       if (!state.onceMap) state.onceMap = {};
-      if (!state.onceMap['hgmv35yzm']) {
-        state.onceMap['hgmv35yzm'] = true;
+      if (!state.onceMap['04tlfrwfb']) {
+        state.onceMap['04tlfrwfb'] = true;
         if (vars['muki'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'muki')) { sharedVars['muki'] = random(-1,1); } else { vars['muki'] = random(-1,1); }
         if (!!((((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) >= (-1) && ((vars.muki !== undefined ? vars.muki : (sharedVars.muki !== undefined ? sharedVars.muki : 0))) <= (0)))) {
           if (vars['kakudo'] === undefined && Object.prototype.hasOwnProperty.call(sharedVars, 'kakudo')) { sharedVars['kakudo'] = -3; } else { vars['kakudo'] = -3; }
