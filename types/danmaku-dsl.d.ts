@@ -55,6 +55,16 @@ export interface BulletOptions {
     keepTime?: number | string;
     shrinkTime?: number | string;
     round?: boolean | string;
+    laserWidth?: number | string;
+    laserLength?: number | string;
+    hitLength?: number | string;
+    laserOffset?: number | string;
+    hitOffset?: number | string;
+    warningTime?: number | string;
+    activeTime?: number | string;
+    warningWidth?: number | string;
+    warningImage?: BulletImage | string;
+    originOrb?: boolean | string;
     transparency?: number | string;
     [key: string]: any;
 }

@@ -79,6 +79,12 @@
                         <option value="warningTime">ビーム警告時間 (warningTime)</option>
                         <option value="activeTime">ビーム照射時間 (activeTime)</option>
                         <option value="laserWidth">レーザー太さ (laserWidth)</option>
+                        <option value="laserLength">レーザー長さ (laserLength)</option>
+                        <option value="hitLength">レーザー判定長さ (hitLength)</option>
+                        <option value="laserOffset">レーザー向きオフセット (laserOffset)</option>
+                        <option value="hitOffset">レーザー判定向きオフセット (hitOffset)</option>
+                        <option value="warningWidth">予告線太さ (warningWidth)</option>
+                        <option value="warningImage">予告線画像 (warningImage)</option>
                         <option value="x">弾のX座標 (x)</option>
                         <option value="y">弾のY座標 (y)</option>
                         <option value="tx">ターゲットのX座標 (tx)</option>
@@ -140,6 +146,11 @@
                         <option value="'aquastar'">パレットアクア星 ('aquastar')</option>
                         <option value="'palette'">パレット弾種 ('palette')</option>
                         <option value="laserWidth">レーザー太さ (laserWidth)</option>
+                        <option value="laserLength">レーザー長さ (laserLength)</option>
+                        <option value="hitLength">レーザー判定長さ (hitLength)</option>
+                        <option value="laserOffset">レーザー向きオフセット (laserOffset)</option>
+                        <option value="hitOffset">レーザー判定向きオフセット (hitOffset)</option>
+                        <option value="warningWidth">予告線太さ (warningWidth)</option>
                         <option value="12">レーザー標準太さ 12</option>
                         <option value="24">レーザー太め 24</option>
                         <option value="dist < 150">dist < 150</option>
@@ -678,6 +689,12 @@ e_ex, e_ey     // コア側エミッターの「最新のリアルタイム位�
 e_変数名       // コア側のカスタム変数 (例: e_xspa)
 color          // 弾の色コード
 laserWidth     // レーザーの現在の太さ
+laserLength    // 引き延ばしレーザーの見た目長さ (px)
+hitLength      // 引き延ばしレーザーの当たり判定長さ (px、未設定時は自動)
+laserOffset    // レーザーの向き方向位置オフセット (px、正=前方 / 負=後方)
+hitOffset      // レーザー当たり判定の向き方向位置オフセット (px、正=前方 / 負=後方)
+warningWidth   // レーザー予告線の太さ (px)
+warningImage   // レーザー予告線に引き延ばす画像名
 hitRadius      // 弾の当たり判定半径 (px)
 multf          // 弾の前後倍率 (初期値: 1、後端基準で前方に伸縮。旧: asba)
 multlr         // 弾の左右倍率 (初期値: 1、左右に伸縮。旧: aslr)

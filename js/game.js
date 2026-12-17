@@ -891,6 +891,7 @@ function applyPlayerDamageToLifeBullet(eb, rawDmg, b, ctxFlags) {
     return true;
 }
 
+
 function getActiveBossUnits() {
     const list = [];
     if (typeof cpu !== 'undefined' && cpu && (!window.isBossMode || cpu.hp > 0)) {
@@ -910,6 +911,7 @@ function areAllBossesDefeated() {
     }
     return true;
 }
+
 
 function handleSingleBossUnitDefeated(bossUnit, isBomb) {
     if (!bossUnit) return;
@@ -1016,6 +1018,7 @@ function applyPlayerDamageToBoss(targetBoss, rawDmg, b, ctxFlags, hitX, hitY) {
     return true;
 }
 
+
 function applyPlayerDamageToCpu(rawDmg, b, ctxFlags, hitX, hitY) {
     return applyPlayerDamageToBoss(cpu, rawDmg, b, ctxFlags, hitX, hitY);
 }
@@ -1054,6 +1057,852 @@ const PLAYER_SHOT_BULLET_IMAGE_KEYS = new Set([
     'player_normal', 'player_missile', 'player_slash',
     'player_snake', 'player_knife', 'player_wave'
 ]);
+
+function resolveTextureMetaByKey(rawImgKey, color, isPaletteHint) {
+    let imgKey = rawImgKey ? String(rawImgKey).trim().replace(/^['"]|['"]$/g, '') : null;
+    if (!imgKey || imgKey === 'none' || imgKey === '""' || imgKey === "''") return null;
+
+    let cleanImgKey = imgKey.replace(/\.png$/i, '').replace(/^pallets\//i, '');
+    let isPalette = !!isPaletteHint ||
+                    (window.paletteBulletSet && (window.paletteBulletSet.has(imgKey) || window.paletteBulletSet.has(cleanImgKey) || window.paletteBulletSet.has('pallets/' + cleanImgKey)));
+
+    if (isPalette && (!cleanImgKey || cleanImgKey === 'none' || cleanImgKey === 'normal')) {
+        cleanImgKey = 'rednormal';
+        imgKey = 'rednormal';
+    }
+
+    if (typeof isOnryouBulletKey === 'function' && (isOnryouBulletKey(imgKey) || isOnryouBulletKey(cleanImgKey))) {
+        const animTex = (typeof getOnryouAnimatedTexture === 'function') ? getOnryouAnimatedTexture(cleanImgKey, color, window.ONRYOU_ANIM_INTERVAL || 125, 0) : null;
+        if (animTex) return { texture: animTex, imgKey, cleanImgKey, isPalette: true };
+    }
+
+    const baseImg = (window.bulletImages) ? (
+        window.bulletImages[imgKey] ||
+        window.bulletImages[cleanImgKey] ||
+        window.bulletImages['pallets/' + cleanImgKey] ||
+        window.bulletImages[cleanImgKey + '.png'] ||
+        window.bulletImages['pallets/' + cleanImgKey + '.png'] ||
+        null
+    ) : null;
+
+    if (!baseImg || (baseImg.complete !== undefined && !baseImg.complete)) return null;
+    const bw = baseImg.naturalWidth || baseImg.width || 0;
+    const bh = baseImg.naturalHeight || baseImg.height || 0;
+    if (bw <= 0 || bh <= 0) return null;
+
+    let texture = null;
+    if (isPalette) {
+        texture = baseImg;
+    } else {
+        if (!window.bulletTextureCache) window.bulletTextureCache = {};
+        const cacheKey = `${cleanImgKey}_${color || '#ff3333'}`;
+        texture = window.bulletTextureCache[cacheKey];
+        if (!texture) {
+            const offscreen = document.createElement('canvas');
+            offscreen.width = bw;
+            offscreen.height = bh;
+            const oCtx = offscreen.getContext('2d');
+            let colorStr = color || '#ff3333';
+            let [rInt, gInt, bInt] = parseColorToRgb(colorStr);
+            let r = rInt / 255, g = gInt / 255, bVal = bInt / 255;
+            let isMonochrome = (Math.abs(r - g) < 0.05 && Math.abs(g - bVal) < 0.05);
+            if (isMonochrome) {
+                let brightness = (r + g + bVal) / 3;
+                if (brightness > 0.9) {
+                    oCtx.filter = 'grayscale(1) brightness(2.0) contrast(1.5)';
+                } else if (brightness < 0.08) {
+                    oCtx.filter = 'brightness(0)';
+                } else {
+                    oCtx.filter = `grayscale(1) brightness(${brightness * 1.5}) contrast(1.2)`;
+                }
+            } else {
+                let max = Math.max(r, g, bVal), min = Math.min(r, g, bVal);
+                let hue = 0;
+                if (max !== min) {
+                    let d = max - min;
+                    switch (max) {
+                        case r: hue = (g - bVal) / d + (g < bVal ? 6 : 0); break;
+                        case g: hue = (bVal - r) / d + 2; break;
+                        case bVal: hue = (r - g) / d + 4; break;
+                    }
+                    hue = Math.round((hue / 6) * 360);
+                }
+                oCtx.filter = `hue-rotate(${hue}deg)`;
+            }
+            oCtx.drawImage(baseImg, 0, 0, bw, bh);
+            window.bulletTextureCache[cacheKey] = offscreen;
+            texture = offscreen;
+        }
+    }
+
+    return { texture, imgKey, cleanImgKey, isPalette };
+}
+
+function resolveBulletTextureMeta(b, vars) {
+    let varImg = vars ? (vars.bulletImage || vars.image) : null;
+    let rawImgKey = (varImg && varImg !== 'none' && varImg !== '""' && varImg !== "''") ? varImg : (b.bulletImage || varImg || 'none');
+    let isPaletteHint = (b.bulletType === 'palette') || (vars && vars.bulletType === 'palette');
+    return resolveTextureMetaByKey(rawImgKey, b.color, isPaletteHint);
+}
+
+function getStretchedLaserAngleRad(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    if (vars && vars.spriteAngle !== undefined && vars.spriteAngle !== null && vars.spriteAngle !== '') {
+        let deg = Number(vars.spriteAngle) || 0;
+        if (b.bulletState && b.bulletState.isPlayerSide) deg = -deg;
+        return deg * Math.PI / 180;
+    }
+    if (vars && vars.angle !== undefined && vars.angle !== null && vars.angle !== '') {
+        let deg = Number(vars.angle) || 0;
+        if (b.bulletState && b.bulletState.isPlayerSide) deg = -deg;
+        return deg * Math.PI / 180;
+    }
+    if (b && b.laserAngle !== undefined) {
+        let deg = Number(b.laserAngle) || 0;
+        if (b.bulletState && b.bulletState.isPlayerSide) deg = -deg;
+        return deg * Math.PI / 180;
+    }
+    return Math.atan2((b && b.vy) || 0, (b && b.vx) || 1);
+}
+
+function getStretchedLaserLength(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    let raw = (vars && vars.laserLength !== undefined) ? vars.laserLength :
+              ((vars && vars.length !== undefined) ? vars.length : (b ? b.laserLength : undefined));
+    let len = typeof raw === 'number' ? raw : parseFloat(raw);
+    if (!Number.isFinite(len) || len < 0) len = 1200;
+    let multf = (b && b.multf !== undefined) ? Number(b.multf) : ((b && b.asba !== undefined) ? Number(b.asba) : (vars ? (vars.multf !== undefined ? Number(vars.multf) : (vars.asba !== undefined ? Number(vars.asba) : 1)) : 1));
+    if (!Number.isFinite(multf) || multf < 0) multf = 1;
+    return len * multf;
+}
+
+function getStretchedLaserWarningWidth(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    let raw = (vars && vars.warningWidth !== undefined) ? vars.warningWidth :
+              ((vars && vars.warnWidth !== undefined) ? vars.warnWidth : (b ? b.warningWidth : undefined));
+    let w = typeof raw === 'number' ? raw : parseFloat(raw);
+    if (!Number.isFinite(w) || w <= 0) w = 4;
+    return w;
+}
+
+function updateStretchedLaserState(b, dt) {
+    if (!b || !b.isStretchedLaser) return;
+    const vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    let warnT = (vars && vars.warningTime !== undefined) ? Number(vars.warningTime) : Number(b.warningTime);
+    let growT = (vars && vars.growTime !== undefined) ? Number(vars.growTime) : Number(b.growTime);
+    let actT = (vars && vars.activeTime !== undefined) ? Number(vars.activeTime) : Number(b.activeTime);
+    let shrinkT = (vars && vars.shrinkTime !== undefined) ? Number(vars.shrinkTime) : Number(b.shrinkTime);
+    if (!Number.isFinite(warnT) || warnT < 0) warnT = 0;
+    if (!Number.isFinite(growT) || growT < 0) growT = 0;
+    if (!Number.isFinite(actT) || actT < 0) actT = 0;
+    if (!Number.isFinite(shrinkT) || shrinkT < 0) shrinkT = 0;
+
+    b.laserElapsed = (b.laserElapsed || 0) + dt;
+    const t = b.laserElapsed;
+    const totalT = warnT + growT + actT + shrinkT;
+
+    if (t < warnT) {
+        b.isWarningLaser = true;
+        b.isLaser = false;
+        b.isLaserGrowing = false;
+        b.laserWidthFactor = 0;
+        b.laserWarningProgress = warnT > 0 ? Math.min(1, t / warnT) : 1;
+    } else if (t < warnT + growT) {
+        b.isWarningLaser = false;
+        b.isLaser = true;
+        b.isLaserGrowing = (warnT > 0);
+        const p = growT > 0 ? Math.min(1, (t - warnT) / growT) : 1;
+        b.laserWidthFactor = Math.sin(p * Math.PI * 0.5);
+    } else if (t < warnT + growT + actT) {
+        b.isWarningLaser = false;
+        b.isLaser = true;
+        b.isLaserGrowing = false;
+        b.laserWidthFactor = 1.0;
+    } else if (t < totalT) {
+        b.isWarningLaser = false;
+        b.isLaser = true;
+        b.isLaserGrowing = false;
+        const p = shrinkT > 0 ? Math.max(0, 1 - (t - warnT - growT - actT) / shrinkT) : 0;
+        b.laserWidthFactor = Math.sin(p * Math.PI * 0.5);
+    } else {
+        b._expired = true;
+        b.isWarningLaser = false;
+        b.isLaser = false;
+        b.isLaserGrowing = false;
+        b.laserWidthFactor = 0;
+    }
+}
+window.updateStretchedLaserState = updateStretchedLaserState;
+
+function getStretchedLaserOffset(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    let raw = (vars && vars.laserOffset !== undefined) ? vars.laserOffset :
+              ((vars && vars.forwardOffset !== undefined) ? vars.forwardOffset : (b ? b.laserOffset : 0));
+    let off = typeof raw === 'number' ? raw : parseFloat(raw);
+    return Number.isFinite(off) ? off : 0;
+}
+
+function getStretchedLaserHitOffset(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    let raw = (vars && vars.hitOffset !== undefined) ? vars.hitOffset :
+              ((vars && vars.laserHitOffset !== undefined) ? vars.laserHitOffset :
+              ((vars && vars.hitForwardOffset !== undefined) ? vars.hitForwardOffset : (b ? b.hitOffset : 0)));
+    let off = typeof raw === 'number' ? raw : parseFloat(raw);
+    return Number.isFinite(off) ? off : 0;
+}
+
+function drawStretchedBulletSprite(ctx, x, y, rad, width, length, texMeta, fallbackColor, isWarning, alpha, showOriginOrb, originOrbScale, forwardOffset) {
+    if (width <= 0.1 || length <= 0.5 || alpha <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = ctx.globalAlpha * alpha;
+    ctx.translate(x, y);
+    ctx.rotate(rad + Math.PI / 2);
+
+    const halfW = width * 0.5;
+    const fOff = Number.isFinite(forwardOffset) ? forwardOffset : 0;
+    const baseBack = Math.min(length * 0.08, Math.max(halfW * 0.9, 4));
+    const drawTopY = baseBack - length - fOff;
+    const hasTex = !!(texMeta && texMeta.texture && (texMeta.texture.complete === undefined || texMeta.texture.complete));
+    let bw = 0, bh = 0;
+    if (hasTex) {
+        bw = texMeta.texture.naturalWidth || texMeta.texture.width || 0;
+        bh = texMeta.texture.naturalHeight || texMeta.texture.height || 0;
+    }
+
+    if (hasTex && bw > 0 && bh > 0) {
+        const tex = texMeta.texture;
+        // 弾画像全体をそのまま引き延ばす（multf 方式と同じ自然な丸み・先細りシルエット、向き方向オフセット反映）
+        ctx.drawImage(tex, 0, 0, bw, bh, -halfW, drawTopY, width, length);
+
+        // 発射元（根元）の光玉：同じ弾画像を等倍円形で根元に重ねて発射口を表現
+        if (showOriginOrb) {
+            const orbSize = Math.max(4, width * (originOrbScale || 1.25));
+            const orbHalf = orbSize * 0.5;
+            ctx.drawImage(tex, 0, 0, bw, bh, -orbHalf, -orbHalf, orbSize, orbSize);
+        }
+        ctx.restore();
+        return;
+    }
+
+    // Fallback when image === 'none': stretched ellipse matching multf look + origin orb
+    const col = fallbackColor || '#ff3333';
+    const centerY = drawTopY + length * 0.5;
+    const ry = length * 0.5;
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.ellipse(0, centerY, Math.max(0.1, halfW), Math.max(0.1, ry), 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const coreHalfW = halfW * (isWarning ? 0.55 : 0.48);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(0, centerY, Math.max(0.1, coreHalfW), Math.max(0.1, ry * 0.96), 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (showOriginOrb) {
+        const orbR = Math.max(2, halfW * (originOrbScale || 1.25));
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(0, 0, orbR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, orbR * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.restore();
+}
+
+function getStretchedLaserHitLength(b) {
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    const rawHL = (vars && vars.hitLength !== undefined && vars.hitLength !== '' && vars.hitLength !== null && vars.hitLength !== 'none')
+        ? vars.hitLength
+        : ((vars && vars.laserHitLength !== undefined && vars.laserHitLength !== '' && vars.laserHitLength !== null && vars.laserHitLength !== 'none')
+            ? vars.laserHitLength
+            : ((b && b.hitLength !== undefined && b.hitLength !== '' && b.hitLength !== null) ? b.hitLength : null));
+    let baseLen;
+    if (rawHL !== null) {
+        const hlNum = typeof rawHL === 'number' ? rawHL : parseFloat(rawHL);
+        if (Number.isFinite(hlNum)) {
+            if (hlNum <= 0) return 0;
+            baseLen = hlNum;
+        }
+    }
+    if (baseLen === undefined) {
+        let rawVis = (vars && vars.laserLength !== undefined) ? vars.laserLength :
+                     ((vars && vars.length !== undefined) ? vars.length : (b ? b.laserLength : undefined));
+        let visLen = typeof rawVis === 'number' ? rawVis : parseFloat(rawVis);
+        if (!Number.isFinite(visLen) || visLen < 0) visLen = 1200;
+        baseLen = visLen * 0.86;
+    }
+    let multf = (b && b.multf !== undefined) ? Number(b.multf) : ((b && b.asba !== undefined) ? Number(b.asba) : (vars ? (vars.multf !== undefined ? Number(vars.multf) : (vars.asba !== undefined ? Number(vars.asba) : 1)) : 1));
+    if (!Number.isFinite(multf) || multf < 0) multf = 1;
+    let hitmultf = (b && b.hitmultf !== undefined && b.hitmultf !== null && !isNaN(Number(b.hitmultf))) ? Number(b.hitmultf) :
+                   (vars && vars.hitmultf !== undefined && vars.hitmultf !== null && vars.hitmultf !== '' && !isNaN(Number(vars.hitmultf)) ? Number(vars.hitmultf) : multf);
+    if (!Number.isFinite(hitmultf) || hitmultf < 0) hitmultf = multf;
+    return baseLen * hitmultf;
+}
+
+function getStretchedLaserEllipseHitData(b, bHitR) {
+    const hitLen = getStretchedLaserHitLength(b);
+    if (hitLen <= 0.1 || bHitR <= 0) return null;
+    const vars = (b && b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    const rad = getStretchedLaserAngleRad(b);
+    const visLen = getStretchedLaserLength(b);
+    const wf = (b.laserWidthFactor !== undefined) ? b.laserWidthFactor : 1;
+    const drawW = getLaserWidth(b) * wf;
+    const baseBack = Math.min(visLen * 0.08, Math.max(drawW * 0.45, 4));
+    let multlr = (b && b.multlr !== undefined) ? Number(b.multlr) : ((b && b.aslr !== undefined) ? Number(b.aslr) : (vars ? (vars.multlr !== undefined ? Number(vars.multlr) : (vars.aslr !== undefined ? Number(vars.aslr) : 1)) : 1));
+    if (!Number.isFinite(multlr) || multlr < 0) multlr = 1;
+    let hitmultlr = (b && b.hitmultlr !== undefined && b.hitmultlr !== null && !isNaN(Number(b.hitmultlr))) ? Number(b.hitmultlr) :
+                    (vars && vars.hitmultlr !== undefined && vars.hitmultlr !== null && vars.hitmultlr !== '' && !isNaN(Number(vars.hitmultlr)) ? Number(vars.hitmultlr) : multlr);
+    if (!Number.isFinite(hitmultlr) || hitmultlr < 0) hitmultlr = multlr;
+    const dirX = Math.cos(rad);
+    const dirY = Math.sin(rad);
+    const lOff = getStretchedLaserOffset(b);
+    const hOff = getStretchedLaserHitOffset(b);
+    const centerOffset = ((hitLen <= visLen)
+        ? (visLen * 0.5 - baseBack)
+        : (hitLen * 0.5 - baseBack)) + lOff + hOff;
+    return {
+        isAspect: true,
+        isEllipse: true,
+        centerX: b.x + dirX * centerOffset,
+        centerY: b.y + dirY * centerOffset,
+        rx: bHitR * hitmultlr,
+        ry: Math.max(0.5, hitLen * 0.5),
+        dirX,
+        dirY,
+        rad
+    };
+}
+
+function getTrailWebGLRenderer() {
+    if (window._trailGlState !== undefined) return window._trailGlState;
+    try {
+        const glCanvas = document.createElement('canvas');
+        const gl = glCanvas.getContext('webgl', {
+            alpha: true,
+            premultipliedAlpha: true,
+            antialias: true,
+            stencil: true,
+            preserveDrawingBuffer: true
+        });
+        if (!gl || typeof gl.createShader !== 'function') {
+            window._trailGlState = null;
+            return null;
+        }
+        const vsSrc = `
+            attribute vec2 a_pos;
+            attribute vec2 a_uv;
+            uniform vec2 u_res;
+            varying vec2 v_uv;
+            void main() {
+                vec2 clip = (a_pos / u_res) * 2.0 - 1.0;
+                gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+                v_uv = a_uv;
+            }
+        `;
+        const fsSrc = `
+            precision mediump float;
+            uniform sampler2D u_tex;
+            uniform float u_alpha;
+            varying vec2 v_uv;
+            void main() {
+                vec4 tex = texture2D(u_tex, v_uv);
+                if (tex.a < 0.45) discard;
+                gl_FragColor = tex * u_alpha;
+            }
+        `;
+        const compile = (type, src) => {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+                gl.deleteShader(sh);
+                return null;
+            }
+            return sh;
+        };
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) {
+            window._trailGlState = null;
+            return null;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            window._trailGlState = null;
+            return null;
+        }
+        gl.useProgram(prog);
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        const aPos = gl.getAttribLocation(prog, 'a_pos');
+        const aUv = gl.getAttribLocation(prog, 'a_uv');
+        const uRes = gl.getUniformLocation(prog, 'u_res');
+        const uTex = gl.getUniformLocation(prog, 'u_tex');
+        const uAlpha = gl.getUniformLocation(prog, 'u_alpha');
+        gl.enableVertexAttribArray(aPos);
+        gl.enableVertexAttribArray(aUv);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 16, 0);
+        gl.vertexAttribPointer(aUv, 2, gl.FLOAT, false, 16, 8);
+        gl.uniform1i(uTex, 0);
+        gl.uniform1f(uAlpha, 1.0);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.enable(gl.STENCIL_TEST);
+        gl.clearStencil(0);
+
+        window._trailGlState = {
+            canvas: glCanvas,
+            gl,
+            prog,
+            vbo,
+            uRes,
+            uAlpha,
+            textures: new WeakMap(),
+            failedTextures: new WeakSet(),
+            verts: new Float32Array(8192),
+            smoothPts: [],
+            batch: {
+                active: false,
+                isAdd: false,
+                stencilId: 0,
+                W: 768,
+                H: 896,
+                minX: Infinity,
+                minY: Infinity,
+                maxX: -Infinity,
+                maxY: -Infinity
+            }
+        };
+        return window._trailGlState;
+    } catch (e) {
+        window._trailGlState = null;
+        return null;
+    }
+}
+
+function flushTrailWebGLBatch(ctx) {
+    const glState = window._trailGlState;
+    if (!glState || !glState.batch || !glState.batch.active) return;
+    const batch = glState.batch;
+    const W = batch.W;
+    const H = batch.H;
+    const bx = Math.max(0, Math.floor(batch.minX) - 2);
+    const by = Math.max(0, Math.floor(batch.minY) - 2);
+    const bx2 = Math.min(W, Math.ceil(batch.maxX) + 2);
+    const by2 = Math.min(H, Math.ceil(batch.maxY) + 2);
+    const bw = bx2 - bx;
+    const bh = by2 - by;
+    batch.active = false;
+    batch.minX = Infinity; batch.minY = Infinity;
+    batch.maxX = -Infinity; batch.maxY = -Infinity;
+    if (bw <= 0 || bh <= 0) return;
+
+    ctx.save();
+    ctx.globalAlpha = 1.0;
+    ctx.globalCompositeOperation = batch.isAdd ? 'lighter' : 'source-over';
+    ctx.drawImage(glState.canvas, bx, by, bw, bh, bx, by, bw, bh);
+    ctx.restore();
+}
+
+function drawTexturedTrail2D(ctx, spine, spineCount, texMeta, multlr, totalLen, texW, texH) {
+    const texture = texMeta.texture;
+    const widthScale = texMeta.cleanImgKey.toLowerCase().includes('laser') ? 4.0 : 3.0;
+    const baseT = ctx.getTransform();
+
+    let cumLen = 0;
+    for (let i = 0; i < spineCount; i++) {
+        const spStart = spine[i];
+        const sStart = cumLen;
+        const ax = spStart.p1x, ay = spStart.p1y, ar = spStart.r1;
+        let bxPt = spStart.p2x, byPt = spStart.p2y, br = spStart.r2;
+        let chunkDist = spStart.dist;
+
+        // 直線かつ太さ変化が小さい区間は長さ上限なしで1枚に結合し、描画負荷と継ぎ目を激減させる
+        let isCurved = false;
+        while (i + 1 < spineCount) {
+            const nextSp = spine[i + 1];
+            const dot = spStart.nx * nextSp.nx + spStart.ny * nextSp.ny;
+            if (dot > 0.9985 && Math.abs(nextSp.r2 - ar) < 1.2) {
+                bxPt = nextSp.p2x;
+                byPt = nextSp.p2y;
+                br = nextSp.r2;
+                chunkDist += nextSp.dist;
+                i++;
+            } else {
+                if (dot <= 0.9985) isCurved = true;
+                break;
+            }
+        }
+
+        const sEnd = sStart + chunkDist;
+        cumLen = sEnd;
+
+        const cdx = bxPt - ax;
+        const cdy = byPt - ay;
+        const cDist = Math.hypot(cdx, cdy);
+        if (cDist < 0.1) continue;
+
+        const v1 = sStart / totalLen;
+        const v2 = sEnd / totalLen;
+        const sy1 = Math.max(0, Math.min(texH - 0.5, v1 * texH));
+        const sy2 = Math.max(sy1 + 0.5, Math.min(texH, v2 * texH));
+        const sh = sy2 - sy1;
+
+        const rMid = (ar + br) * 0.5;
+        const drawW = Math.max(0.5, rMid * widthScale * multlr);
+        const padTail = isCurved ? 0.5 : 0;
+        const segAngle = Math.atan2(cdy, cdx) - Math.PI / 2;
+        const cosA = Math.cos(segAngle);
+        const sinA = Math.sin(segAngle);
+        ctx.setTransform(
+            baseT.a * cosA + baseT.c * sinA,
+            baseT.b * cosA + baseT.d * sinA,
+            baseT.c * cosA - baseT.a * sinA,
+            baseT.d * cosA - baseT.b * sinA,
+            baseT.e + baseT.a * ax + baseT.c * ay,
+            baseT.f + baseT.b * ax + baseT.d * ay
+        );
+        ctx.drawImage(texture, 0, sy1, texW, sh, -drawW * 0.5, 0, drawW, cDist + padTail);
+    }
+
+    ctx.setTransform(baseT);
+    return true;
+}
+
+
+function drawTexturedTrail(ctx, spine, spineCount, texMeta, multlr, isAdd, alpha) {
+    const texture = texMeta.texture;
+    const texW = texture.naturalWidth || texture.width || 0;
+    const texH = texture.naturalHeight || texture.height || 0;
+    if (texW <= 0 || texH <= 0) return false;
+
+    let totalLen = 0;
+    for (let i = 0; i < spineCount; i++) {
+        totalLen += spine[i].dist;
+    }
+    if (totalLen < 0.5) return true;
+
+    const glState = getTrailWebGLRenderer();
+    if (!glState || glState.failedTextures.has(texture)) {
+        flushTrailWebGLBatch(ctx);
+        return drawTexturedTrail2D(ctx, spine, spineCount, texMeta, multlr, totalLen, texW, texH);
+    }
+
+    const gl = glState.gl;
+    const glCanvas = glState.canvas;
+    const W = (typeof PLAY_WIDTH !== 'undefined' && PLAY_WIDTH > 0) ? PLAY_WIDTH : (ctx.canvas ? ctx.canvas.width : 768);
+    const H = (ctx.canvas && ctx.canvas.height > 0) ? ctx.canvas.height : 896;
+    if (glCanvas.width !== W || glCanvas.height !== H) {
+        flushTrailWebGLBatch(ctx);
+        glCanvas.width = W;
+        glCanvas.height = H;
+        gl.viewport(0, 0, W, H);
+    }
+
+    let glTex = glState.textures.get(texture);
+    if (!glTex) {
+        try {
+            glTex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, glTex);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texture);
+            glState.textures.set(texture, glTex);
+        } catch (e) {
+            glState.failedTextures.add(texture);
+            flushTrailWebGLBatch(ctx);
+            return drawTexturedTrail2D(ctx, spine, spineCount, texMeta, multlr, totalLen, texW, texH);
+        }
+    } else {
+        gl.bindTexture(gl.TEXTURE_2D, glTex);
+    }
+
+    const isLaserTex = texMeta.cleanImgKey.toLowerCase().includes('laser');
+    const uMin = isLaserTex ? 0.235 : 0.0;
+    const uMax = isLaserTex ? 0.765 : 1.0;
+    const halfScale = (isLaserTex ? 1.1 : 1.5) * multlr;
+
+    // 曲線区間はベジェ補間で滑らかに細分化し、ポリゴン感（ギザギザ）を除去
+    const pts = glState.smoothPts;
+    let ptCount = 0;
+    function pushPt(x, y, r, v, isBreak) {
+        let p = pts[ptCount];
+        if (!p) {
+            p = { x: 0, y: 0, r: 0, v: 0, brk: false };
+            pts[ptCount] = p;
+        }
+        p.x = x; p.y = y; p.r = r; p.v = v; p.brk = !!isBreak;
+        ptCount++;
+    }
+
+    const sp0 = spine[0];
+    pushPt(sp0.p1x, sp0.p1y, sp0.r1, 0, false);
+
+    let cumLen = 0;
+    for (let i = 1; i < spineCount; i++) {
+        const prev = spine[i - 1];
+        const curr = spine[i];
+        cumLen += prev.dist;
+        const v = cumLen / totalLen;
+
+        if (Math.hypot(prev.p2x - curr.p1x, prev.p2y - curr.p1y) > 0.5) {
+            pushPt(prev.p2x, prev.p2y, prev.r2, v, false);
+            pushPt(curr.p1x, curr.p1y, curr.r1, v, true);
+            continue;
+        }
+
+        const dot = prev.nx * curr.nx + prev.ny * curr.ny;
+        const rMid = (prev.r2 + curr.r1) * 0.5;
+        if (dot > 0.35 && dot < 0.996) {
+            // 滑らかなカーブ：前後の中点を2次ベジェ補間してエッジを滑らかにする
+            const m0x = (prev.p1x + prev.p2x) * 0.5;
+            const m0y = (prev.p1y + prev.p2y) * 0.5;
+            const m1x = (curr.p1x + curr.p2x) * 0.5;
+            const m1y = (curr.p1y + curr.p2y) * 0.5;
+            const r0 = (prev.r1 + rMid) * 0.5;
+            const r1 = (rMid + curr.r2) * 0.5;
+            const v0 = Math.max(0, (cumLen - prev.dist * 0.5) / totalLen);
+            const v1 = Math.min(1, (cumLen + curr.dist * 0.5) / totalLen);
+            const sub = dot < 0.88 ? 4 : 2;
+            for (let s = 1; s <= sub; s++) {
+                const t = s / (sub + 1);
+                const omt = 1 - t;
+                const bx = omt * omt * m0x + 2 * omt * t * curr.p1x + t * t * m1x;
+                const by = omt * omt * m0y + 2 * omt * t * curr.p1y + t * t * m1y;
+                const br = omt * omt * r0 + 2 * omt * t * rMid + t * t * r1;
+                const bv = omt * omt * v0 + 2 * omt * t * v + t * t * v1;
+                pushPt(bx, by, br, bv, false);
+            }
+        } else {
+            pushPt(curr.p1x, curr.p1y, rMid, v, false);
+        }
+    }
+
+    const spLast = spine[spineCount - 1];
+    pushPt(spLast.p2x, spLast.p2y, spLast.r2, 1, false);
+    if (ptCount < 2) return true;
+
+    // TRIANGLE_STRIP 頂点 (x, y, u, v) × 4 floats を構築
+    const maxVerts = ptCount * 10;
+    if (glState.verts.length < maxVerts * 4) {
+        glState.verts = new Float32Array(maxVerts * 4 * 2);
+    }
+    const verts = glState.verts;
+    let vCount = 0;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+
+    function pushPair(px, py, nx, ny, hw, v) {
+        const lx = px + nx * hw;
+        const ly = py + ny * hw;
+        const rx = px - nx * hw;
+        const ry = py - ny * hw;
+        const idx = vCount * 4;
+        verts[idx] = lx;     verts[idx + 1] = ly; verts[idx + 2] = uMin; verts[idx + 3] = v;
+        verts[idx + 4] = rx; verts[idx + 5] = ry; verts[idx + 6] = uMax; verts[idx + 7] = v;
+        vCount += 2;
+        if (lx < minX) minX = lx; if (lx > maxX) maxX = lx;
+        if (rx < minX) minX = rx; if (rx > maxX) maxX = rx;
+        if (ly < minY) minY = ly; if (ly > maxY) maxY = ly;
+        if (ry < minY) minY = ry; if (ry > maxY) maxY = ry;
+    }
+
+    function segNormal(a, b) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 1e-4) return null;
+        return { nx: -dy / d, ny: dx / d };
+    }
+
+    let firstN = segNormal(pts[0], pts[1]) || { nx: sp0.nx, ny: sp0.ny };
+    pushPair(pts[0].x, pts[0].y, firstN.nx, firstN.ny, pts[0].r * halfScale, pts[0].v);
+
+    for (let i = 1; i < ptCount - 1; i++) {
+        const pPrev = pts[i - 1];
+        const pCurr = pts[i];
+        const pNext = pts[i + 1];
+
+        if (pCurr.brk) {
+            const nIn = segNormal(pts[Math.max(0, i - 2)], pPrev) || firstN;
+            const nOut = segNormal(pCurr, pNext) || nIn;
+            pushPair(pPrev.x, pPrev.y, nIn.nx, nIn.ny, pPrev.r * halfScale, pPrev.v);
+            pushPair(pPrev.x, pPrev.y, nIn.nx, nIn.ny, 0, pPrev.v);
+            pushPair(pCurr.x, pCurr.y, nOut.nx, nOut.ny, 0, pCurr.v);
+            pushPair(pCurr.x, pCurr.y, nOut.nx, nOut.ny, pCurr.r * halfScale, pCurr.v);
+            continue;
+        }
+
+        const nIn = segNormal(pPrev, pCurr);
+        const nOut = segNormal(pCurr, pNext);
+        if (!nIn || !nOut) continue;
+
+        const dot = nIn.nx * nOut.nx + nIn.ny * nOut.ny;
+        const hw = pCurr.r * halfScale;
+        if (dot > 0.35) {
+            const mx = nIn.nx + nOut.nx;
+            const my = nIn.ny + nOut.ny;
+            const mLen = Math.hypot(mx, my) || 1;
+            const nx = mx / mLen;
+            const ny = my / mLen;
+            const miter = Math.min(1.4, 1.0 / Math.max(0.7, nIn.nx * nx + nIn.ny * ny));
+            pushPair(pCurr.x, pCurr.y, nx, ny, hw * miter, pCurr.v);
+        } else {
+            // 急角度の折り返しは丸みファンで繋ぐ（ステンシルで自己重なりを防止）
+            let angIn = Math.atan2(nIn.ny, nIn.nx);
+            let angOut = Math.atan2(nOut.ny, nOut.nx);
+            let diff = angOut - angIn;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            const steps = 6;
+            for (let s = 0; s <= steps; s++) {
+                const a = angIn + diff * (s / steps);
+                pushPair(pCurr.x, pCurr.y, Math.cos(a), Math.sin(a), hw, pCurr.v);
+            }
+        }
+    }
+
+    const lastN = segNormal(pts[ptCount - 2], pts[ptCount - 1]) || { nx: spLast.nx, ny: spLast.ny };
+    pushPair(pts[ptCount - 1].x, pts[ptCount - 1].y, lastN.nx, lastN.ny, pts[ptCount - 1].r * halfScale, pts[ptCount - 1].v);
+
+    if (vCount < 4 || maxX < 0 || maxY < 0 || minX > W || minY > H) return true;
+
+    const batch = glState.batch;
+    const wantAdd = !!isAdd;
+    if (batch.active && batch.isAdd !== wantAdd) {
+        flushTrailWebGLBatch(ctx);
+    }
+    if (!batch.active) {
+        gl.stencilMask(0xFF);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+        gl.blendFunc(gl.ONE, wantAdd ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        batch.active = true;
+        batch.isAdd = wantAdd;
+        batch.stencilId = 0;
+        batch.W = W;
+        batch.H = H;
+        batch.minX = minX; batch.minY = minY;
+        batch.maxX = maxX; batch.maxY = maxY;
+    } else {
+        if (minX < batch.minX) batch.minX = minX;
+        if (minY < batch.minY) batch.minY = minY;
+        if (maxX > batch.maxX) batch.maxX = maxX;
+        if (maxY > batch.maxY) batch.maxY = maxY;
+    }
+
+    batch.stencilId++;
+    if (batch.stencilId > 254) {
+        gl.stencilMask(0xFF);
+        gl.clear(gl.STENCIL_BUFFER_BIT);
+        batch.stencilId = 1;
+    }
+    gl.stencilFunc(gl.NOTEQUAL, batch.stencilId, 0xFF);
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
+
+    const drawAlpha = (alpha !== undefined && !isNaN(alpha)) ? Math.max(0, Math.min(1, alpha)) : 1.0;
+    gl.uniform2f(glState.uRes, W, H);
+    gl.uniform1f(glState.uAlpha, drawAlpha);
+    gl.bufferData(gl.ARRAY_BUFFER, verts.subarray(0, vCount * 4), gl.STREAM_DRAW);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, vCount);
+    return true;
+}
+
+function computeTrailHitNodes(b) {
+    const history = b.trailHistory || [];
+    const n = history.length;
+    if (n === 0) return { count: 0, nodes: null, isLaserTex: false, hitR: 0, grazeR: 0 };
+
+    if (!window._trailHitNodes) window._trailHitNodes = [];
+    const nodes = window._trailHitNodes;
+
+    const vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+    const baseR = b.radius || 8;
+    const gT = (b.growTime !== undefined) ? Number(b.growTime) : 0.2;
+    const kT = (b.keepTime !== undefined) ? Number(b.keepTime) : 0.3;
+    const sT = (b.shrinkTime !== undefined) ? Number(b.shrinkTime) : 0.5;
+
+    let multlr = (b.multlr !== undefined) ? b.multlr : ((b.aslr !== undefined) ? b.aslr : (vars ? (vars.multlr !== undefined ? Number(vars.multlr) : (vars.aslr !== undefined ? Number(vars.aslr) : 1)) : 1));
+    if (isNaN(multlr) || multlr < 0) multlr = 1;
+    let hitmultlr = (b.hitmultlr !== undefined && b.hitmultlr !== null && !isNaN(Number(b.hitmultlr))) ? Number(b.hitmultlr) :
+                    (vars && vars.hitmultlr !== undefined && vars.hitmultlr !== null && vars.hitmultlr !== '' && !isNaN(Number(vars.hitmultlr)) ? Number(vars.hitmultlr) : multlr);
+    if (isNaN(hitmultlr) || hitmultlr < 0) hitmultlr = multlr;
+
+    const texMeta = resolveBulletTextureMeta(b, vars);
+    const isLaserTex = !!(texMeta && texMeta.cleanImgKey.toLowerCase().includes('laser'));
+
+    const rawHit = (b.hitRadius !== undefined && b.hitRadius !== '' && b.hitRadius !== null) ? Number(b.hitRadius) : NaN;
+    const hitBase = !isNaN(rawHit) ? rawHit : (baseR * (isLaserTex ? 0.48 : 0.60));
+    const hitR = isLaserTex ? (hitBase * hitmultlr) : hitBase;
+    const grazeR = isLaserTex ? (baseR * Math.max(1, multlr)) : baseR;
+
+    for (let k = 0; k < n; k++) {
+        const age = history[k].age;
+        let env = 0;
+        if (gT > 0 && age < gT) {
+            env = Math.sin((age / gT) * Math.PI / 2);
+        } else if (age < gT + kT) {
+            env = 1;
+        } else if (sT > 0 && age < gT + kT + sT) {
+            env = Math.cos(((age - (gT + kT)) / sT) * Math.PI / 2);
+        }
+        let nd = nodes[k];
+        if (!nd) {
+            nd = { env: 0, s: 0, rHit: 0, rGraze: 0 };
+            nodes[k] = nd;
+        }
+        nd.env = env;
+        nd.s = 0;
+        nd.rHit = hitR * env;
+        nd.rGraze = grazeR * env;
+    }
+
+    if (isLaserTex && n > 1) {
+        let totalLen = 0;
+        for (let k = 0; k < n - 1; k++) {
+            const e1 = nodes[k].env;
+            const e2 = nodes[k + 1].env;
+            if (baseR * e1 <= 0.05 && baseR * e2 <= 0.05) {
+                nodes[k + 1].s = totalLen;
+                continue;
+            }
+            const dist = Math.hypot(history[k + 1].x - history[k].x, history[k + 1].y - history[k].y);
+            if (dist >= 0.01) totalLen += dist;
+            nodes[k + 1].s = totalLen;
+        }
+        if (totalLen < 0.5) {
+            for (let k = 0; k < n; k++) {
+                nodes[k].rHit = 0;
+                nodes[k].rGraze = 0;
+            }
+        } else {
+            for (let k = 0; k < n; k++) {
+                const v = nodes[k].s / totalLen;
+                let lenFactor = 1.0;
+                if (v <= 0.14 || v >= 0.85) {
+                    lenFactor = 0;
+                } else if (v < 0.28) {
+                    lenFactor = Math.sin(((v - 0.14) / 0.14) * (Math.PI / 2));
+                } else if (v > 0.72) {
+                    lenFactor = Math.cos(((v - 0.72) / 0.13) * (Math.PI / 2));
+                }
+                const gFactor = (v <= 0.08 || v >= 0.92) ? 0 : 1.0;
+                nodes[k].rHit *= lenFactor;
+                nodes[k].rGraze *= gFactor;
+            }
+        }
+    }
+
+    return { count: n, nodes, isLaserTex, hitR, grazeR };
+}
 
 function drawPlayerShotAsBulletImage(ctx, b, shotKey, drawRadius, multf, multlr, vars) {
     let angle;
@@ -2991,38 +3840,66 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         }
                     }
                 }
-            } else if (b.isWarningLaser && b.bulletState) {
-                const vars = b.bulletState.variables || {};
-                let rad = (Number(vars.angle) || 0) * Math.PI / 180;
-                if (b.bulletState.isPlayerSide) rad = -rad;
-                const x1 = b.x, y1 = b.y;
-                const x2 = x1 + Math.cos(rad) * 1200;
-                const y2 = y1 + Math.sin(rad) * 1200;
-                const C = x2 - x1, D = y2 - y1;
-                const lenSq = C * C + D * D || 1;
-                const lHalfW = (typeof getLaserWidth === 'function' ? getLaserWidth(b) : 12) * 0.5;
-                const totalR = lHalfW + safePlayerR + 4;
+            } else if (b.isWarningLaser && (b.isStretchedLaser || b.bulletState)) {
+                const vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : {};
+                let rad = b.isStretchedLaser ? getStretchedLaserAngleRad(b) : ((Number(vars.angle) || 0) * Math.PI / 180);
+                if (!b.isStretchedLaser && b.bulletState && b.bulletState.isPlayerSide) rad = -rad;
+                const laserLen = b.isStretchedLaser ? getStretchedLaserHitLength(b) : 1200;
+                if (laserLen > 0) {
+                    const dirX = Math.cos(rad), dirY = Math.sin(rad);
+                    const startShift = b.isStretchedLaser ? (getStretchedLaserOffset(b) + getStretchedLaserHitOffset(b)) : 0;
+                    const x1 = b.x + dirX * startShift, y1 = b.y + dirY * startShift;
+                    const x2 = x1 + dirX * laserLen;
+                    const y2 = y1 + dirY * laserLen;
+                    const C = x2 - x1, D = y2 - y1;
+                    const lenSq = C * C + D * D || 1;
+                    const lHalfW = (typeof getLaserWidth === 'function' ? getLaserWidth(b) : 12) * (b.isStretchedLaser ? 0.35 : 0.5);
+                    const totalR = lHalfW + safePlayerR + 4;
 
-                const warnT = parseFloat(vars.warningTime) || 1.0;
-                const laserStart = vars.laserStartTime || 0;
-                const remWarn = warnT - Math.max(0, (vars.timer || 0) - laserStart);
+                    const warnT = parseFloat(vars.warningTime !== undefined ? vars.warningTime : b.warningTime) || 1.0;
+                    const remWarn = b.isStretchedLaser
+                        ? (warnT - Math.max(0, b.laserElapsed || 0))
+                        : (warnT - Math.max(0, (vars.timer || 0) - (vars.laserStartTime || 0)));
 
-                const A = pStepX - x1, B = pStepY - y1;
-                const param = Math.max(0, Math.min(1, (A * C + B * D) / lenSq));
-                const dist = Math.hypot(pStepX - (x1 + param * C), pStepY - (y1 + param * D));
-                const rawCl = dist - totalR;
-                if (remWarn < 0.30) {
-                    clA = rawCl; tA = Math.max(0.01, remWarn * 0.2);
-                    clBHold = rawCl; clBCont = rawCl;
-                } else {
-                    clA = Math.max(8, rawCl);
-                    clBHold = clA; clBCont = clA;
+                    const A = pStepX - x1, B = pStepY - y1;
+                    const param = Math.max(0, Math.min(1, (A * C + B * D) / lenSq));
+                    const dist = Math.hypot(pStepX - (x1 + param * C), pStepY - (y1 + param * D));
+                    const rawCl = dist - totalR;
+                    if (remWarn < 0.30) {
+                        clA = rawCl; tA = Math.max(0.01, remWarn * 0.2);
+                        clBHold = rawCl; clBCont = rawCl;
+                    } else {
+                        clA = Math.max(8, rawCl);
+                        clBHold = clA; clBCont = clA;
+                    }
                 }
             } else if (b.isLaser) {
-                const lHalfW = (typeof getLaserWidth === 'function' ? getLaserWidth(b) : 12) * 0.5;
+                const lHalfW = b.isStretchedLaser ? getBulletHitRadius(b) : ((typeof getLaserWidth === 'function' ? getLaserWidth(b) : 12) * 0.5);
                 const totalR = lHalfW + safePlayerR;
 
-                if (b.isCustomBeam && b.bulletState) {
+                if (b.isStretchedLaser) {
+                    const slHit = (lHalfW > 0) ? getStretchedLaserEllipseHitData(b, lHalfW) : null;
+                    if (slHit) {
+                        const x1Base = slHit.centerX - slHit.dirX * slHit.ry;
+                        const y1Base = slHit.centerY - slHit.dirY * slHit.ry;
+                        const C = slHit.dirX * (slHit.ry * 2);
+                        const D = slHit.dirY * (slHit.ry * 2);
+                        const lenSq = C * C + D * D || 1;
+                        const effTotalR = slHit.rx + safePlayerR;
+                        for (let s = 0; s < 4; s++) {
+                            const t = LINE_SAMPLES[s];
+                            const px = player.x + effVpx * t;
+                            const py = player.y + effVpy * t;
+                            const x1 = x1Base + bVx * t;
+                            const y1 = y1Base + bVy * t;
+                            const param = Math.max(0, Math.min(1, ((px - x1) * C + (py - y1) * D) / lenSq));
+                            const dist = Math.hypot(px - (x1 + param * C), py - (y1 + param * D));
+                            const cl = dist - effTotalR;
+                            if (cl < clA) { clA = cl; tA = t; }
+                        }
+                        clBHold = clA; clBCont = clA;
+                    }
+                } else if (b.isCustomBeam && b.bulletState) {
                     const vars = b.bulletState.variables || {};
                     let rad = (Number(vars.angle) || 0) * Math.PI / 180;
                     if (b.bulletState.isPlayerSide) rad = -rad;
@@ -3070,9 +3947,9 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     }
                 }
             } else if (b.isTrail) {
-                const hitR = b.hitRadius !== undefined ? Number(b.hitRadius) : ((b.radius || 8) * 0.60);
-                const totalR = hitR + safePlayerR;
-                if (!b.isHeadDead) {
+                const trailInfo = computeTrailHitNodes(b);
+                if (!b.isHeadDead && !trailInfo.isLaserTex) {
+                    const totalR = trailInfo.hitR + safePlayerR;
                     const R0x = player.x - b.x, R0y = player.y - b.y;
                     const VrelX = effVpx - bVx, VrelY = effVpy - bVy;
                     const vRelSq = VrelX * VrelX + VrelY * VrelY;
@@ -3081,14 +3958,21 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     tA = tClose;
                 }
                 const history = b.trailHistory || [];
+                const tNodes = trailInfo.nodes;
                 const step = history.length > 20 ? 2 : 1;
                 for (let k = 0; k < history.length - 1; k += step) {
+                    const kNext = Math.min(history.length - 1, k + step);
+                    const r1Hit = tNodes[k].rHit;
+                    const r2Hit = tNodes[kNext].rHit;
+                    if (r1Hit <= 0.1 && r2Hit <= 0.1) continue;
                     const p1 = history[k];
-                    const p2 = history[Math.min(history.length - 1, k + step)];
+                    const p2 = history[kNext];
                     const C = p2.x - p1.x, D = p2.y - p1.y;
                     const lenSq = C * C + D * D;
                     const param = lenSq > 0 ? Math.max(0, Math.min(1, ((pStepX - p1.x) * C + (pStepY - p1.y) * D) / lenSq)) : 0;
-                    const d = Math.hypot(pStepX - (p1.x + param * C), pStepY - (p1.y + param * D)) - totalR;
+                    const rClosest = r1Hit + param * (r2Hit - r1Hit);
+                    if (rClosest <= 0.1) continue;
+                    const d = Math.hypot(pStepX - (p1.x + param * C), pStepY - (p1.y + param * D)) - (rClosest + safePlayerR);
                     if (d < clA) { clA = d; tA = stepDt; }
                 }
             } else if (b.bulletImage === 'sword') {
@@ -4008,11 +4892,33 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                             bullets.splice(i, 1); _perfPhx += performance.now() - _phxStart; continue;
                         }
                     }
+                    if (b.isStretchedLaser) {
+                        updateStretchedLaserState(b, dt);
+                    }
                     if (isBulletExpired(b)) {
                         if (useFastRemove) { b._dead = true; _perfPhx += performance.now() - _phxStart; continue; }
                         bullets.splice(i, 1); _perfPhx += performance.now() - _phxStart; continue;
                     }
                     if (!b.isHeadDead) {
+                        const _bVars = b.bulletState && b.bulletState.variables;
+                        const _rawAcc = (_bVars && _bVars.accel !== undefined) ? _bVars.accel : ((_bVars && _bVars.acceleration !== undefined) ? _bVars.acceleration : (b.accel !== undefined ? b.accel : b.acceleration));
+                        const _acc = (_rawAcc !== undefined && _rawAcc !== '' && _rawAcc !== null) ? Number(_rawAcc) : 0;
+                        if (_acc !== 0 && !isNaN(_acc)) {
+                            const _fStep = (Math.abs(dt * 60 - 1) < 1e-6) ? 1 : (dt * 60);
+                            if (_bVars) {
+                                _bVars.speed = (Number(_bVars.speed) || 0) + _acc * _fStep;
+                                let _aRad = (Number(_bVars.angle) || 0) * Math.PI / 180;
+                                if (b.bulletState.isPlayerSide) _aRad = -_aRad;
+                                b.vx = Math.cos(_aRad) * _bVars.speed;
+                                b.vy = Math.sin(_aRad) * _bVars.speed;
+                            } else {
+                                const _curSpd = Math.hypot(b.vx, b.vy);
+                                const _aRad = Math.atan2(b.vy, b.vx);
+                                const _newSpd = _curSpd + _acc * _fStep;
+                                b.vx = Math.cos(_aRad) * _newSpd;
+                                b.vy = Math.sin(_aRad) * _newSpd;
+                            }
+                        }
                         b.x += b.vx * dt; b.y += b.vy * dt;
                     }
 
@@ -4067,6 +4973,11 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     if (b.isBombPiece) {
                         let maxY = canvas.height + 60;
                         if (b.y > maxY || b.y < -30 || b.x < -30 || b.x > PLAY_WIDTH + 30) {
+                            shouldDespawn = true;
+                        }
+                    } else if (b.isStretchedLaser) {
+                        // 引き延ばしレーザーは画面外から撃つこともあるため、寿命(laserElapsed)で消滅させる（極端な遠方のみガード）
+                        if (b.x < -1500 || b.x > PLAY_WIDTH + 1500 || b.y < -1500 || b.y > _canvasH + 1500) {
                             shouldDespawn = true;
                         }
                     } else if (b.isCustom) {
@@ -4156,24 +5067,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         let distSq;
                         if (b.isTrail) {
                             let history = b.trailHistory || [];
-                            let hitR = b.hitRadius !== undefined ? Number(b.hitRadius) : ((b.radius || 8) * 0.60);
-                            let grazeR = b.radius || 8;
-                            let gT = (b.growTime !== undefined) ? Number(b.growTime) : 0.2;
-                            let kT = (b.keepTime !== undefined) ? Number(b.keepTime) : 0.3;
-                            let sT = (b.shrinkTime !== undefined) ? Number(b.shrinkTime) : 0.5;
-
-                            function getTNRadius(age, baseR) {
-                                if (gT > 0 && age < gT) {
-                                    let t = age / gT;
-                                    return baseR * Math.sin(t * Math.PI / 2);
-                                } else if (age < gT + kT) {
-                                    return baseR;
-                                } else if (sT > 0 && age < gT + kT + sT) {
-                                    let t = (age - (gT + kT)) / sT;
-                                    return baseR * Math.cos(t * Math.PI / 2);
-                                }
-                                return 0;
-                            }
+                            const trailInfo = computeTrailHitNodes(b);
+                            const tNodes = trailInfo.nodes;
 
                             let isHit = false;
                             let isGraze = false;
@@ -4182,10 +5077,10 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                                 let kNext = Math.min(history.length - 1, k + step);
                                 let p1 = history[k];
                                 let p2 = history[kNext];
-                                let r1Hit = getTNRadius(p1.age, hitR);
-                                let r2Hit = getTNRadius(p2.age, hitR);
-                                let r1Graze = getTNRadius(p1.age, grazeR);
-                                let r2Graze = getTNRadius(p2.age, grazeR);
+                                let r1Hit = tNodes[k].rHit;
+                                let r2Hit = tNodes[kNext].rHit;
+                                let r1Graze = tNodes[k].rGraze;
+                                let r2Graze = tNodes[kNext].rGraze;
                                 if (r1Graze <= 0.1 && r2Graze <= 0.1) continue;
 
                                 let A = player.x - p1.x;
@@ -4208,47 +5103,58 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                             }
                             distSq = isHit ? 0 : (isGraze ? (_pHitR + bHitR) ** 2 + 1 : Infinity);
                         } else if (b.isLaser) {
-                            let x1 = b.x;
-                            let y1 = b.y;
-                            let x2, y2;
-                            if (b.isCustomBeam && b.bulletState) {
-                                let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
-                                if (b.bulletState.isPlayerSide) {
-                                    rad = -rad;
+                            if (b.isStretchedLaser) {
+                                const slData = (bHitR > 0) ? getStretchedLaserEllipseHitData(b, bHitR) : null;
+                                if (!slData) {
+                                    distSq = Infinity;
+                                } else {
+                                    const isHit = isPointInAspectEllipse(player.x, player.y, _pHitR, slData);
+                                    const isGraze = !b.grazed && isPointInAspectEllipse(player.x, player.y, _pGrazeR, slData);
+                                    distSq = isHit ? 0 : (isGraze ? (_pHitR + bHitR) ** 2 + 1 : Infinity);
                                 }
-                                x2 = b.x + Math.cos(rad) * 1200;
-                                y2 = b.y + Math.sin(rad) * 1200;
                             } else {
-                                let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-                                let dx = b.vx / (speed || 1);
-                                let dy = b.vy / (speed || 1);
-                                let len = 80;
-                                x2 = b.x - dx * len;
-                                y2 = b.y - dy * len;
+                                let x1 = b.x;
+                                let y1 = b.y;
+                                let x2, y2;
+                                if (b.isCustomBeam && b.bulletState) {
+                                    let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
+                                    if (b.bulletState.isPlayerSide) {
+                                        rad = -rad;
+                                    }
+                                    x2 = b.x + Math.cos(rad) * 1200;
+                                    y2 = b.y + Math.sin(rad) * 1200;
+                                } else {
+                                    let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+                                    let dx = b.vx / (speed || 1);
+                                    let dy = b.vy / (speed || 1);
+                                    let len = 80;
+                                    x2 = b.x - dx * len;
+                                    y2 = b.y - dy * len;
+                                }
+                                
+                                let A = player.x - x1;
+                                let B = player.y - y1;
+                                let C = x2 - x1;
+                                let D = y2 - y1;
+                                
+                                let dot = A * C + B * D;
+                                let lenSq = C * C + D * D;
+                                let param = -1;
+                                if (lenSq !== 0) param = dot / lenSq;
+                                
+                                let xx, yy;
+                                if (param < 0) {
+                                    xx = x1;
+                                    yy = y1;
+                                } else if (param > 1) {
+                                    xx = x2;
+                                    yy = y2;
+                                } else {
+                                    xx = x1 + param * C;
+                                    yy = y1 + param * D;
+                                }
+                                distSq = (player.x - xx) ** 2 + (player.y - yy) ** 2;
                             }
-                            
-                            let A = player.x - x1;
-                            let B = player.y - y1;
-                            let C = x2 - x1;
-                            let D = y2 - y1;
-                            
-                            let dot = A * C + B * D;
-                            let lenSq = C * C + D * D;
-                            let param = -1;
-                            if (lenSq !== 0) param = dot / lenSq;
-                            
-                            let xx, yy;
-                            if (param < 0) {
-                                xx = x1;
-                                yy = y1;
-                            } else if (param > 1) {
-                                xx = x2;
-                                yy = y2;
-                            } else {
-                                xx = x1 + param * C;
-                                yy = y1 + param * D;
-                            }
-                            distSq = (player.x - xx) ** 2 + (player.y - yy) ** 2;
                         } else if (b.bulletImage === 'sword') {
                             // 剣弾の5点マルチサークル判定（プレイヤー）
                             let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
@@ -4409,23 +5315,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                             let distSq;
                             if (b.isTrail && !b.isSnakeShot) {
                                 let history = b.trailHistory || [];
-                                let baseR = b.hitRadius !== undefined ? Number(b.hitRadius) : ((b.radius || 8) * 0.60);
-                                let gT = (b.growTime !== undefined) ? Number(b.growTime) : 0.2;
-                                let kT = (b.keepTime !== undefined) ? Number(b.keepTime) : 0.3;
-                                let sT = (b.shrinkTime !== undefined) ? Number(b.shrinkTime) : 0.5;
-
-                                const getTNRadiusCPU = (age) => {
-                                    if (gT > 0 && age < gT) {
-                                        let t = age / gT;
-                                        return baseR * Math.sin(t * Math.PI / 2);
-                                    } else if (age < gT + kT) {
-                                        return baseR;
-                                    } else if (sT > 0 && age < gT + kT + sT) {
-                                        let t = (age - (gT + kT)) / sT;
-                                        return baseR * Math.cos(t * Math.PI / 2);
-                                    }
-                                    return 0;
-                                };
+                                const trailInfo = computeTrailHitNodes(b);
+                                const tNodes = trailInfo.nodes;
 
                                 let isHit = false;
                                 let step = history.length > 20 ? 2 : 1;
@@ -4433,8 +5324,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                                     let kNext = Math.min(history.length - 1, k + step);
                                     let p1 = history[k];
                                     let p2 = history[kNext];
-                                    let r1 = getTNRadiusCPU(p1.age);
-                                    let r2 = getTNRadiusCPU(p2.age);
+                                    let r1 = tNodes[k].rHit;
+                                    let r2 = tNodes[kNext].rHit;
                                     if (r1 <= 0.1 && r2 <= 0.1) continue;
                                     let A = _tb.x - p1.x;
                                     let B = _tb.y - p1.y;
@@ -4454,47 +5345,56 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                                 }
                                 distSq = isHit ? 0 : Infinity;
                             } else if (b.isLaser) {
-                                let x1 = b.x;
-                                let y1 = b.y;
-                                let x2, y2;
-                                if (b.isCustomBeam && b.bulletState) {
-                                    let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
-                                    if (b.bulletState.isPlayerSide) {
-                                        rad = -rad;
+                                if (b.isStretchedLaser) {
+                                    const slData = (bHitR > 0) ? getStretchedLaserEllipseHitData(b, bHitR) : null;
+                                    if (!slData) {
+                                        distSq = Infinity;
+                                    } else {
+                                        distSq = isPointInAspectEllipse(_tb.x, _tb.y, _tbHitR, slData) ? 0 : Infinity;
                                     }
-                                    x2 = b.x + Math.cos(rad) * 1200;
-                                    y2 = b.y + Math.sin(rad) * 1200;
                                 } else {
-                                    let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-                                    let dx = b.vx / (speed || 1);
-                                    let dy = b.vy / (speed || 1);
-                                    let len = 80;
-                                    x2 = b.x - dx * len;
-                                    y2 = b.y - dy * len;
+                                    let x1 = b.x;
+                                    let y1 = b.y;
+                                    let x2, y2;
+                                    if (b.isCustomBeam && b.bulletState) {
+                                        let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
+                                        if (b.bulletState.isPlayerSide) {
+                                            rad = -rad;
+                                        }
+                                        x2 = b.x + Math.cos(rad) * 1200;
+                                        y2 = b.y + Math.sin(rad) * 1200;
+                                    } else {
+                                        let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+                                        let dx = b.vx / (speed || 1);
+                                        let dy = b.vy / (speed || 1);
+                                        let len = 80;
+                                        x2 = b.x - dx * len;
+                                        y2 = b.y - dy * len;
+                                    }
+                                    
+                                    let A = _tb.x - x1;
+                                    let B = _tb.y - y1;
+                                    let C = x2 - x1;
+                                    let D = y2 - y1;
+                                    
+                                    let dot = A * C + B * D;
+                                    let lenSq = C * C + D * D;
+                                    let param = -1;
+                                    if (lenSq !== 0) param = dot / lenSq;
+                                    
+                                    let xx, yy;
+                                    if (param < 0) {
+                                        xx = x1;
+                                        yy = y1;
+                                    } else if (param > 1) {
+                                        xx = x2;
+                                        yy = y2;
+                                    } else {
+                                        xx = x1 + param * C;
+                                        yy = y1 + param * D;
+                                    }
+                                    distSq = (_tb.x - xx) ** 2 + (_tb.y - yy) ** 2;
                                 }
-                                
-                                let A = _tb.x - x1;
-                                let B = _tb.y - y1;
-                                let C = x2 - x1;
-                                let D = y2 - y1;
-                                
-                                let dot = A * C + B * D;
-                                let lenSq = C * C + D * D;
-                                let param = -1;
-                                if (lenSq !== 0) param = dot / lenSq;
-                                
-                                let xx, yy;
-                                if (param < 0) {
-                                    xx = x1;
-                                    yy = y1;
-                                } else if (param > 1) {
-                                    xx = x2;
-                                    yy = y2;
-                                } else {
-                                    xx = x1 + param * C;
-                                    yy = y1 + param * D;
-                                }
-                                distSq = (_tb.x - xx) ** 2 + (_tb.y - yy) ** 2;
                             } else if (b.bulletImage === 'sword') {
                                 // 剣弾 of 5点マルチサークル判定（CPU）
                                 let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
@@ -4643,6 +5543,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 if (window.miniExplosionShockwave) {
                     let sw = window.miniExplosionShockwave;
                     sw.r += sw.speed * dt;
+                    if (typeof sw.maxR === 'number' && sw.r > sw.maxR) sw.r = sw.maxR;
                     sw.life -= dt;
                     sw.angle = (sw.angle || 0) + 3.5 * dt; // 毎秒回転
                     
@@ -4793,14 +5694,17 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         window.playerMissCount++;
                         
                         if (window.isBossMode) {
+                            const isBossBattle = (typeof currentTestPlaySource !== 'undefined' && currentTestPlaySource === 'boss');
                             player.pendingDamage = 0;
                             window.playerInvincibleTimer = 4.0; // ボス戦は無敵時間4秒
-                            player.bombs = 2; // 被弾時に残ボム破棄＆新たに2個付与
-                            bullets = bullets.filter(b => {
-                                const isLaserOrBeam = b.isLaser || b.isBeam || b.isWarningLaser || b.isCustomBeam || b.isGungnir;
-                                return isLaserOrBeam || b.destroyResist;
-                            });
-                            magicCircles.length = 0;
+                            if (isBossBattle) {
+                                player.bombs = 2; // ボス戦のみ被弾時に残ボム破棄＆新たに2個付与
+                                bullets = bullets.filter(b => {
+                                    const isLaserOrBeam = b.isLaser || b.isBeam || b.isWarningLaser || b.isCustomBeam || b.isGungnir;
+                                    return isLaserOrBeam || b.destroyResist;
+                                });
+                                magicCircles.length = 0;
+                            }
                             
                             // 0.5秒間はその場に演出を出し、その後下からにょきっと復活
                             let hitX = player.x;
@@ -5370,6 +6274,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 if (b.x < -cullMargin || b.x > PLAY_WIDTH + cullMargin || b.y < -cullMargin || b.y > canvas.height + cullMargin) continue;
             }
             {
+            if (!b.isTrail) flushTrailWebGLBatch(ctx);
             /* ↑ 以降の描画コードは従来の forEach ブロックの中身と同一 */
             let prevAlpha = ctx.globalAlpha;
             let bulletBaseAlpha = (curTrans > 0) ? Math.max(0, 1.0 - curTrans / 100) : 1.0;
@@ -5412,6 +6317,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                     let history = b.trailHistory || [];
                     if (history.length > 1) {
                         let baseR = b.radius || 8;
+                        let multlr = (b.multlr !== undefined) ? b.multlr : ((b.aslr !== undefined) ? b.aslr : (_bVars ? (_bVars.multlr !== undefined ? Number(_bVars.multlr) : (_bVars.aslr !== undefined ? Number(_bVars.aslr) : 1)) : 1));
+                        if (isNaN(multlr) || multlr < 0) multlr = 1;
 
                         // 画面外カリング（全ノードが完全に画面外なら描画スキップ）
                         let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -5422,7 +6329,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                             if (hy < minY) minY = hy;
                             if (hy > maxY) maxY = hy;
                         }
-                        let margin = baseR + 20;
+                        let margin = baseR * Math.max(1, multlr) * 2 + 20;
                         if (maxX < -margin || minX > PLAY_WIDTH + margin || maxY < -margin || minY > canvas.height + margin) {
                             if (curTrans > 0) {
                                 ctx.globalAlpha = prevAlpha;
@@ -5475,74 +6382,80 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
                             let sp = spine[spineCount];
                             if (!sp) {
-                                sp = { p1x: 0, p1y: 0, r1: 0, p2x: 0, p2y: 0, r2: 0, nx: 0, ny: 0 };
+                                sp = { p1x: 0, p1y: 0, r1: 0, p2x: 0, p2y: 0, r2: 0, nx: 0, ny: 0, dist: 0 };
                                 spine[spineCount] = sp;
                             }
                             sp.p1x = p1.x; sp.p1y = p1.y; sp.r1 = r1;
                             sp.p2x = p2.x; sp.p2y = p2.y; sp.r2 = r2;
-                            sp.nx = nx; sp.ny = ny;
+                            sp.nx = nx; sp.ny = ny; sp.dist = dist;
                             spineCount++;
                         }
 
                         if (spineCount > 0) {
-                            function buildRibbonDirect(scale) {
-                                let sp0 = spine[0];
-                                ctx.moveTo(sp0.p1x + sp0.nx * (sp0.r1 * scale), sp0.p1y + sp0.ny * (sp0.r1 * scale));
-                                for (let i = 0; i < spineCount; i++) {
-                                    let sp = spine[i];
-                                    ctx.lineTo(sp.p2x + sp.nx * (sp.r2 * scale), sp.p2y + sp.ny * (sp.r2 * scale));
-                                }
-                                for (let i = spineCount - 1; i >= 0; i--) {
-                                    let sp = spine[i];
-                                    ctx.lineTo(sp.p2x - sp.nx * (sp.r2 * scale), sp.p2y - sp.ny * (sp.r2 * scale));
-                                }
-                                ctx.lineTo(sp0.p1x - sp0.nx * (sp0.r1 * scale), sp0.p1y - sp0.ny * (sp0.r1 * scale));
-                                ctx.closePath();
-                            }
+                            const trailTexMeta = resolveBulletTextureMeta(b, _bVars);
+                            const drewTexture = trailTexMeta ? drawTexturedTrail(ctx, spine, spineCount, trailTexMeta, multlr, isAdd, bulletBaseAlpha) : false;
 
-                            let mainColor = b.color || '#00ffff';
-
-                            // 1. 外側メインカラー
-                            ctx.fillStyle = mainColor;
-                            ctx.beginPath();
-                            buildRibbonDirect(1.0);
-                            ctx.fill();
-
-                            // 2. サイズ20以上の極太レーザーのみ多段階グラデーションを描画
-                            if (baseR >= 20) {
-                                function parseRGB(cStr) {
-                                    if (!cStr) return { r: 0, g: 255, b: 255 };
-                                    if (cStr.startsWith('#')) {
-                                        let hex = cStr.slice(1);
-                                        if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
-                                        let num = parseInt(hex, 16);
-                                        if (!isNaN(num)) return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+                            if (!drewTexture) {
+                                flushTrailWebGLBatch(ctx);
+                                function buildRibbonDirect(scale) {
+                                    let sp0 = spine[0];
+                                    ctx.moveTo(sp0.p1x + sp0.nx * (sp0.r1 * scale), sp0.p1y + sp0.ny * (sp0.r1 * scale));
+                                    for (let i = 0; i < spineCount; i++) {
+                                        let sp = spine[i];
+                                        ctx.lineTo(sp.p2x + sp.nx * (sp.r2 * scale), sp.p2y + sp.ny * (sp.r2 * scale));
                                     }
-                                    let m = cStr.match(/\d+/g);
-                                    if (m && m.length >= 3) return { r: Number(m[0]), g: Number(m[1]), b: Number(m[2]) };
-                                    return { r: 0, g: 255, b: 255 };
+                                    for (let i = spineCount - 1; i >= 0; i--) {
+                                        let sp = spine[i];
+                                        ctx.lineTo(sp.p2x - sp.nx * (sp.r2 * scale), sp.p2y - sp.ny * (sp.r2 * scale));
+                                    }
+                                    ctx.lineTo(sp0.p1x - sp0.nx * (sp0.r1 * scale), sp0.p1y - sp0.ny * (sp0.r1 * scale));
+                                    ctx.closePath();
                                 }
-                                let baseRGB = parseRGB(mainColor);
 
-                                let steps = 6;
-                                for (let s = steps; s >= 0; s--) {
-                                    let ratio = s / steps;
-                                    let scale = 0.50 + ratio * 0.30;
-                                    let r = Math.round(255 * (1 - ratio) + baseRGB.r * ratio);
-                                    let g = Math.round(255 * (1 - ratio) + baseRGB.g * ratio);
-                                    let bVal = Math.round(255 * (1 - ratio) + baseRGB.b * ratio);
-                                    ctx.fillStyle = `rgb(${r}, ${g}, ${bVal})`;
-                                    ctx.beginPath();
-                                    buildRibbonDirect(scale);
-                                    ctx.fill();
+                                let mainColor = b.color || '#00ffff';
+
+                                // 1. 外側メインカラー
+                                ctx.fillStyle = mainColor;
+                                ctx.beginPath();
+                                buildRibbonDirect(1.0);
+                                ctx.fill();
+
+                                // 2. サイズ20以上の極太レーザーのみ多段階グラデーションを描画
+                                if (baseR >= 20) {
+                                    function parseRGB(cStr) {
+                                        if (!cStr) return { r: 0, g: 255, b: 255 };
+                                        if (cStr.startsWith('#')) {
+                                            let hex = cStr.slice(1);
+                                            if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+                                            let num = parseInt(hex, 16);
+                                            if (!isNaN(num)) return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+                                        }
+                                        let m = cStr.match(/\d+/g);
+                                        if (m && m.length >= 3) return { r: Number(m[0]), g: Number(m[1]), b: Number(m[2]) };
+                                        return { r: 0, g: 255, b: 255 };
+                                    }
+                                    let baseRGB = parseRGB(mainColor);
+
+                                    let steps = 6;
+                                    for (let s = steps; s >= 0; s--) {
+                                        let ratio = s / steps;
+                                        let scale = 0.50 + ratio * 0.30;
+                                        let r = Math.round(255 * (1 - ratio) + baseRGB.r * ratio);
+                                        let g = Math.round(255 * (1 - ratio) + baseRGB.g * ratio);
+                                        let bVal = Math.round(255 * (1 - ratio) + baseRGB.b * ratio);
+                                        ctx.fillStyle = `rgb(${r}, ${g}, ${bVal})`;
+                                        ctx.beginPath();
+                                        buildRibbonDirect(scale);
+                                        ctx.fill();
+                                    }
                                 }
+
+                                // 3. 内側：純白コア
+                                ctx.fillStyle = '#ffffff';
+                                ctx.beginPath();
+                                buildRibbonDirect(0.50);
+                                ctx.fill();
                             }
-
-                            // 3. 内側：純白コア
-                            ctx.fillStyle = '#ffffff';
-                            ctx.beginPath();
-                            buildRibbonDirect(0.50);
-                            ctx.fill();
 
                             // 蛇型ショットの先端発光ヘッド
                             if (b.isSnakeShot && !b.isHeadDead) {
@@ -5614,6 +6527,51 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         }
                     }
                     ctx.restore();
+                } else if (b.isStretchedLaser && b.isWarningLaser) {
+                    // 引き延ばしレーザーの予告線描画（指定した予告線用弾画像を丸ごと細く引き延ばして描画）
+                    const vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+                    const rad = getStretchedLaserAngleRad(b);
+                    const len = getStretchedLaserLength(b);
+                    const warnW = getStretchedLaserWarningWidth(b);
+                    let rawWarnImg = (vars && vars.warningImage !== undefined) ? vars.warningImage :
+                                     ((vars && vars.warnImage !== undefined) ? vars.warnImage : b.warningImage);
+                    if (rawWarnImg === 'same') {
+                        rawWarnImg = (vars && (vars.bulletImage || vars.image)) || b.bulletImage || 'none';
+                    }
+                    const warnTexMeta = resolveTextureMetaByKey(rawWarnImg, b.color, false);
+                    const prog = b.laserWarningProgress || 0;
+                    const warnAlpha = 0.78 + 0.22 * prog;
+                    const showOrb = (b.originOrb !== false) && !(vars && (vars.originOrb === false || vars.originOrb === 'false'));
+                    const warnOrbScale = 2.0 + 0.8 * prog;
+                    const lOff = getStretchedLaserOffset(b);
+                    drawStretchedBulletSprite(ctx, b.x, b.y, rad, warnW, len, warnTexMeta, b.color || '#ffffff', true, warnAlpha, showOrb, warnOrbScale, lOff);
+                } else if (b.isStretchedLaser && b.isLaser) {
+                    // 引き延ばしレーザー本体描画（既存の弾画像を multf 方式で丸ごと引き延ばし＋根元玉）
+                    const vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+                    const rad = getStretchedLaserAngleRad(b);
+                    const len = getStretchedLaserLength(b);
+                    let multlr = (b.multlr !== undefined) ? Number(b.multlr) : ((b.aslr !== undefined) ? Number(b.aslr) : (vars ? (vars.multlr !== undefined ? Number(vars.multlr) : (vars.aslr !== undefined ? Number(vars.aslr) : 1)) : 1));
+                    if (!Number.isFinite(multlr) || multlr < 0) multlr = 1;
+                    const wf = (b.laserWidthFactor !== undefined) ? b.laserWidthFactor : 1;
+                    const drawW = getLaserWidth(b) * wf * multlr;
+                    const texMeta = resolveBulletTextureMeta(b, vars);
+                    const showOrb = (b.originOrb !== false) && !(vars && (vars.originOrb === false || vars.originOrb === 'false'));
+                    const lOff = getStretchedLaserOffset(b);
+
+                    // 展開フェーズ中も予告線を表示し続け、照射フェーズ移行時に消す
+                    if (b.isLaserGrowing) {
+                        const warnW = getStretchedLaserWarningWidth(b);
+                        let rawWarnImg = (vars && vars.warningImage !== undefined) ? vars.warningImage :
+                                         ((vars && vars.warnImage !== undefined) ? vars.warnImage : b.warningImage);
+                        if (rawWarnImg === 'same') {
+                            rawWarnImg = (vars && (vars.bulletImage || vars.image)) || b.bulletImage || 'none';
+                        }
+                        const warnTexMeta = resolveTextureMetaByKey(rawWarnImg, b.color, false);
+                        const showWarnOrb = showOrb && (drawW * 1.35 < warnW * 2.8);
+                        drawStretchedBulletSprite(ctx, b.x, b.y, rad, warnW, len, warnTexMeta, b.color || '#ffffff', true, 1.0, showWarnOrb, 2.8, lOff);
+                    }
+
+                    drawStretchedBulletSprite(ctx, b.x, b.y, rad, drawW, len, texMeta, b.color || '#ff3333', false, 1.0, showOrb, 1.35, lOff);
                 } else if (b.isWarningLaser && b.bulletState) {
                     // 予告線（ガイドライン）の描画 - 東方STG風
                     ctx.save();
@@ -5709,32 +6667,39 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         ctx.shadowBlur = 0;
                         ctx.globalAlpha = 1.0 * bulletBaseAlpha;
                     } else {
-                        // 通常の移動レーザーの描画
+                        // 通常の移動レーザーの描画（画像指定があれば弾画像を引き延ばし、未指定時は従来フォールバック）
                         let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
                         let dx = b.vx / (speed || 1);
                         let dy = b.vy / (speed || 1);
-                        let len = 80;
-                        let laserW = Math.max(0.1, getLaserWidth(b) * 0.5);
-                        
-                        // 外側：弾の色で描画
-                        ctx.shadowBlur = 12 * blurScale;
-                        ctx.shadowColor = b.color || '#00ffff';
-                        ctx.strokeStyle = b.color || '#00ffff';
-                        ctx.lineWidth = laserW;
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(b.x, b.y);
-                        ctx.lineTo(b.x - dx * len, b.y - dy * len);
-                        ctx.stroke();
-                        
-                        // 内側：細い白コア
-                        ctx.shadowBlur = 0;
-                        ctx.strokeStyle = '#ffffff';
-                        ctx.lineWidth = Math.max(0.1, laserW * 0.45);
-                        ctx.beginPath();
-                        ctx.moveTo(b.x, b.y);
-                        ctx.lineTo(b.x - dx * len, b.y - dy * len);
-                        ctx.stroke();
+                        let len = b.laserLength || 80;
+                        let vars = (b.bulletState && b.bulletState.variables) ? b.bulletState.variables : null;
+                        let texMeta = resolveBulletTextureMeta(b, vars);
+                        if (texMeta) {
+                            let rad = Math.atan2(dy, dx);
+                            let drawW = Math.max(2, getLaserWidth(b));
+                            drawStretchedBulletSprite(ctx, b.x - dx * len, b.y - dy * len, rad, drawW, len, texMeta, b.color || '#00ffff', false, 1.0);
+                        } else {
+                            let laserW = Math.max(0.1, getLaserWidth(b) * 0.5);
+                            // 外側：弾の色で描画
+                            ctx.shadowBlur = 12 * blurScale;
+                            ctx.shadowColor = b.color || '#00ffff';
+                            ctx.strokeStyle = b.color || '#00ffff';
+                            ctx.lineWidth = laserW;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(b.x, b.y);
+                            ctx.lineTo(b.x - dx * len, b.y - dy * len);
+                            ctx.stroke();
+                            
+                            // 内側：細い白コア
+                            ctx.shadowBlur = 0;
+                            ctx.strokeStyle = '#ffffff';
+                            ctx.lineWidth = Math.max(0.1, laserW * 0.45);
+                            ctx.beginPath();
+                            ctx.moveTo(b.x, b.y);
+                            ctx.lineTo(b.x - dx * len, b.y - dy * len);
+                            ctx.stroke();
+                        }
                     }
                     ctx.restore();
                 } else if (b.isGungnir) {
@@ -6178,67 +7143,9 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                                                ((vars && vars.animSpeed !== undefined) ? Number(vars.animSpeed) : (window.ONRYOU_ANIM_INTERVAL || 125));
                             texture = getOnryouAnimatedTexture(cleanImgKey, b.color, animInterval, b.animOffset);
                         } else {
-                            const baseImg = (window.bulletImages) ? (
-                                window.bulletImages[imgKey] ||
-                                window.bulletImages[cleanImgKey] ||
-                                window.bulletImages['pallets/' + cleanImgKey] ||
-                                window.bulletImages[cleanImgKey + '.png'] ||
-                                window.bulletImages['pallets/' + cleanImgKey + '.png'] ||
-                                null
-                            ) : null;
-
-                            if (isPalette) {
-                                // パレット弾: 色相変換を行わず、元画像そのままを描画（colorは内部パラメータとして保持）
-                                texture = baseImg;
-                            } else {
-                                // 通常画像弾: オフスクリーンCanvasキャッシュから着色済みテクスチャを取得
-                                if (!window.bulletTextureCache) window.bulletTextureCache = {};
-                            const cacheKey = `${cleanImgKey}_${b.color || '#ff3333'}`;
-                            texture = window.bulletTextureCache[cacheKey];
-                            
-                            if (!texture && baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
-                                const offscreen = document.createElement('canvas');
-                                const w = baseImg.naturalWidth;
-                                const h = baseImg.naturalHeight;
-                                offscreen.width = w;
-                                offscreen.height = h;
-                                const oCtx = offscreen.getContext('2d');
-                                
-                                // 色相計算
-                                let colorStr = b.color || '#ff3333';
-                                let [rInt, gInt, bInt] = parseColorToRgb(colorStr);
-                                let r = rInt / 255, g = gInt / 255, bVal = bInt / 255;
-                                
-                                let isMonochrome = (Math.abs(r - g) < 0.05 && Math.abs(g - bVal) < 0.05);
-                                if (isMonochrome) {
-                                    let brightness = (r + g + bVal) / 3;
-                                    if (brightness > 0.9) {
-                                        oCtx.filter = 'grayscale(1) brightness(2.0) contrast(1.5)';
-                                    } else if (brightness < 0.08) {
-                                        oCtx.filter = 'brightness(0)';
-                                    } else {
-                                        oCtx.filter = `grayscale(1) brightness(${brightness * 1.5}) contrast(1.2)`;
-                                    }
-                                } else {
-                                    let max = Math.max(r, g, bVal), min = Math.min(r, g, bVal);
-                                    let hue = 0;
-                                    if (max !== min) {
-                                        let d = max - min;
-                                        switch (max) {
-                                            case r: hue = (g - bVal) / d + (g < bVal ? 6 : 0); break;
-                                            case g: hue = (bVal - r) / d + 2; break;
-                                            case bVal: hue = (r - g) / d + 4; break;
-                                        }
-                                        hue = Math.round((hue / 6) * 360);
-                                    }
-                                    oCtx.filter = `hue-rotate(${hue}deg)`;
-                                }
-                                oCtx.drawImage(baseImg, 0, 0, w, h);
-                                window.bulletTextureCache[cacheKey] = offscreen;
-                                texture = offscreen;
-                            }
+                            const texMeta = resolveBulletTextureMeta(b, vars);
+                            texture = texMeta ? texMeta.texture : null;
                         }
-                    }
 
                         if (isOnryou) {
                             // 怨霊弾の描画（通常怨霊: 加算スプライト+白弾 / 光式怨霊: 白弾コアを最前面に乗せる）
@@ -6356,51 +7263,52 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
                 // デバッグ用当たり判定の描画（Dキー押下時）
                 if (window.debugShowHitboxes) {
+                    flushTrailWebGLBatch(ctx);
                     let bHitR = getBulletHitRadius(b);
                     ctx.save();
                     if (b.isLaser) {
-                        let x1 = b.x;
-                        let y1 = b.y;
-                        let x2, y2;
-                        if (b.isCustomBeam && b.bulletState) {
-                            let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
-                            if (b.bulletState.isPlayerSide) rad = -rad;
-                            x2 = b.x + Math.cos(rad) * 1200;
-                            y2 = b.y + Math.sin(rad) * 1200;
+                        if (b.isStretchedLaser) {
+                            const slData = (bHitR > 0) ? getStretchedLaserEllipseHitData(b, bHitR) : null;
+                            if (slData) {
+                                ctx.translate(slData.centerX, slData.centerY);
+                                ctx.rotate(slData.rad + Math.PI / 2);
+                                ctx.beginPath();
+                                ctx.ellipse(0, 0, Math.max(0.5, slData.rx), Math.max(0.5, slData.ry), 0, 0, Math.PI * 2);
+                                ctx.fillStyle = 'rgba(0, 255, 0, 0.35)';
+                                ctx.strokeStyle = '#00ff00';
+                                ctx.lineWidth = 1.5;
+                                ctx.fill();
+                                ctx.stroke();
+                            }
                         } else {
-                            let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-                            let dx = b.vx / (speed || 1);
-                            let dy = b.vy / (speed || 1);
-                            let len = 80;
-                            x2 = b.x - dx * len;
-                            y2 = b.y - dy * len;
+                            let x1 = b.x;
+                            let y1 = b.y;
+                            let x2, y2;
+                            if (b.isCustomBeam && b.bulletState) {
+                                let rad = (b.bulletState.variables.angle || 0) * Math.PI / 180;
+                                if (b.bulletState.isPlayerSide) rad = -rad;
+                                x2 = b.x + Math.cos(rad) * 1200;
+                                y2 = b.y + Math.sin(rad) * 1200;
+                            } else {
+                                let speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+                                let dx = b.vx / (speed || 1);
+                                let dy = b.vy / (speed || 1);
+                                let len = 80;
+                                x2 = b.x - dx * len;
+                                y2 = b.y - dy * len;
+                            }
+                            ctx.beginPath();
+                            ctx.moveTo(x1, y1);
+                            ctx.lineTo(x2, y2);
+                            ctx.lineWidth = bHitR * 2;
+                            ctx.strokeStyle = 'rgba(0, 255, 0, 0.4)';
+                            ctx.stroke();
                         }
-                        ctx.beginPath();
-                        ctx.moveTo(x1, y1);
-                        ctx.lineTo(x2, y2);
-                        ctx.lineWidth = bHitR * 2;
-                        ctx.strokeStyle = 'rgba(0, 255, 0, 0.4)';
-                        ctx.stroke();
                     } else if (b.isTrail) {
                         let history = b.trailHistory || [];
                         if (history.length > 0) {
-                            let baseR = b.hitRadius !== undefined ? Number(b.hitRadius) : ((b.radius || 8) * 0.60);
-                            let gT = (b.growTime !== undefined) ? Number(b.growTime) : 0.2;
-                            let kT = (b.keepTime !== undefined) ? Number(b.keepTime) : 0.3;
-                            let sT = (b.shrinkTime !== undefined) ? Number(b.shrinkTime) : 0.5;
-
-                            function getTNRadiusDB(age) {
-                                if (gT > 0 && age < gT) {
-                                    let t = age / gT;
-                                    return baseR * Math.sin(t * Math.PI / 2);
-                                } else if (age < gT + kT) {
-                                    return baseR;
-                                } else if (sT > 0 && age < gT + kT + sT) {
-                                    let t = (age - (gT + kT)) / sT;
-                                    return baseR * Math.cos(t * Math.PI / 2);
-                                }
-                                return 0;
-                            }
+                            const trailInfo = computeTrailHitNodes(b);
+                            const tNodes = trailInfo.nodes;
 
                             ctx.strokeStyle = '#00ff00';
                             ctx.lineWidth = 1.5;
@@ -6413,8 +7321,8 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                                 let kNext = Math.min(history.length - 1, k + step);
                                 let p1 = history[k];
                                 let p2 = history[kNext];
-                                let r1 = getTNRadiusDB(p1.age);
-                                let r2 = getTNRadiusDB(p2.age);
+                                let r1 = tNodes[k].rHit;
+                                let r2 = tNodes[kNext].rHit;
                                 if (r1 <= 0.1 && r2 <= 0.1) continue;
 
                                 let dx = p2.x - p1.x;
@@ -6444,7 +7352,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                             }
                             if (history.length > 0) {
                                 let pHead = history[0];
-                                let rHead = getTNRadiusDB(pHead.age);
+                                let rHead = tNodes[0].rHit;
                                 if (rHead > 0.1) {
                                     ctx.moveTo(pHead.x + rHead, pHead.y);
                                     ctx.arc(pHead.x, pHead.y, rHead, 0, Math.PI * 2);
@@ -6500,6 +7408,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 }
             } // end of special bullet draw block
             } // end of for _bsi loop
+            flushTrailWebGLBatch(ctx);
             } // end of for _pass loop
             } // end of for _teamPass loop
             window.perfDrawB = performance.now() - tDrawBStart;
@@ -8283,6 +9192,9 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 return;
             }
 
+            const isBossBattle = (typeof currentTestPlaySource !== 'undefined' && currentTestPlaySource === 'boss');
+            if (!isBossBattle && (window.spellBombCount || 0) >= 2) return;
+
             // 食らいボム判定（可変猶予時間内にボムを押した場合）
             let isDeathBomb = player.deathbombTimer > 0;
             if (isDeathBomb) {
@@ -8299,21 +9211,35 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             window.spellCurrentBonus = 0;
             player.bombs--;
             player.bombLockTimer = 1.0; // ボム使用後1秒間はボム再使用不可
-            // 通常ボム・食らいボムともに3秒間無敵
-            window.playerInvincibleTimer = 3.0;
+            // ボス戦は3.0秒無敵・半径600px、それ以外は無敵時間・弾消し範囲を大幅縮小
+            window.playerInvincibleTimer = isBossBattle ? 3.0 : 1.2;
             window.miniExplosionEffect = null; // 赤い火花演出なし
 
-            // 回転する長持続（2.0秒 = 2倍）の衝撃波（波紋）の生成 (半径 600px)
-            window.miniExplosionShockwave = {
-                x: player.x,
-                y: player.y,
-                r: 20,
-                maxR: 600, // 広範囲の弾消し
-                speed: 300, // 2秒で最大600px
-                life: 2.0,
-                maxLife: 2.0,
-                angle: 0
-            };
+            if (isBossBattle) {
+                // 回転する長持続（2.0秒 = 2倍）の衝撃波（波紋）の生成 (半径 600px)
+                window.miniExplosionShockwave = {
+                    x: player.x,
+                    y: player.y,
+                    r: 20,
+                    maxR: 600, // 広範囲の弾消し
+                    speed: 300, // 2秒で最大600px
+                    life: 2.0,
+                    maxLife: 2.0,
+                    angle: 0
+                };
+            } else {
+                // テストプレイ・みんなの弾幕は弾消し範囲を大幅に縮小 (半径 150px)
+                window.miniExplosionShockwave = {
+                    x: player.x,
+                    y: player.y,
+                    r: 20,
+                    maxR: 150,
+                    speed: 130, // 1秒で最大150px
+                    life: 1.0,
+                    maxLife: 1.0,
+                    angle: 0
+                };
+            }
 
             if (window.soundManager && typeof window.soundManager.playSE === 'function') {
                 window.soundManager.playSE('bomb');
@@ -8976,7 +9902,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             const keysToCompile = new Set([
                 'speed', 'angle', 'duration', 'delay', 'effect', 'count', 'spread', 
                 'offsetX', 'offsetY', 'radius', 'hitRadius', 'value', 'cond', 
-                'warningTime', 'activeTime', 'laserWidth', 'targetX', 'targetY',
+                'warningTime', 'activeTime', 'laserWidth', 'laserLength', 'hitLength', 'laserOffset', 'hitOffset', 'warningWidth', 'targetX', 'targetY',
                 'distance', 'multf', 'multlr', 'hitmultf', 'hitmultlr',
                 'growTime', 'keepTime', 'shrinkTime',
                 'frames', 'way', 'health', 'hp', 'turnSpeed', 'stepVal', 'x', 'y', 'randX', 'randY'
@@ -9142,6 +10068,13 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
 
         function getBulletHitRadius(b) {
             if (!b) return 0;
+            if (b.isStretchedLaser) {
+                const wf = (b.laserWidthFactor !== undefined) ? b.laserWidthFactor : 1;
+                if (b.isWarningLaser || wf < 0.35) return 0;
+                const rawHit = (b.hitRadius !== undefined && b.hitRadius !== '' && b.hitRadius !== null) ? Number(b.hitRadius) : NaN;
+                if (!isNaN(rawHit)) return rawHit * wf;
+                return getLaserWidth(b) * 0.32 * wf;
+            }
             if (b.isLaser) return getLaserWidth(b) / 2;
             let hr = (b.hitRadius !== undefined && b.hitRadius !== '' && b.hitRadius !== null) ? Number(b.hitRadius) : ((b.radius !== undefined) ? b.radius : 8);
             if (isNaN(hr)) hr = 8;
@@ -9219,7 +10152,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
             'x', 'y', 'tx', 'ty', 'dist', 'ex', 'ey', 'exy', 'txy', 'emitter_x', 'emitter_y',
             'x_offset', 'y_offset', 'isBounced', 'isTouchWall', 'touchingWall',
             'isTouchBullet', 'touchingBullet', 'touchColor', 'touchX', 'touchY',
-            'warningTime', 'activeTime', 'laserStartTime', 'laserWidth', 'color', 'bulletType',
+            'warningTime', 'activeTime', 'laserStartTime', 'laserWidth', 'laserLength', 'hitLength', 'laserHitLength', 'laserOffset', 'hitOffset', 'warningWidth', 'warningImage', 'originOrb', 'color', 'bulletType',
             'bulletImage', 'image', 'blend', 'additive', 'radius', 'hitRadius',
             'multf', 'multlr', 'hitmultf', 'hitmultlr', 'asba', 'aslr',
             'enemyHp', 'enemyMaxHp', 'boss1Hp', 'boss1MaxHp', 'boss2Hp', 'boss2MaxHp',
@@ -9582,7 +10515,7 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                 'ex', 'ey', 'emitter_x', 'emitter_y',
                 'x_offset', 'y_offset', 'isBounced', 'isTouchWall', 'touchingWall',
                 'isTouchBullet', 'touchingBullet', 'touchColor', 'touchX', 'touchY',
-                'warningTime', 'activeTime', 'laserStartTime', 'laserWidth', 'color', 'bulletType',
+                'warningTime', 'activeTime', 'laserStartTime', 'laserWidth', 'laserLength', 'hitLength', 'laserHitLength', 'laserOffset', 'hitOffset', 'warningWidth', 'warningImage', 'originOrb', 'color', 'bulletType',
                 'multf', 'multlr', 'hitmultf', 'hitmultlr', 'asba', 'aslr',
                 'shottype', 'shotType', 'shipType', 'shottypeName'
             ]);

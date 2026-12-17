@@ -839,7 +839,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                         let isTrail = (type === 'trail');
                         let isLaser = (type === 'laser');
                         let isLife = (type === 'life');
-                        let speed = evalExpr(bp.speed !== undefined ? bp.speed : '200', state.variables);
+                        let speed = evalExpr(bp.speed !== undefined ? bp.speed : (isLaser ? '0' : '200'), state.variables);
                         let centerAngle = evalExpr(bp.angle !== undefined ? bp.angle : (state.variables.angle !== undefined ? state.variables.angle : '0'), state.variables);
                         let bColor = resolveColorParam(bp.color || '#ff3333', state.variables);
                         
@@ -864,7 +864,67 @@ function stepEmitter(c, state, attacker, target, dt) {
                             let hrNum = Number(bHitRadius);
                             if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                         }
-                        let bImg = (isTrail || isLaser) ? 'none' : (bp.bulletImage || bp.image || 'none');
+                        let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+
+                        let lWidth = 20, lLength = 1200, lHitLength = undefined, lOffset = 0, lHitOffset = 0, lWarnT = 1.0, lGrowT = 0.15, lActT = 1.5, lShrinkT = 0.2, lWarnW = 4, lWarnImg = 'whitesimple';
+                        if (isLaser) {
+                            let rawLW = bp.laserWidth !== undefined ? bp.laserWidth : (bp.laserwidth !== undefined ? bp.laserwidth : bp.width);
+                            if (rawLW !== undefined && rawLW !== '') {
+                                lWidth = Number(evalExpr(rawLW, state.variables));
+                            } else if (bp.radius !== undefined && bp.radius !== '') {
+                                lWidth = Number(bRadius) * 2;
+                            }
+                            if (!Number.isFinite(lWidth) || lWidth <= 0) lWidth = 20;
+
+                            let rawLL = bp.laserLength !== undefined ? bp.laserLength : (bp.laserlength !== undefined ? bp.laserlength : bp.length);
+                            lLength = (rawLL !== undefined && rawLL !== '') ? Number(evalExpr(rawLL, state.variables)) : 1200;
+                            if (!Number.isFinite(lLength) || lLength < 0) lLength = 1200;
+
+                            let rawHL = bp.hitLength !== undefined ? bp.hitLength : (bp.hitlength !== undefined ? bp.hitlength : (bp.laserHitLength !== undefined ? bp.laserHitLength : bp.laserhitlength));
+                            if (rawHL !== undefined && rawHL !== '') {
+                                let hlNum = Number(evalExpr(rawHL, state.variables));
+                                if (Number.isFinite(hlNum)) lHitLength = hlNum < 0.1 ? 0 : hlNum;
+                            }
+
+                            let rawLO = bp.laserOffset !== undefined ? bp.laserOffset : (bp.laseroffset !== undefined ? bp.laseroffset : (bp.forwardOffset !== undefined ? bp.forwardOffset : bp.forwardoffset));
+                            if (rawLO !== undefined && rawLO !== '') {
+                                let loNum = Number(evalExpr(rawLO, state.variables));
+                                if (Number.isFinite(loNum)) lOffset = loNum;
+                            }
+
+                            let rawHO = bp.hitOffset !== undefined ? bp.hitOffset : (bp.hitoffset !== undefined ? bp.hitoffset : (bp.laserHitOffset !== undefined ? bp.laserHitOffset : (bp.laserhitoffset !== undefined ? bp.laserhitoffset : bp.hitForwardOffset)));
+                            if (rawHO !== undefined && rawHO !== '') {
+                                let hoNum = Number(evalExpr(rawHO, state.variables));
+                                if (Number.isFinite(hoNum)) lHitOffset = hoNum;
+                            }
+
+                            let rawWT = bp.warningTime !== undefined ? bp.warningTime : (bp.warningtime !== undefined ? bp.warningtime : bp.warnTime);
+                            lWarnT = (rawWT !== undefined && rawWT !== '') ? Number(evalExpr(rawWT, state.variables)) : 1.0;
+                            if (!Number.isFinite(lWarnT) || lWarnT < 0) lWarnT = 0;
+
+                            let rawGT = bp.growTime !== undefined ? bp.growTime : bp.growtime;
+                            lGrowT = (rawGT !== undefined && rawGT !== '') ? Number(evalExpr(rawGT, state.variables)) : 0.15;
+                            if (!Number.isFinite(lGrowT) || lGrowT < 0) lGrowT = 0;
+
+                            let rawAT = bp.activeTime !== undefined ? bp.activeTime : (bp.activetime !== undefined ? bp.activetime : bp.keepTime);
+                            lActT = (rawAT !== undefined && rawAT !== '') ? Number(evalExpr(rawAT, state.variables)) : 1.5;
+                            if (!Number.isFinite(lActT) || lActT < 0) lActT = 0;
+
+                            let rawST = bp.shrinkTime !== undefined ? bp.shrinkTime : bp.shrinktime;
+                            lShrinkT = (rawST !== undefined && rawST !== '') ? Number(evalExpr(rawST, state.variables)) : 0.2;
+                            if (!Number.isFinite(lShrinkT) || lShrinkT < 0) lShrinkT = 0;
+
+                            let rawWW = bp.warningWidth !== undefined ? bp.warningWidth : (bp.warningwidth !== undefined ? bp.warningwidth : bp.warnWidth);
+                            lWarnW = (rawWW !== undefined && rawWW !== '') ? Number(evalExpr(rawWW, state.variables)) : 4;
+                            if (!Number.isFinite(lWarnW) || lWarnW <= 0) lWarnW = 4;
+
+                            let rawWI = bp.warningImage !== undefined ? bp.warningImage : (bp.warningimage !== undefined ? bp.warningimage : bp.warnImage);
+                            if (rawWI !== undefined && rawWI !== '') {
+                                lWarnImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(rawWI, state.variables) : rawWI);
+                            } else {
+                                lWarnImg = 'whitesimple';
+                            }
+                        }
 
                         let countVal = 1;
                         if (bp.way !== undefined && bp.way !== '') {
@@ -905,7 +965,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 vx: Math.cos(angleRad) * speed,
                                 vy: Math.sin(angleRad) * speed,
                                 radius: bRadius,
-                                hitRadius: bHitRadius !== undefined ? bHitRadius : bRadius,
+                                hitRadius: bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? undefined : bRadius),
                                 bulletImage: bImg,
                                 team: attacker.team,
                                 color: bColor,
@@ -918,7 +978,25 @@ function stepEmitter(c, state, attacker, target, dt) {
                             };
                             
                             if (isLaser) {
-                                newBullet.isLaser = true;
+                                newBullet.isStretchedLaser = true;
+                                newBullet.laserWidth = lWidth;
+                                newBullet.laserLength = lLength;
+                                newBullet.hitLength = lHitLength;
+                                newBullet.laserOffset = lOffset;
+                                newBullet.hitOffset = lHitOffset;
+                                newBullet.laserAngle = curAngle;
+                                newBullet.warningTime = lWarnT;
+                                newBullet.growTime = lGrowT;
+                                newBullet.activeTime = lActT;
+                                newBullet.shrinkTime = lShrinkT;
+                                newBullet.warningWidth = lWarnW;
+                                newBullet.warningImage = lWarnImg;
+                                newBullet.originOrb = (bp.originOrb !== 'false' && bp.originOrb !== false && bp.originorb !== 'false' && bp.originorb !== false);
+                                newBullet.laserElapsed = 0;
+                                newBullet.laserWarningProgress = 0;
+                                newBullet.laserWidthFactor = (lWarnT > 0) ? 0 : (lGrowT > 0 ? 0 : 1);
+                                newBullet.isWarningLaser = (lWarnT > 0);
+                                newBullet.isLaser = !(lWarnT > 0);
                             }
                             if (isTrail) {
                                 newBullet.isTrail = true;
@@ -965,9 +1043,23 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 newBullet.bulletState.variables.shrinkTime = bp.shrinkTime || '0.5';
                                 newBullet.bulletState.variables.round = (bp.round !== undefined) ? String(bp.round) : 'true';
                             }
+                            if (isLaser) {
+                                newBullet.bulletState.variables.laserWidth = lWidth;
+                                newBullet.bulletState.variables.laserLength = lLength;
+                                newBullet.bulletState.variables.hitLength = lHitLength !== undefined ? lHitLength : '';
+                                newBullet.bulletState.variables.laserOffset = lOffset;
+                                newBullet.bulletState.variables.hitOffset = lHitOffset;
+                                newBullet.bulletState.variables.warningTime = lWarnT;
+                                newBullet.bulletState.variables.growTime = lGrowT;
+                                newBullet.bulletState.variables.activeTime = lActT;
+                                newBullet.bulletState.variables.shrinkTime = lShrinkT;
+                                newBullet.bulletState.variables.warningWidth = lWarnW;
+                                newBullet.bulletState.variables.warningImage = lWarnImg;
+                                newBullet.bulletState.variables.originOrb = newBullet.originOrb;
+                            }
                             newBullet.bulletState.variables.color = bColor;
                             newBullet.bulletState.variables.radius = bRadius;
-                            newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : bRadius;
+                            newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? '' : bRadius);
                             newBullet.bulletState.variables.bulletImage = bImg;
                             newBullet.bulletState.variables.speed = speed;
                             newBullet.bulletState.variables.angle = curAngle;
@@ -983,7 +1075,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             let cVars = (bp.customVars && typeof bp.customVars === 'object') ? bp.customVars : bp;
                             if (cVars && typeof cVars === 'object') {
                                 for (let cvKey in cVars) {
-                                    if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'keepTime', 'shrinkTime', 'round', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
+                                    if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'growtime', 'keepTime', 'keeptime', 'shrinkTime', 'shrinktime', 'round', 'laserWidth', 'laserwidth', 'width', 'laserLength', 'laserlength', 'length', 'hitLength', 'hitlength', 'laserHitLength', 'laserhitlength', 'laserOffset', 'laseroffset', 'forwardOffset', 'forwardoffset', 'hitOffset', 'hitoffset', 'laserHitOffset', 'laserhitoffset', 'hitForwardOffset', 'warningTime', 'warningtime', 'warnTime', 'activeTime', 'activetime', 'warningWidth', 'warningwidth', 'warnWidth', 'warningImage', 'warningimage', 'warnImage', 'originOrb', 'originorb', 'muzzleOrb', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
                                     let cvRaw = cVars[cvKey];
                                     if (cvRaw === undefined || cvRaw === null || typeof cvRaw === 'object') continue;
                                     let cvVal = evalExpr(cvRaw, state.variables);
@@ -1039,7 +1131,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             let hrNum = Number(bHitRadius);
                             if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                         }
-                        let bImg = isTrail ? 'none' : (block.params.bulletImage || 'none');
+                        let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
 
                         let newBullet = {
                             x: spawnX,
@@ -1420,6 +1512,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             let hrNum = Number(bHitRadius);
                             if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                         }
+                        let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
                         let startAngle = centerAngle - (spread * (count - 1)) / 2;
                         for (let k = 0; k < count; k++) {
                             let angle = startAngle + spread * k;
@@ -1434,7 +1527,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 vy: Math.sin(angleRad) * speed,
                                 radius: bRadius,
                                 hitRadius: bHitRadius,
-                                bulletImage: 'none',
+                                bulletImage: bImg,
                                 team: attacker.team,
                                 color: bColor,
                                 customDmg: 20,
@@ -1469,7 +1562,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             newBullet.bulletState.variables.growTime = newBullet.growTime;
                             newBullet.bulletState.variables.keepTime = newBullet.keepTime;
                             newBullet.bulletState.variables.shrinkTime = newBullet.shrinkTime;
-                            newBullet.bulletState.variables.bulletImage = 'none';
+                            newBullet.bulletState.variables.bulletImage = bImg;
                             newBullet.sharedEmitterState = state;
                             if (hasScript) {
                                 newBullet.update = (b, bdt) => {
@@ -1505,6 +1598,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             let hrNum = Number(bHitRadius);
                             if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                         }
+                        let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
                         for (let k = 0; k < count; k++) {
                             let angle = centerAngle + (360 / count) * k;
                             let angleRad = angle * Math.PI / 180;
@@ -1518,7 +1612,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 vy: Math.sin(angleRad) * speed,
                                 radius: bRadius,
                                 hitRadius: bHitRadius,
-                                bulletImage: 'none',
+                                bulletImage: bImg,
                                 team: attacker.team,
                                 color: bColor,
                                 customDmg: 20,
@@ -1553,7 +1647,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             newBullet.bulletState.variables.growTime = newBullet.growTime;
                             newBullet.bulletState.variables.keepTime = newBullet.keepTime;
                             newBullet.bulletState.variables.shrinkTime = newBullet.shrinkTime;
-                            newBullet.bulletState.variables.bulletImage = 'none';
+                            newBullet.bulletState.variables.bulletImage = bImg;
                             newBullet.sharedEmitterState = state;
                             if (hasScript) {
                                 newBullet.update = (b, bdt) => {
@@ -1962,6 +2056,9 @@ function stepEmitter(c, state, attacker, target, dt) {
                 warningTime: 0,
                 activeTime: 0,
                 laserWidth: 12,
+                laserLength: 1200,
+                warningWidth: 4,
+                warningImage: 'whitesimple',
                 laserStartTime: null,
                 multf: 1,
                 multlr: 1,
@@ -1997,6 +2094,9 @@ function stepEmitter(c, state, attacker, target, dt) {
             if (!b) return true;
             if (b._expired) return true;
             if (!Number.isFinite(b.x) || !Number.isFinite(b.y)) return true;
+            if (b.isStretchedLaser) {
+                return false;
+            }
             if (b.bulletState) {
                 const vars = b.bulletState.variables;
                 const rawActT = vars.activeTime;
@@ -2014,7 +2114,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 }
             }
             // 速度ゼロの移動レーザーは線が描画されず配列に残留する
-            if (b.isLaser && !b.isWarningLaser && !b.isCustomBeam) {
+            if (b.isLaser && !b.isWarningLaser && !b.isCustomBeam && !b.isStretchedLaser) {
                 if (Math.hypot(b.vx || 0, b.vy || 0) < 1) {
                     return true;
                 }
@@ -2431,7 +2531,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             
             // 初回フレームのみの初期化処理
             if (state.variables.timer === 0) {
-                if (b.isLaser && (state.variables.warningTime === undefined || state.variables.warningTime === null)) {
+                if (b.isLaser && !b.isStretchedLaser && (state.variables.warningTime === undefined || state.variables.warningTime === null)) {
                     state.variables.warningTime = 1.0;
                     state.variables.activeTime = 1.5;
                 }
@@ -2877,7 +2977,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 state.variables.image = img;
                                 if (b) {
                                     b.bulletImage = img;
-                                    if (typeof isBulletImageKey === 'function' && window.paletteBulletSet && window.paletteBulletSet.has(img)) {
+                                    if (!b.isTrail && typeof isBulletImageKey === 'function' && window.paletteBulletSet && window.paletteBulletSet.has(img)) {
                                         b.bulletType = 'palette';
                                     }
                                 }
@@ -2889,7 +2989,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 let isTrail = (type === 'trail');
                                 let isLaser = (type === 'laser');
                                 let isLife = (type === 'life');
-                                let speed = evalExpr(bp.speed !== undefined ? bp.speed : '200', state.variables, block, 'speed');
+                                let speed = evalExpr(bp.speed !== undefined ? bp.speed : (isLaser ? '0' : '200'), state.variables, block, 'speed');
                                 let centerAngle = evalExpr(bp.angle !== undefined ? bp.angle : (state.variables.angle !== undefined ? state.variables.angle : '0'), state.variables, block, 'angle');
                                 let bColor = resolveColorParam(bp.color || '#ff3333', state.variables);
                                 
@@ -2914,7 +3014,67 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     let hrNum = Number(bHitRadius);
                                     if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                                 }
-                                let bImg = (isTrail || isLaser) ? 'none' : (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+                                let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', state.variables) : (bp.bulletImage || bp.image || 'none'));
+
+                                let lWidth = 20, lLength = 1200, lHitLength = undefined, lOffset = 0, lHitOffset = 0, lWarnT = 1.0, lGrowT = 0.15, lActT = 1.5, lShrinkT = 0.2, lWarnW = 4, lWarnImg = 'whitesimple';
+                                if (isLaser) {
+                                    let rawLW = bp.laserWidth !== undefined ? bp.laserWidth : (bp.laserwidth !== undefined ? bp.laserwidth : bp.width);
+                                    if (rawLW !== undefined && rawLW !== '') {
+                                        lWidth = Number(evalExpr(rawLW, state.variables, block, 'laserWidth'));
+                                    } else if (bp.radius !== undefined && bp.radius !== '') {
+                                        lWidth = Number(bRadius) * 2;
+                                    }
+                                    if (!Number.isFinite(lWidth) || lWidth <= 0) lWidth = 20;
+
+                                    let rawLL = bp.laserLength !== undefined ? bp.laserLength : (bp.laserlength !== undefined ? bp.laserlength : bp.length);
+                                    lLength = (rawLL !== undefined && rawLL !== '') ? Number(evalExpr(rawLL, state.variables, block, 'laserLength')) : 1200;
+                                    if (!Number.isFinite(lLength) || lLength < 0) lLength = 1200;
+
+                                    let rawHL = bp.hitLength !== undefined ? bp.hitLength : (bp.hitlength !== undefined ? bp.hitlength : (bp.laserHitLength !== undefined ? bp.laserHitLength : bp.laserhitlength));
+                                    if (rawHL !== undefined && rawHL !== '') {
+                                        let hlNum = Number(evalExpr(rawHL, state.variables, block, 'hitLength'));
+                                        if (Number.isFinite(hlNum)) lHitLength = hlNum < 0.1 ? 0 : hlNum;
+                                    }
+
+                                    let rawLO = bp.laserOffset !== undefined ? bp.laserOffset : (bp.laseroffset !== undefined ? bp.laseroffset : (bp.forwardOffset !== undefined ? bp.forwardOffset : bp.forwardoffset));
+                                    if (rawLO !== undefined && rawLO !== '') {
+                                        let loNum = Number(evalExpr(rawLO, state.variables, block, 'laserOffset'));
+                                        if (Number.isFinite(loNum)) lOffset = loNum;
+                                    }
+
+                                    let rawHO = bp.hitOffset !== undefined ? bp.hitOffset : (bp.hitoffset !== undefined ? bp.hitoffset : (bp.laserHitOffset !== undefined ? bp.laserHitOffset : (bp.laserhitoffset !== undefined ? bp.laserhitoffset : bp.hitForwardOffset)));
+                                    if (rawHO !== undefined && rawHO !== '') {
+                                        let hoNum = Number(evalExpr(rawHO, state.variables, block, 'hitOffset'));
+                                        if (Number.isFinite(hoNum)) lHitOffset = hoNum;
+                                    }
+
+                                    let rawWT = bp.warningTime !== undefined ? bp.warningTime : (bp.warningtime !== undefined ? bp.warningtime : bp.warnTime);
+                                    lWarnT = (rawWT !== undefined && rawWT !== '') ? Number(evalExpr(rawWT, state.variables, block, 'warningTime')) : 1.0;
+                                    if (!Number.isFinite(lWarnT) || lWarnT < 0) lWarnT = 0;
+
+                                    let rawGT = bp.growTime !== undefined ? bp.growTime : bp.growtime;
+                                    lGrowT = (rawGT !== undefined && rawGT !== '') ? Number(evalExpr(rawGT, state.variables, block, 'growTime')) : 0.15;
+                                    if (!Number.isFinite(lGrowT) || lGrowT < 0) lGrowT = 0;
+
+                                    let rawAT = bp.activeTime !== undefined ? bp.activeTime : (bp.activetime !== undefined ? bp.activetime : bp.keepTime);
+                                    lActT = (rawAT !== undefined && rawAT !== '') ? Number(evalExpr(rawAT, state.variables, block, 'activeTime')) : 1.5;
+                                    if (!Number.isFinite(lActT) || lActT < 0) lActT = 0;
+
+                                    let rawST = bp.shrinkTime !== undefined ? bp.shrinkTime : bp.shrinktime;
+                                    lShrinkT = (rawST !== undefined && rawST !== '') ? Number(evalExpr(rawST, state.variables, block, 'shrinkTime')) : 0.2;
+                                    if (!Number.isFinite(lShrinkT) || lShrinkT < 0) lShrinkT = 0;
+
+                                    let rawWW = bp.warningWidth !== undefined ? bp.warningWidth : (bp.warningwidth !== undefined ? bp.warningwidth : bp.warnWidth);
+                                    lWarnW = (rawWW !== undefined && rawWW !== '') ? Number(evalExpr(rawWW, state.variables, block, 'warningWidth')) : 4;
+                                    if (!Number.isFinite(lWarnW) || lWarnW <= 0) lWarnW = 4;
+
+                                    let rawWI = bp.warningImage !== undefined ? bp.warningImage : (bp.warningimage !== undefined ? bp.warningimage : bp.warnImage);
+                                    if (rawWI !== undefined && rawWI !== '') {
+                                        lWarnImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(rawWI, state.variables) : rawWI);
+                                    } else {
+                                        lWarnImg = 'whitesimple';
+                                    }
+                                }
 
                                 let countVal = 1;
                                 if (bp.way !== undefined && bp.way !== '') {
@@ -2952,7 +3112,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                         vx: Math.cos(angleRad) * speed,
                                         vy: Math.sin(angleRad) * speed,
                                         radius: bRadius,
-                                        hitRadius: bHitRadius !== undefined ? bHitRadius : bRadius,
+                                        hitRadius: bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? undefined : bRadius),
                                         bulletImage: bImg,
                                         team: attacker.team,
                                         color: bColor,
@@ -2965,7 +3125,25 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     };
                                     
                                     if (isLaser) {
-                                        newBullet.isLaser = true;
+                                        newBullet.isStretchedLaser = true;
+                                        newBullet.laserWidth = lWidth;
+                                        newBullet.laserLength = lLength;
+                                        newBullet.hitLength = lHitLength;
+                                        newBullet.laserOffset = lOffset;
+                                        newBullet.hitOffset = lHitOffset;
+                                        newBullet.laserAngle = curAngle;
+                                        newBullet.warningTime = lWarnT;
+                                        newBullet.growTime = lGrowT;
+                                        newBullet.activeTime = lActT;
+                                        newBullet.shrinkTime = lShrinkT;
+                                        newBullet.warningWidth = lWarnW;
+                                        newBullet.warningImage = lWarnImg;
+                                        newBullet.originOrb = (bp.originOrb !== 'false' && bp.originOrb !== false && bp.originorb !== 'false' && bp.originorb !== false);
+                                        newBullet.laserElapsed = 0;
+                                        newBullet.laserWarningProgress = 0;
+                                        newBullet.laserWidthFactor = (lWarnT > 0) ? 0 : (lGrowT > 0 ? 0 : 1);
+                                        newBullet.isWarningLaser = (lWarnT > 0);
+                                        newBullet.isLaser = !(lWarnT > 0);
                                     }
                                     if (isTrail) {
                                         newBullet.isTrail = true;
@@ -3008,9 +3186,23 @@ function stepEmitter(c, state, attacker, target, dt) {
                                         newBullet.bulletState.variables.shrinkTime = bp.shrinkTime || '0.5';
                                         newBullet.bulletState.variables.round = (bp.round !== undefined) ? String(bp.round) : 'true';
                                     }
+                                    if (isLaser) {
+                                        newBullet.bulletState.variables.laserWidth = lWidth;
+                                        newBullet.bulletState.variables.laserLength = lLength;
+                                        newBullet.bulletState.variables.hitLength = lHitLength !== undefined ? lHitLength : '';
+                                        newBullet.bulletState.variables.laserOffset = lOffset;
+                                        newBullet.bulletState.variables.hitOffset = lHitOffset;
+                                        newBullet.bulletState.variables.warningTime = lWarnT;
+                                        newBullet.bulletState.variables.growTime = lGrowT;
+                                        newBullet.bulletState.variables.activeTime = lActT;
+                                        newBullet.bulletState.variables.shrinkTime = lShrinkT;
+                                        newBullet.bulletState.variables.warningWidth = lWarnW;
+                                        newBullet.bulletState.variables.warningImage = lWarnImg;
+                                        newBullet.bulletState.variables.originOrb = newBullet.originOrb;
+                                    }
                                     newBullet.bulletState.variables.color = bColor;
                                     newBullet.bulletState.variables.radius = bRadius;
-                                    newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : bRadius;
+                                    newBullet.bulletState.variables.hitRadius = bHitRadius !== undefined ? bHitRadius : ((isTrail || isLaser) ? '' : bRadius);
                                     newBullet.bulletState.variables.bulletImage = bImg;
                                     newBullet.bulletState.variables.speed = speed;
                                     newBullet.bulletState.variables.angle = curAngle;
@@ -3024,7 +3216,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     let cVars = (bp.customVars && typeof bp.customVars === 'object') ? bp.customVars : bp;
                                     if (cVars && typeof cVars === 'object') {
                                         for (let cvKey in cVars) {
-                                            if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'keepTime', 'shrinkTime', 'round', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
+                                            if (['type', 'bulletType', 'image', 'bulletImage', 'speed', 'angle', 'radius', 'hitRadius', 'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life', 'way', 'count', 'distance', 'spread', 'distanceType', 'distancetype', 'distance_type', 'growTime', 'growtime', 'keepTime', 'keeptime', 'shrinkTime', 'shrinktime', 'round', 'laserWidth', 'laserwidth', 'width', 'laserLength', 'laserlength', 'length', 'hitLength', 'hitlength', 'laserHitLength', 'laserhitlength', 'laserOffset', 'laseroffset', 'forwardOffset', 'forwardoffset', 'hitOffset', 'hitoffset', 'laserHitOffset', 'laserhitoffset', 'hitForwardOffset', 'warningTime', 'warningtime', 'warnTime', 'activeTime', 'activetime', 'warningWidth', 'warningwidth', 'warnWidth', 'warningImage', 'warningimage', 'warnImage', 'originOrb', 'originorb', 'muzzleOrb', 'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive', 'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'].includes(cvKey)) continue;
                                             let cvRaw = cVars[cvKey];
                                             if (cvRaw === undefined || cvRaw === null || typeof cvRaw === 'object') continue;
                                             let cvVal = evalExpr(cvRaw, state.variables, block, cvKey);
@@ -3073,7 +3265,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     let hrNum = Number(bHitRadius);
                                     if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                                 }
-                                let bImg = isTrail ? 'none' : (block.params.bulletImage || 'none');
+                                let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
 
                                 let angleRad = angle * Math.PI / 180;
                                 if (isPlayerSide) {
@@ -3440,6 +3632,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     let hrNum = Number(bHitRadius);
                                     if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                                 }
+                                let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
                                 let isFromBullet = typeof b !== 'undefined' && b !== null;
                                 let defaultScript = isFromBullet ? (state.magicCircleScript || []) : (state.bulletScript || []);
                                 let defaultFn = isFromBullet ? ((window.compiledDanmaku && state.id) ? window.compiledDanmaku[state.id + '_magic'] : null) : ((window.compiledDanmaku && state.id) ? window.compiledDanmaku[state.id + '_bullet'] : (state.compiledFn || null));
@@ -3459,7 +3652,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                         vy: Math.sin(angleRad) * speed,
                                         radius: bRadius,
                                         hitRadius: bHitRadius,
-                                        bulletImage: 'none',
+                                        bulletImage: bImg,
                                         team: attacker.team,
                                         color: bColor,
                                         customDmg: 20,
@@ -3488,7 +3681,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     newBullet.bulletState.variables.growTime = newBullet.growTime;
                                     newBullet.bulletState.variables.keepTime = newBullet.keepTime;
                                     newBullet.bulletState.variables.shrinkTime = newBullet.shrinkTime;
-                                    newBullet.bulletState.variables.bulletImage = 'none';
+                                    newBullet.bulletState.variables.bulletImage = bImg;
                                     newBullet.sharedEmitterState = state.sharedEmitterState || state;
                                     if (hasScript) {
                                         newBullet.update = (childB, childBDT) => {
@@ -3524,6 +3717,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     let hrNum = Number(bHitRadius);
                                     if (!isNaN(hrNum) && hrNum < 0.1) bHitRadius = 0;
                                 }
+                                let bImg = (typeof resolveBulletImageParam === 'function' ? resolveBulletImageParam(block.params.bulletImage || block.params.image || 'none', state.variables) : (block.params.bulletImage || block.params.image || 'none'));
                                 let isFromBullet = typeof b !== 'undefined' && b !== null;
                                 let defaultScript = isFromBullet ? (state.magicCircleScript || []) : (state.bulletScript || []);
                                 let defaultFn = isFromBullet ? ((window.compiledDanmaku && state.id) ? window.compiledDanmaku[state.id + '_magic'] : null) : ((window.compiledDanmaku && state.id) ? window.compiledDanmaku[state.id + '_bullet'] : (state.compiledFn || null));
@@ -3543,7 +3737,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                         vy: Math.sin(angleRad) * speed,
                                         radius: bRadius,
                                         hitRadius: bHitRadius,
-                                        bulletImage: 'none',
+                                        bulletImage: bImg,
                                         team: attacker.team,
                                         color: bColor,
                                         customDmg: 20,
@@ -3572,7 +3766,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     newBullet.bulletState.variables.growTime = newBullet.growTime;
                                     newBullet.bulletState.variables.keepTime = newBullet.keepTime;
                                     newBullet.bulletState.variables.shrinkTime = newBullet.shrinkTime;
-                                    newBullet.bulletState.variables.bulletImage = 'none';
+                                    newBullet.bulletState.variables.bulletImage = bImg;
                                     newBullet.sharedEmitterState = state.sharedEmitterState || state;
                                     if (hasScript) {
                                         newBullet.update = (childB, childBDT) => {
@@ -3769,7 +3963,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 if (b && (varName === 'image' || varName === 'bulletImage')) {
                                     let cleanVal = String(val).trim().replace(/^['"]|['"]$/g, '');
                                     b.bulletImage = cleanVal;
-                                    if (typeof isBulletImageKey === 'function' && window.paletteBulletSet && window.paletteBulletSet.has(cleanVal)) {
+                                    if (!b.isTrail && typeof isBulletImageKey === 'function' && window.paletteBulletSet && window.paletteBulletSet.has(cleanVal)) {
                                         b.bulletType = 'palette';
                                     }
                                 }
@@ -4208,14 +4402,18 @@ function stepEmitter(c, state, attacker, target, dt) {
             if (vBulletType !== undefined) {
                 b.bulletType = vBulletType;
                 if (vBulletType === 'laser') {
-                    b.isLaser = true;
+                    if (!b.isStretchedLaser) {
+                        b.isLaser = true;
+                    }
                     b.isTrail = false;
                 } else if (vBulletType === 'trail') {
                     b.isTrail = true;
                     b.isLaser = false;
+                    b.isStretchedLaser = false;
                     if (!b.trailHistory) b.trailHistory = [];
                 } else {
                     b.isLaser = false;
+                    b.isStretchedLaser = false;
                     b.isTrail = false;
                 }
             }
@@ -4266,6 +4464,45 @@ function stepEmitter(c, state, attacker, target, dt) {
                 }
             }
             b.laserWidth = getLaserWidth(b);
+            if (b.isStretchedLaser) {
+                let vLL = vars.laserLength !== undefined ? vars.laserLength : vars.length;
+                if (vLL !== undefined) {
+                    let llNum = typeof vLL === 'number' ? vLL : parseFloat(evalExpr(vLL, vars));
+                    if (!isNaN(llNum) && llNum >= 0) b.laserLength = llNum;
+                }
+                let vHL = vars.hitLength !== undefined ? vars.hitLength : vars.laserHitLength;
+                if (vHL !== undefined) {
+                    if (vHL === '' || vHL === null || vHL === 'none') {
+                        b.hitLength = undefined;
+                    } else {
+                        let hlNum = typeof vHL === 'number' ? vHL : parseFloat(evalExpr(vHL, vars));
+                        if (!isNaN(hlNum)) b.hitLength = hlNum < 0.1 ? 0 : hlNum;
+                    }
+                }
+                let vLO = vars.laserOffset !== undefined ? vars.laserOffset : vars.forwardOffset;
+                if (vLO !== undefined) {
+                    let loNum = typeof vLO === 'number' ? vLO : parseFloat(evalExpr(vLO, vars));
+                    if (!isNaN(loNum)) b.laserOffset = loNum;
+                }
+                let vHO = vars.hitOffset !== undefined ? vars.hitOffset : (vars.laserHitOffset !== undefined ? vars.laserHitOffset : vars.hitForwardOffset);
+                if (vHO !== undefined) {
+                    let hoNum = typeof vHO === 'number' ? vHO : parseFloat(evalExpr(vHO, vars));
+                    if (!isNaN(hoNum)) b.hitOffset = hoNum;
+                }
+                let vWW = vars.warningWidth !== undefined ? vars.warningWidth : vars.warnWidth;
+                if (vWW !== undefined) {
+                    let wwNum = typeof vWW === 'number' ? vWW : parseFloat(evalExpr(vWW, vars));
+                    if (!isNaN(wwNum) && wwNum > 0) b.warningWidth = wwNum;
+                }
+                let vWI = vars.warningImage !== undefined ? vars.warningImage : vars.warnImage;
+                if (vWI !== undefined) {
+                    b.warningImage = String(vWI).trim().replace(/^['"]|['"]$/g, '');
+                }
+                let vOO = vars.originOrb !== undefined ? vars.originOrb : vars.originorb;
+                if (vOO !== undefined) {
+                    b.originOrb = !(vOO === false || vOO === 'false' || vOO === 0 || vOO === '0');
+                }
+            }
             // 前後・左右アスペクト比倍率 (multf / multlr) および 当たり判定専用倍率 (hitmultf / hitmultlr)
             let vMultf = (vars.asba !== undefined && vars.asba !== 1 && vars.multf === 1) ? vars.asba : (vars.multf !== undefined ? vars.multf : vars.asba);
             if (vMultf !== undefined) {
@@ -4322,7 +4559,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             // 設置レーザー（警告線付きビーム）の制御
             let rawActT = vars.activeTime;
             let actT = typeof rawActT === 'number' ? rawActT : (rawActT ? parseFloat(rawActT) : 0);
-            if (actT > 0 && vars.warningTime !== undefined) {
+            if (!b.isStretchedLaser && actT > 0 && vars.warningTime !== undefined) {
                 let rawWarnT = vars.warningTime;
                 let warnT = typeof rawWarnT === 'number' ? rawWarnT : (parseFloat(rawWarnT) || 0);
                 if (warnT < 0) warnT = 0;
@@ -4625,6 +4862,16 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 vy: vy,
                                 radius: b.radius || 6,
                                 isLaser: b.isLaser || false,
+                                isWarningLaser: b.isWarningLaser || false,
+                                isStretchedLaser: b.isStretchedLaser || false,
+                                laserWidth: b.laserWidth,
+                                laserLength: b.laserLength,
+                                laserAngle: b.laserAngle,
+                                warningTime: b.warningTime,
+                                growTime: b.growTime,
+                                activeTime: b.activeTime,
+                                shrinkTime: b.shrinkTime,
+                                laserElapsed: b.laserElapsed || 0,
                                 threatWeight: threatWeight,
                                 bulletState: b.bulletState ? JSON.parse(JSON.stringify(b.bulletState)) : null,
                                 sharedEmitterState: b.sharedEmitterState || emitterState,
@@ -4645,6 +4892,13 @@ function stepEmitter(c, state, attacker, target, dt) {
                     } else {
                         b.x += b.vx * dt;
                         b.y += b.vy * dt;
+                    }
+                    if (b.isStretchedLaser && typeof updateStretchedLaserState === 'function') {
+                        updateStretchedLaserState(b, dt);
+                        if (b._expired) {
+                            b.offScreen = true;
+                            continue;
+                        }
                     }
 
                     // プレイヤーとの距離計算
@@ -4767,18 +5021,18 @@ function stepEmitter(c, state, attacker, target, dt) {
             'moving': ['x', 'y', 'frames', 'randX', 'randY'],
             'spawn_bullet': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_bullet_resist': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
-            'spawn_trail': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
-            'spawn_trail_resist': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
+            'spawn_trail': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
+            'spawn_trail_resist': ['type', 'color', 'speed', 'angle', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
             'spawn_ring': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_ring_resist': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_way': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_way_resist': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'bulletImage', 'coordMode', 'hitRadius'],
             'spawn_beam': ['warningTime', 'activeTime', 'laserWidth', 'angle', 'offsetX', 'offsetY', 'coordMode', 'hitRadius'],
             'spawn_beam_resist': ['warningTime', 'activeTime', 'laserWidth', 'angle', 'offsetX', 'offsetY', 'coordMode', 'hitRadius'],
-            'spawn_laser_way': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
-            'spawn_laser_way_resist': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
-            'spawn_laser_ring': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
-            'spawn_laser_ring_resist': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius'],
+            'spawn_laser_way': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
+            'spawn_laser_way_resist': ['type', 'color', 'speed', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
+            'spawn_laser_ring': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
+            'spawn_laser_ring_resist': ['type', 'color', 'speed', 'angle', 'count', 'offsetX', 'offsetY', 'radius', 'growTime', 'keepTime', 'shrinkTime', 'round', 'coordMode', 'hitRadius', 'bulletImage'],
             'spawn_beam_way': ['warningTime', 'activeTime', 'laserWidth', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'coordMode', 'hitRadius'],
             'spawn_beam_way_resist': ['warningTime', 'activeTime', 'laserWidth', 'angle', 'count', 'spread', 'offsetX', 'offsetY', 'coordMode', 'hitRadius'],
             'spawn_beam_ring': ['warningTime', 'activeTime', 'laserWidth', 'angle', 'count', 'offsetX', 'offsetY', 'coordMode', 'hitRadius'],

@@ -224,7 +224,18 @@ function getScriptForTab(tab) {
                 block.params.keepTime = '0.3';
                 block.params.shrinkTime = '0.5';
                 block.params.round = 'true';
+                block.params.laserWidth = '20';
+                block.params.laserLength = '1200';
+                block.params.hitLength = '';
+                block.params.laserOffset = '0';
+                block.params.hitOffset = '0';
+                block.params.warningTime = '1.0';
+                block.params.activeTime = '1.5';
+                block.params.warningWidth = '4';
+                block.params.warningImage = 'whitesimple';
+                block.params.originOrb = 'true';
                 block.params.transparency = '0';
+                block.params.accel = '0';
                 block.params.customVars = {};
             } else if (type === 'spawn_bullet') {
                 block.params.bulletType = 'normal';
@@ -310,6 +321,7 @@ function getScriptForTab(tab) {
                 block.params.round = 'true';
                 block.params.coordMode = 'relative';
                 block.params.hitRadius = '';
+                block.params.bulletImage = 'none';
             } else if (type === 'spawn_laser_way' || type === 'spawn_laser_way_resist') {
                 block.type = type;
                 block.params.bulletType = 'laser';
@@ -323,6 +335,7 @@ function getScriptForTab(tab) {
                 block.params.radius = '6';
                 block.params.coordMode = 'relative';
                 block.params.hitRadius = '';
+                block.params.bulletImage = 'none';
             } else if (type === 'spawn_laser_ring' || type === 'spawn_laser_ring_resist') {
                 block.type = type;
                 block.params.bulletType = 'laser';
@@ -335,6 +348,7 @@ function getScriptForTab(tab) {
                 block.params.radius = '6';
                 block.params.coordMode = 'relative';
                 block.params.hitRadius = '';
+                block.params.bulletImage = 'none';
             } else if (type === 'spawn_beam' || type === 'spawn_beam_resist') {
                 block.type = type;
                 block.params.warningTime = '1.0';
@@ -407,7 +421,29 @@ function getScriptForTab(tab) {
 
         function customCardMakerUpdateParam(idx, paramName, value) {
             let script = getActiveScript();
+            let prevVal = script[idx].params[paramName];
             script[idx].params[paramName] = value;
+            if (script[idx].type === 'bullet' && paramName === 'bulletType') {
+                let bp = script[idx].params;
+                if (value === 'laser' && prevVal !== 'laser') {
+                    if (!bp.bulletImage || bp.bulletImage === 'none') bp.bulletImage = 'redsimple';
+                    if (bp.warningImage === undefined) bp.warningImage = 'whitesimple';
+                    if (bp.laserWidth === undefined || bp.laserWidth === '') bp.laserWidth = '20';
+                    if (bp.laserLength === undefined || bp.laserLength === '') bp.laserLength = '1200';
+                    if (bp.hitLength === undefined) bp.hitLength = '';
+                    if (bp.laserOffset === undefined) bp.laserOffset = '0';
+                    if (bp.hitOffset === undefined) bp.hitOffset = '0';
+                    if (bp.warningTime === undefined || bp.warningTime === '') bp.warningTime = '1.0';
+                    if (bp.activeTime === undefined || bp.activeTime === '') bp.activeTime = '1.5';
+                    if (bp.warningWidth === undefined || bp.warningWidth === '') bp.warningWidth = '4';
+                    if (bp.originOrb === undefined) bp.originOrb = 'true';
+                    if (bp.growTime === undefined || bp.growTime === '0.2') bp.growTime = '0.15';
+                    if (bp.shrinkTime === undefined || bp.shrinkTime === '0.5') bp.shrinkTime = '0.2';
+                    if (bp.speed === undefined || bp.speed === '200') bp.speed = '0';
+                } else if (prevVal === 'laser' && value !== 'laser') {
+                    if (bp.speed === '0') bp.speed = '200';
+                }
+            }
             if (paramName === 'aifTol' || paramName === 'aifCond') {
                 let tol = script[idx].params.aifTol || '0';
                 let condStr = script[idx].params.aifCond || 'y == ty';
@@ -690,15 +726,17 @@ function getScriptForTab(tab) {
             return val;
         }
 
-        window.openBulletImagePicker = function(blockIdx) {
+        window.openBulletImagePicker = function(blockIdx, paramKey = 'bulletImage') {
             window.currentBulletPickerBlockIdx = blockIdx;
+            window.currentBulletPickerParamKey = paramKey || 'bulletImage';
             const modal = document.getElementById('bullet-image-picker-modal');
             if (!modal) return;
             
             let currentVal = 'none';
             let script = (typeof getActiveScript === 'function') ? getActiveScript() : null;
             if (blockIdx !== null && script && script[blockIdx] && script[blockIdx].params) {
-                currentVal = script[blockIdx].params.bulletImage || script[blockIdx].params.value || 'none';
+                const key = window.currentBulletPickerParamKey;
+                currentVal = script[blockIdx].params[key] || (key === 'bulletImage' ? script[blockIdx].params.value : null) || 'none';
             }
             
             renderBulletPickerContent(currentVal);
@@ -709,11 +747,12 @@ function getScriptForTab(tab) {
             const modal = document.getElementById('bullet-image-picker-modal');
             if (modal) modal.classList.add('hidden');
             window.currentBulletPickerBlockIdx = null;
+            window.currentBulletPickerParamKey = null;
         };
 
         window.selectBulletImage = function(imgName) {
             if (window.currentBulletPickerBlockIdx !== null) {
-                customCardMakerUpdateParam(window.currentBulletPickerBlockIdx, 'bulletImage', imgName);
+                customCardMakerUpdateParam(window.currentBulletPickerBlockIdx, window.currentBulletPickerParamKey || 'bulletImage', imgName);
             }
             closeBulletImagePicker();
         };
@@ -1655,11 +1694,13 @@ function getScriptForTab(tab) {
                             let bType = b.params.bulletType || 'normal';
                             let isLife = (bType === 'life');
                             let isTrail = (bType === 'trail');
+                            let isLaser = (bType === 'laser');
                             let isNormal = (bType === 'normal');
 
                             let customVarsHtml = '';
                             let cVars = b.params.customVars || {};
-                            let cvKeys = Object.keys(cVars);
+                            let accelVal = (cVars.accel !== undefined) ? cVars.accel : (cVars.acceleration !== undefined ? cVars.acceleration : '0');
+                            let cvKeys = Object.keys(cVars).filter(k => k !== 'accel' && k !== 'acceleration');
                             if (cvKeys.length > 0) {
                                 customVarsHtml = `<div style="margin-top:6px; padding:4px 6px; background:rgba(0,0,0,0.25); border-radius:4px; font-size:12px;">
                                     <span style="color:#00ffcc; font-weight:bold;">自作変数:</span>
@@ -1682,14 +1723,17 @@ function getScriptForTab(tab) {
                                     <option value="trail" ${bType === 'trail' ? 'selected' : ''}>軌跡弾 (trail)</option>
                                     <option value="laser" ${bType === 'laser' ? 'selected' : ''}>レーザー (laser)</option>
                                 </select>
-                                ${(isNormal || isLife) ? `
-                                    <span>画像:</span>
-                                    <button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx})" title="クリックして展開・画像を選択">
-                                        ${getBulletImageDisplayName(b.params.bulletImage)} ▾
-                                    </button>
-                                ` : ''}
-                                <span>半径:</span>
-                                <input type="text" list="val-suggestions" style="width:30px;" value="${b.params.radius || '6'}" onchange="customCardMakerUpdateParam(${idx}, 'radius', this.value)">
+                                <span>画像:</span>
+                                <button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx}, 'bulletImage')" title="クリックして展開・画像を選択">
+                                    ${getBulletImageDisplayName(b.params.bulletImage)} ▾
+                                </button>
+                                ${isLaser ? `
+                                    <span>太さ:</span>
+                                    <input type="text" list="val-suggestions" style="width:36px;" value="${b.params.laserWidth !== undefined ? b.params.laserWidth : '20'}" onchange="customCardMakerUpdateParam(${idx}, 'laserWidth', this.value)">
+                                ` : `
+                                    <span>半径:</span>
+                                    <input type="text" list="val-suggestions" style="width:30px;" value="${b.params.radius || '6'}" onchange="customCardMakerUpdateParam(${idx}, 'radius', this.value)">
+                                `}
                                 <span>判定:</span>
                                 <input type="text" placeholder="自動" list="val-suggestions" style="width:30px;" value="${b.params.hitRadius || ''}" onchange="customCardMakerUpdateParam(${idx}, 'hitRadius', this.value)">
                                 <select onchange="customCardMakerUpdateParam(${idx}, 'coordMode', this.value)">
@@ -1701,7 +1745,9 @@ function getScriptForTab(tab) {
                                 <span>透明度:</span>
                                 <input type="text" list="val-suggestions" style="width:30px;" value="${b.params.transparency !== undefined ? b.params.transparency : '0'}" onchange="customCardMakerUpdateParam(${idx}, 'transparency', this.value)">
                                 <span>速度:</span>
-                                <input type="text" list="val-suggestions" style="width:50px;" value="${b.params.speed !== undefined ? b.params.speed : '200'}" onchange="customCardMakerUpdateParam(${idx}, 'speed', this.value)">
+                                <input type="text" list="val-suggestions" style="width:50px;" value="${b.params.speed !== undefined ? b.params.speed : (isLaser ? '0' : '200')}" onchange="customCardMakerUpdateParam(${idx}, 'speed', this.value)">
+                                <span>加速度:</span>
+                                <input type="text" list="val-suggestions" style="width:44px;" value="${accelVal}" onchange="if (this.value.trim() === '' || this.value.trim() === '0') { customCardMakerDeleteBulletCustomVar(${idx}, 'accel'); customCardMakerDeleteBulletCustomVar(${idx}, 'acceleration'); } else { customCardMakerUpdateBulletCustomVar(${idx}, 'accel', this.value); }">
                                 <span>角度:</span>
                                 <input type="text" list="val-suggestions" style="width:50px;" value="${b.params.angle !== undefined ? b.params.angle : 'angle'}" onchange="customCardMakerUpdateParam(${idx}, 'angle', this.value)">
                                 <span>way数:</span>
@@ -1728,6 +1774,19 @@ function getScriptForTab(tab) {
                                     <span style="color:#ffff66;">縮み:</span>
                                     <input type="text" list="val-suggestions" style="width:30px;" value="${b.params.shrinkTime || '0.5'}" onchange="customCardMakerUpdateParam(${idx}, 'shrinkTime', this.value)">
                                     <label style="margin-left:4px; font-size:11px; cursor:pointer;"><input type="checkbox" ${b.params.round === 'true' || b.params.round === true || b.params.round === undefined ? 'checked' : ''} onchange="customCardMakerUpdateParam(${idx}, 'round', this.checked ? 'true' : 'false')">丸</label>
+                                ` : ''}
+                                ${isLaser ? `
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">長さ:</span><input type="text" list="val-suggestions" style="width:44px;" value="${b.params.laserLength !== undefined ? b.params.laserLength : '1200'}" onchange="customCardMakerUpdateParam(${idx}, 'laserLength', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">判定長:</span><input type="text" placeholder="自動" list="val-suggestions" style="width:44px;" value="${b.params.hitLength !== undefined ? b.params.hitLength : ''}" onchange="customCardMakerUpdateParam(${idx}, 'hitLength', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;" title="向き（角度）方向への見た目位置オフセット（正=前方 / 負=後方）"><span style="color:#66eeff;">前方:</span><input type="text" list="val-suggestions" style="width:38px;" value="${b.params.laserOffset !== undefined ? b.params.laserOffset : '0'}" onchange="customCardMakerUpdateParam(${idx}, 'laserOffset', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;" title="向き（角度）方向への当たり判定位置オフセット（正=前方 / 負=後方）"><span style="color:#66eeff;">判定前方:</span><input type="text" list="val-suggestions" style="width:38px;" value="${b.params.hitOffset !== undefined ? b.params.hitOffset : '0'}" onchange="customCardMakerUpdateParam(${idx}, 'hitOffset', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">予告:</span><input type="text" list="val-suggestions" style="width:34px;" value="${b.params.warningTime !== undefined ? b.params.warningTime : '1.0'}" onchange="customCardMakerUpdateParam(${idx}, 'warningTime', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">展開:</span><input type="text" list="val-suggestions" style="width:34px;" value="${b.params.growTime !== undefined ? b.params.growTime : '0.15'}" onchange="customCardMakerUpdateParam(${idx}, 'growTime', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">照射:</span><input type="text" list="val-suggestions" style="width:34px;" value="${b.params.activeTime !== undefined ? b.params.activeTime : '1.5'}" onchange="customCardMakerUpdateParam(${idx}, 'activeTime', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#66eeff;">収束:</span><input type="text" list="val-suggestions" style="width:34px;" value="${b.params.shrinkTime !== undefined ? b.params.shrinkTime : '0.2'}" onchange="customCardMakerUpdateParam(${idx}, 'shrinkTime', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#ffdd77;">予告太さ:</span><input type="text" list="val-suggestions" style="width:34px;" value="${b.params.warningWidth !== undefined ? b.params.warningWidth : '4'}" onchange="customCardMakerUpdateParam(${idx}, 'warningWidth', this.value)"></span>
+                                    <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;"><span style="color:#ffdd77;">予告画像:</span><button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx}, 'warningImage')" title="予告線に引き延ばす画像を選択">${getBulletImageDisplayName(b.params.warningImage !== undefined ? b.params.warningImage : 'whitesimple')} ▾</button></span>
+                                    <label style="margin-left:4px; font-size:11px; cursor:pointer; color:#ffdd77;" title="発射元に光玉（発射口）を描画します"><input type="checkbox" ${b.params.originOrb !== 'false' && b.params.originOrb !== false ? 'checked' : ''} onchange="customCardMakerUpdateParam(${idx}, 'originOrb', this.checked ? 'true' : 'false')">根元玉</label>
                                 ` : ''}
                                 <label style="margin-left:4px; font-size:11px; cursor:pointer;" title="ボム等の弾消し耐性（HP破壊やボムダメージは有効）"><input type="checkbox" ${(b.params.destroyResist === 'true' || b.params.destroyResist === true) ? 'checked' : ''} onchange="customCardMakerUpdateParam(${idx}, 'destroyResist', this.checked ? 'true' : 'false')">耐性</label>
                                 <label style="margin-left:4px; font-size:11px; cursor:pointer; color:#ffee77;" title="弾を加算合成（lighter）で描画して光らせます"><input type="checkbox" ${(b.params.blend === 'lighter' || b.params.blend === 'true' || b.params.blend === true || b.params.additive === 'true' || b.params.additive === true) ? 'checked' : ''} onchange="customCardMakerUpdateParam(${idx}, 'blend', this.checked ? 'lighter' : 'source-over')">加算合成</label>
@@ -1985,6 +2044,10 @@ function getScriptForTab(tab) {
                                 </select>
                                 <span>判定:</span>
                                 <input type="text" placeholder="自動" list="val-suggestions" style="width:30px;" value="${b.params.hitRadius || ''}" onchange="customCardMakerUpdateParam(${idx}, 'hitRadius', this.value)">
+                                <span>画像:</span>
+                                <button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx})" title="クリックして展開・画像を選択">
+                                    ${getBulletImageDisplayName(b.params.bulletImage)} ▾
+                                </button>
                                 ${renderBlockControls(idx)}
                             `;
                             break;
@@ -2028,6 +2091,10 @@ function getScriptForTab(tab) {
                                 </select>
                                 <span>判定:</span>
                                 <input type="text" placeholder="自動" list="val-suggestions" style="width:30px;" value="${b.params.hitRadius || ''}" onchange="customCardMakerUpdateParam(${idx}, 'hitRadius', this.value)">
+                                <span>画像:</span>
+                                <button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx})" title="クリックして展開・画像を選択">
+                                    ${getBulletImageDisplayName(b.params.bulletImage)} ▾
+                                </button>
                                 ${renderBlockControls(idx)}
                             `;
                             break;
@@ -2069,6 +2136,10 @@ function getScriptForTab(tab) {
                                 </select>
                                 <span>判定:</span>
                                 <input type="text" placeholder="自動" list="val-suggestions" style="width:30px;" value="${b.params.hitRadius || ''}" onchange="customCardMakerUpdateParam(${idx}, 'hitRadius', this.value)">
+                                <span>画像:</span>
+                                <button type="button" class="bullet-picker-btn" onclick="openBulletImagePicker(${idx})" title="クリックして展開・画像を選択">
+                                    ${getBulletImageDisplayName(b.params.bulletImage)} ▾
+                                </button>
                                 ${renderBlockControls(idx)}
                             `;
                             break;
@@ -3287,6 +3358,20 @@ function customCardMakerSwitchMode(mode) {
                             if (bp.shrinkTime) parts.push(`"shrinkTime": ${bp.shrinkTime}`);
                             if (bp.round !== undefined) parts.push(`"round": ${bp.round}`);
                         }
+                        if (bp.bulletType === 'laser') {
+                            if (bp.laserWidth !== undefined && bp.laserWidth !== '') parts.push(`"laserWidth": ${bp.laserWidth}`);
+                            if (bp.laserLength !== undefined && bp.laserLength !== '') parts.push(`"laserLength": ${bp.laserLength}`);
+                            if (bp.hitLength !== undefined && bp.hitLength !== '') parts.push(`"hitLength": ${bp.hitLength}`);
+                            if (bp.laserOffset !== undefined && bp.laserOffset !== '' && String(bp.laserOffset) !== '0') parts.push(`"laserOffset": ${bp.laserOffset}`);
+                            if (bp.hitOffset !== undefined && bp.hitOffset !== '' && String(bp.hitOffset) !== '0') parts.push(`"hitOffset": ${bp.hitOffset}`);
+                            if (bp.warningTime !== undefined && bp.warningTime !== '') parts.push(`"warningTime": ${bp.warningTime}`);
+                            if (bp.growTime !== undefined && bp.growTime !== '') parts.push(`"growTime": ${bp.growTime}`);
+                            if (bp.activeTime !== undefined && bp.activeTime !== '') parts.push(`"activeTime": ${bp.activeTime}`);
+                            if (bp.shrinkTime !== undefined && bp.shrinkTime !== '') parts.push(`"shrinkTime": ${bp.shrinkTime}`);
+                            if (bp.warningWidth !== undefined && bp.warningWidth !== '') parts.push(`"warningWidth": ${bp.warningWidth}`);
+                            if (bp.warningImage !== undefined && bp.warningImage !== '') parts.push(`"warningImage": "${bp.warningImage}"`);
+                            if (bp.originOrb === 'false' || bp.originOrb === false) parts.push(`"originOrb": false`);
+                        }
                         if (bp.transparency !== undefined && bp.transparency !== '' && String(bp.transparency) !== '0') {
                             parts.push(`"transparency": ${bp.transparency}`);
                         }
@@ -3405,7 +3490,8 @@ function customCardMakerSwitchMode(mode) {
                         let rnd = (b.params.round !== undefined && b.params.round !== '') ? String(b.params.round) : 'true';
                         let cm = b.params.coordMode || 'relative';
                         let hr = b.params.hitRadius || '';
-                        line = `${fnName}(${formatCodeColorArg(col)}, ${spd}, ${ang}, ${ox}, ${oy}, ${rad}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)})`;
+                        let img = b.params.bulletImage || 'none';
+                        line = `${fnName}(${formatCodeColorArg(col)}, ${spd}, ${ang}, ${ox}, ${oy}, ${rad}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)}${img !== 'none' ? `, "${img}"` : ''})`;
                         break;
                     }
                     case 'spawn_laser_way':
@@ -3425,7 +3511,8 @@ function customCardMakerSwitchMode(mode) {
                         let rnd = (b.params.round !== undefined && b.params.round !== '') ? String(b.params.round) : 'true';
                         let cm = b.params.coordMode || 'relative';
                         let hr = b.params.hitRadius || '';
-                        line = `${fnName}(${formatCodeColorArg(col)}, ${rad}, ${spd}, ${ang}, ${cnt}, ${spr}, ${ox}, ${oy}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)})`;
+                        let img = b.params.bulletImage || 'none';
+                        line = `${fnName}(${formatCodeColorArg(col)}, ${rad}, ${spd}, ${ang}, ${cnt}, ${spr}, ${ox}, ${oy}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)}${img !== 'none' ? `, "${img}"` : ''})`;
                         break;
                     }
                     case 'spawn_laser_ring':
@@ -3444,7 +3531,8 @@ function customCardMakerSwitchMode(mode) {
                         let rnd = (b.params.round !== undefined && b.params.round !== '') ? String(b.params.round) : 'true';
                         let cm = b.params.coordMode || 'relative';
                         let hr = b.params.hitRadius || '';
-                        line = `${fnName}(${formatCodeColorArg(col)}, ${rad}, ${spd}, ${ang}, ${cnt}, ${ox}, ${oy}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)})`;
+                        let img = b.params.bulletImage || 'none';
+                        line = `${fnName}(${formatCodeColorArg(col)}, ${rad}, ${spd}, ${ang}, ${cnt}, ${ox}, ${oy}, ${gt}, ${kt}, ${st}, "${rnd}", "${cm}", ${formatCodeColorArg(hr)}${img !== 'none' ? `, "${img}"` : ''})`;
                         break;
                     }
                     case 'spawn_beam':
@@ -3681,9 +3769,22 @@ function customCardMakerSwitchMode(mode) {
                 keepTime: '0.3',
                 shrinkTime: '0.5',
                 round: 'true',
+                laserWidth: '20',
+                laserLength: '1200',
+                hitLength: '',
+                laserOffset: '0',
+                hitOffset: '0',
+                warningTime: '1.0',
+                activeTime: '1.5',
+                warningWidth: '4',
+                warningImage: 'whitesimple',
+                originOrb: 'true',
                 transparency: '0',
                 customVars: {}
             };
+            let _hasSpeed = false;
+            let _hasGrowTime = false;
+            let _hasShrinkTime = false;
 
             if (!argsStr || !argsStr.trim()) return result;
 
@@ -3800,6 +3901,7 @@ function customCardMakerSwitchMode(mode) {
                         break;
                     case 'speed':
                         result.speed = v;
+                        _hasSpeed = true;
                         break;
                     case 'angle':
                         result.angle = v;
@@ -3865,16 +3967,74 @@ function customCardMakerSwitchMode(mode) {
                         result.distanceType = vUnquoted || 'total';
                         break;
                     case 'growTime':
+                    case 'growtime':
                         result.growTime = v;
+                        _hasGrowTime = true;
                         break;
                     case 'keepTime':
+                    case 'keeptime':
                         result.keepTime = v;
                         break;
                     case 'shrinkTime':
+                    case 'shrinktime':
                         result.shrinkTime = v;
+                        _hasShrinkTime = true;
                         break;
                     case 'round':
                         result.round = v;
+                        break;
+                    case 'laserWidth':
+                    case 'laserwidth':
+                    case 'width':
+                        result.laserWidth = v;
+                        break;
+                    case 'laserLength':
+                    case 'laserlength':
+                    case 'length':
+                        result.laserLength = v;
+                        break;
+                    case 'hitLength':
+                    case 'hitlength':
+                    case 'laserHitLength':
+                    case 'laserhitlength':
+                        result.hitLength = v;
+                        break;
+                    case 'laserOffset':
+                    case 'laseroffset':
+                    case 'forwardOffset':
+                    case 'forwardoffset':
+                        result.laserOffset = v;
+                        break;
+                    case 'hitOffset':
+                    case 'hitoffset':
+                    case 'laserHitOffset':
+                    case 'laserhitoffset':
+                    case 'hitForwardOffset':
+                        result.hitOffset = v;
+                        break;
+                    case 'warningTime':
+                    case 'warningtime':
+                    case 'warnTime':
+                        result.warningTime = v;
+                        break;
+                    case 'activeTime':
+                    case 'activetime':
+                        result.activeTime = v;
+                        break;
+                    case 'warningWidth':
+                    case 'warningwidth':
+                    case 'warnWidth':
+                        result.warningWidth = v;
+                        break;
+                    case 'warningImage':
+                    case 'warningimage':
+                    case 'warnImage':
+                        result.warningImage = vUnquoted || 'none';
+                        break;
+                    case 'originOrb':
+                    case 'originorb':
+                    case 'muzzleOrb':
+                        result.originOrb = (v === 'false' || v === false || vUnquoted === 'false') ? 'false' : 'true';
                         break;
                     case 'transparency':
                     case 'alpha':
@@ -3886,6 +4046,12 @@ function customCardMakerSwitchMode(mode) {
                         result.customVars[k] = v;
                         break;
                 }
+            }
+
+            if (result.bulletType === 'laser') {
+                if (!_hasSpeed) result.speed = '0';
+                if (!_hasGrowTime) result.growTime = '0.15';
+                if (!_hasShrinkTime) result.shrinkTime = '0.2';
             }
 
             return result;
@@ -4359,7 +4525,8 @@ function customCardMakerSwitchMode(mode) {
                                 shrinkTime: args[8] || '0.5',
                                 round: args[9] || 'true',
                                 coordMode: args[10] || 'relative',
-                                hitRadius: (args[11] !== undefined && args[11] !== '""') ? args[11] : ''
+                                hitRadius: (args[11] !== undefined && args[11] !== '""') ? args[11] : '',
+                                bulletImage: (args[12] !== undefined && args[12] !== '""') ? args[12] : 'none'
                             },
                             indent
                         };
@@ -4405,7 +4572,8 @@ function customCardMakerSwitchMode(mode) {
                                 shrinkTime: hasTrailArgs ? args[10] : '0.5',
                                 round: hasTrailArgs ? args[11] : 'true',
                                 coordMode: hasTrailArgs ? (args[12] || 'relative') : (args[8] || 'relative'),
-                                hitRadius: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : '') : ((args[9] !== undefined && args[9] !== '""') ? args[9] : '')
+                                hitRadius: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : '') : ((args[9] !== undefined && args[9] !== '""') ? args[9] : ''),
+                                bulletImage: hasTrailArgs ? ((args[14] !== undefined && args[14] !== '""') ? args[14] : 'none') : 'none'
                             },
                             indent
                         };
@@ -4431,7 +4599,8 @@ function customCardMakerSwitchMode(mode) {
                                 shrinkTime: hasTrailArgs ? args[9] : '0.5',
                                 round: hasTrailArgs ? args[10] : 'true',
                                 coordMode: hasTrailArgs ? (args[11] || 'relative') : (args[7] || 'relative'),
-                                hitRadius: hasTrailArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : '') : ((args[8] !== undefined && args[8] !== '""') ? args[8] : '')
+                                hitRadius: hasTrailArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : '') : ((args[8] !== undefined && args[8] !== '""') ? args[8] : ''),
+                                bulletImage: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : 'none') : 'none'
                             },
                             indent
                         };
@@ -4855,7 +5024,8 @@ function customCardMakerSwitchMode(mode) {
                             shrinkTime: hasNewArgs ? args[8] : (args[7] || '0.5'),
                             round: hasNewArgs ? args[9] : 'true',
                             coordMode: hasNewArgs ? args[10] : (args.length >= 9 ? args[8] : 'relative'),
-                            hitRadius: hasNewArgs ? ((args[11] !== undefined && args[11] !== '""') ? args[11] : '') : ((args.length >= 10 && args[9] !== '""') ? args[9] : '')
+                            hitRadius: hasNewArgs ? ((args[11] !== undefined && args[11] !== '""') ? args[11] : '') : ((args.length >= 10 && args[9] !== '""') ? args[9] : ''),
+                            bulletImage: hasNewArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : 'none') : 'none'
                         },
                         indent: indent
                     };
@@ -4885,7 +5055,8 @@ function customCardMakerSwitchMode(mode) {
                             shrinkTime: hasNewArgs ? args[8] : (args[7] || '0.5'),
                             round: hasNewArgs ? args[9] : 'true',
                             coordMode: hasNewArgs ? args[10] : (args.length >= 9 ? args[8] : 'relative'),
-                            hitRadius: hasNewArgs ? ((args[11] !== undefined && args[11] !== '""') ? args[11] : '') : ((args.length >= 10 && args[9] !== '""') ? args[9] : '')
+                            hitRadius: hasNewArgs ? ((args[11] !== undefined && args[11] !== '""') ? args[11] : '') : ((args.length >= 10 && args[9] !== '""') ? args[9] : ''),
+                            bulletImage: hasNewArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : 'none') : 'none'
                         },
                         indent: indent
                     };
@@ -4943,7 +5114,8 @@ function customCardMakerSwitchMode(mode) {
                             shrinkTime: hasTrailArgs ? args[10] : '0.5',
                             round: hasTrailArgs ? args[11] : 'true',
                             coordMode: hasTrailArgs ? (args[12] || 'relative') : (args[8] || 'relative'),
-                            hitRadius: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : '') : ((args[9] !== undefined && args[9] !== '""') ? args[9] : '')
+                            hitRadius: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : '') : ((args[9] !== undefined && args[9] !== '""') ? args[9] : ''),
+                            bulletImage: hasTrailArgs ? ((args[14] !== undefined && args[14] !== '""') ? args[14] : 'none') : 'none'
                         },
                         indent: indent
                     };
@@ -4975,7 +5147,8 @@ function customCardMakerSwitchMode(mode) {
                             shrinkTime: hasTrailArgs ? args[9] : '0.5',
                             round: hasTrailArgs ? args[10] : 'true',
                             coordMode: hasTrailArgs ? (args[11] || 'relative') : (args[7] || 'relative'),
-                            hitRadius: hasTrailArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : '') : ((args[8] !== undefined && args[8] !== '""') ? args[8] : '')
+                            hitRadius: hasTrailArgs ? ((args[12] !== undefined && args[12] !== '""') ? args[12] : '') : ((args[8] !== undefined && args[8] !== '""') ? args[8] : ''),
+                            bulletImage: hasTrailArgs ? ((args[13] !== undefined && args[13] !== '""') ? args[13] : 'none') : 'none'
                         },
                         indent: indent
                     };
