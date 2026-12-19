@@ -9,6 +9,1291 @@ function applyEasing(t, easing) {
     return t; // linear
 }
 
+// ==========================================
+// 図形弾幕ジェネレータ (shape / spawnShape)
+// ==========================================
+window.DanmakuShapes = (function() {
+    const SHAPE_ALIASES = {
+        'circle': 'circle', '円': 'circle', 'ring': 'circle',
+        'ellipse': 'ellipse', '楕円': 'ellipse', 'oval': 'ellipse',
+        'triangle': 'triangle', '三角': 'triangle', '三角形': 'triangle', 'tri': 'triangle',
+        'square': 'square', '四角': 'square', '四角形': 'square', '正方形': 'square', 'rect': 'square', 'rectangle': 'square',
+        'diamond': 'diamond', 'ひし形': 'diamond', '菱形': 'diamond', 'rhombus': 'diamond',
+        'pentagon': 'pentagon', '五角形': 'pentagon',
+        'hexagon': 'hexagon', '六角形': 'hexagon', 'hex': 'hexagon',
+        'octagon': 'octagon', '八角形': 'octagon',
+        'polygon': 'polygon', '多角形': 'polygon', 'ngon': 'polygon', 'poly': 'polygon',
+        'star': 'star', '星': 'star', 'star5': 'star',
+        'star4': 'star4', '四芒星': 'star4', '十字星': 'star4', 'sparkle': 'star4',
+        'pentagram': 'pentagram', '五芒星': 'pentagram', '魔法星': 'pentagram', '一筆星': 'pentagram',
+        'hexagram': 'hexagram', '六芒星': 'hexagram', 'star6': 'hexagram', 'ダビデの星': 'hexagram',
+        'heart': 'heart', 'ハート': 'heart',
+        'cross': 'cross', '十字': 'cross', 'クロス': 'cross', 'plus': 'cross',
+        'x': 'x', 'バツ': 'x', '斜め十字': 'x', 'xmark': 'x',
+        'flower': 'flower', '花': 'flower', 'バラ': 'flower', 'rose': 'flower', 'petal': 'flower',
+        'butterfly': 'butterfly', '蝶': 'butterfly', 'バタフライ': 'butterfly',
+        'crescent': 'crescent', '三日月': 'crescent', '月': 'crescent', 'moon': 'crescent',
+        'infinity': 'infinity', '無限': 'infinity', 'リボン': 'infinity', 'lemniscate': 'infinity', '8': 'infinity',
+        'spiral': 'spiral', '渦巻き': 'spiral', '螺旋': 'spiral',
+        'wave': 'wave', '波': 'wave', 'サイン波': 'wave', 'sine': 'wave',
+        'arrow': 'arrow', '矢印': 'arrow',
+        'line': 'line', '直線': 'line', '線': 'line',
+        'arc': 'arc', '弧': 'arc', '円弧': 'arc',
+        'grid': 'grid', '格子': 'grid', 'グリッド': 'grid'
+    };
+
+    const MODE_ALIASES = {
+        'expand': 'expand', 'spread': 'expand', '拡大': 'expand', '放射': 'expand', 'bloom': 'expand',
+        'move': 'move', 'shift': 'move', 'fly': 'move', 'launch': 'move', '平行移動': 'move', '塊移動': 'move',
+        'place': 'place', 'static': 'place', 'fixed': 'place', 'stay': 'place', '配置': 'place', '設置': 'place',
+        'outward': 'outward', 'burst': 'outward', '外向き': 'outward', '等速拡散': 'outward',
+        'inward': 'inward', 'implode': 'inward', '収束': 'inward', '内向き': 'inward',
+        'normal': 'normal', '法線': 'normal', '垂直': 'normal',
+        'tangent': 'tangent', 'swirl': 'tangent', 'spin': 'tangent', '接線': 'tangent', '回転': 'tangent',
+        'draw': 'draw', 'trace': 'draw', 'sequential': 'draw', '一筆書き': 'draw', '順番': 'draw', '順番描画': 'draw'
+    };
+
+    const DIR_KEYWORDS = {
+        'right': 0, '右': 0,
+        'down': 90, '下': 90, 'bottom': 90,
+        'left': 180, '左': 180,
+        'up': -90, '上': -90, 'top': -90,
+        'player': 'target', 'target': 'target', 'aim': 'target', '自機': 'target', '自機狙い': 'target'
+    };
+
+    const BULLET_DIR_ALIASES = {
+        'auto': 'auto', '自動': 'auto',
+        'outward': 'outward', 'out': 'outward', '外向き': 'outward',
+        'inward': 'inward', 'in': 'inward', '内向き': 'inward',
+        'tangent': 'tangent', '接線': 'tangent',
+        'normal': 'normal', '法線': 'normal',
+        'shape': 'shape', 'same': 'shape', '図形向き': 'shape', '進行方向': 'move', 'move': 'move',
+        'target': 'target', 'player': 'target', 'aim': 'target', '自機': 'target'
+    };
+
+    const SHAPE_NON_CUSTOM_KEYS = new Set([
+        'shape', 'form', 'kind', 'figure',
+        'mode', 'emitMode', 'emitmode', 'pattern', 'spawnMode', 'spawnmode',
+        'count', 'way', 'size', 'scale', 'shapeRadius', 'shaperadius', 'shapeSize', 'shapesize',
+        'angle', 'shapeAngle', 'shapeangle', 'rotation', 'rot', 'facing', 'dir',
+        'moveAngle', 'moveangle', 'flyAngle', 'flyangle', 'velocityAngle', 'velocityangle',
+        'twist', 'angleOffset', 'angleoffset', 'spinAngle', 'spinangle',
+        'bulletDir', 'bulletdir', 'spriteDir', 'spritedir', 'bulletAngleMode', 'bulletanglemode',
+        'sides', 'corners', 'points', 'petals', 'n', 'step', 'jump',
+        'innerRatio', 'innerratio', 'inner', 'turns', 'cycles', 'arcAngle', 'arcangle', 'spread', 'distance',
+        'aspect', 'scaleX', 'scalex', 'scaleY', 'scaley', 'flipX', 'flipx', 'flipY', 'flipy',
+        'rows', 'cols', 'layers', 'fill', 'reverse', 'ccw', 'cw',
+        'interval', 'drawInterval', 'drawinterval', 'drawStep', 'drawstep',
+        'drawMode', 'drawmode', 'wait', 'follow', 'hold', 'holdFrames', 'holdframes', 'waitLaunch', 'waitlaunch', 'holdUntilDone', 'freezeUntilDone',
+        'type', 'bulletType', 'image', 'bulletImage', 'speed', 'radius', 'hitRadius',
+        'coordMode', 'isAbsolute', 'x', 'offsetX', 'y', 'offsetY', 'color', 'health', 'hp', 'life',
+        'destroyResist', 'resist', 'growTime', 'growtime', 'keepTime', 'keeptime', 'shrinkTime', 'shrinktime', 'round',
+        'laserWidth', 'laserwidth', 'width', 'laserLength', 'laserlength', 'length',
+        'hitLength', 'hitlength', 'laserHitLength', 'laserhitlength',
+        'laserOffset', 'laseroffset', 'forwardOffset', 'forwardoffset',
+        'hitOffset', 'hitoffset', 'laserHitOffset', 'laserhitoffset', 'hitForwardOffset',
+        'warningTime', 'warningtime', 'warnTime', 'activeTime', 'activetime',
+        'warningWidth', 'warningwidth', 'warnWidth', 'warningImage', 'warningimage', 'warnImage',
+        'originOrb', 'originorb', 'muzzleOrb',
+        'transparency', 'alpha', 'opacity', 'blend', 'blendMode', 'blendmode', 'additive', 'isAdditive',
+        'customVars', 'id', 'children', 'compiledFn', 'params', 'indent'
+    ]);
+
+    function stripQuotes(val) {
+        let s = String(val === undefined || val === null ? '' : val).trim();
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")) || (s.startsWith('`') && s.endsWith('`'))) {
+            return s.substring(1, s.length - 1);
+        }
+        return s;
+    }
+
+    function resolveKeywordOrVar(rawVal, aliasMap, vars, fallback) {
+        if (rawVal === undefined || rawVal === null || rawVal === '') return fallback;
+        let s = stripQuotes(rawVal);
+        let low = s.toLowerCase();
+        if (aliasMap[s] !== undefined) return aliasMap[s];
+        if (aliasMap[low] !== undefined) return aliasMap[low];
+        if (vars && Object.prototype.hasOwnProperty.call(vars, s) && vars[s] !== undefined) {
+            let vStr = stripQuotes(vars[s]);
+            let vLow = vStr.toLowerCase();
+            if (aliasMap[vStr] !== undefined) return aliasMap[vStr];
+            if (aliasMap[vLow] !== undefined) return aliasMap[vLow];
+            return vLow || fallback;
+        }
+        return low || fallback;
+    }
+
+    function resolveBool(val, vars, defaultVal) {
+        if (val === undefined || val === null || val === '') return defaultVal;
+        if (typeof val === 'boolean') return val;
+        let s = stripQuotes(val).toLowerCase();
+        if (s === 'true' || s === '1' || s === 'yes') return true;
+        if (s === 'false' || s === '0' || s === 'no') return false;
+        let n = evalExpr(val, vars);
+        if (typeof n === 'boolean') return n;
+        if (typeof n === 'number' && Number.isFinite(n)) return n !== 0;
+        return defaultVal;
+    }
+
+    function resolveAngleValue(rawVal, fallbackAngle, centerX, centerY, target, isPlayerSide, canvas, vars) {
+        if (rawVal === undefined || rawVal === null || rawVal === '') return fallbackAngle;
+        let s = stripQuotes(rawVal);
+        let low = s.toLowerCase();
+        let kw = DIR_KEYWORDS[s] !== undefined ? DIR_KEYWORDS[s] : DIR_KEYWORDS[low];
+        if (kw === undefined && vars && Object.prototype.hasOwnProperty.call(vars, s) && typeof vars[s] === 'string') {
+            let vs = stripQuotes(vars[s]);
+            let vLow = vs.toLowerCase();
+            kw = DIR_KEYWORDS[vs] !== undefined ? DIR_KEYWORDS[vs] : DIR_KEYWORDS[vLow];
+        }
+        if (kw === 'target') {
+            let tgt = target || (typeof player !== 'undefined' ? player : { x: centerX, y: centerY + 100 });
+            let dx = tgt.x - centerX;
+            let dy = isPlayerSide ? (centerY - tgt.y) : (tgt.y - centerY);
+            return Math.atan2(dy, dx) * 180 / Math.PI;
+        }
+        if (typeof kw === 'number') return kw;
+        let num = Number(evalExpr(rawVal, vars));
+        return Number.isFinite(num) ? num : fallbackAngle;
+    }
+
+    function normalizePolyPoints(pts, centerBox) {
+        if (!pts || pts.length === 0) return pts;
+        let cx = 0, cy = 0;
+        if (centerBox) {
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (let i = 0; i < pts.length; i++) {
+                if (pts[i][0] < minX) minX = pts[i][0];
+                if (pts[i][0] > maxX) maxX = pts[i][0];
+                if (pts[i][1] < minY) minY = pts[i][1];
+                if (pts[i][1] > maxY) maxY = pts[i][1];
+            }
+            cx = (minX + maxX) * 0.5;
+            cy = (minY + maxY) * 0.5;
+        }
+        let maxR = 0;
+        for (let i = 0; i < pts.length; i++) {
+            let x = pts[i][0] - cx;
+            let y = pts[i][1] - cy;
+            let r = Math.hypot(x, y);
+            if (r > maxR) maxR = r;
+        }
+        if (maxR < 1e-6) maxR = 1;
+        return pts.map(p => [(p[0] - cx) / maxR, (p[1] - cy) / maxR]);
+    }
+
+    function computeSignedArea(verts) {
+        let a = 0;
+        for (let i = 0; i < verts.length; i++) {
+            let p0 = verts[i];
+            let p1 = verts[(i + 1) % verts.length];
+            a += p0[0] * p1[1] - p1[0] * p0[1];
+        }
+        return a * 0.5;
+    }
+
+    function samplePolyline(verts, count, closed, edgeOffset) {
+        const out = [];
+        if (!verts || verts.length === 0 || count <= 0) return out;
+        if (verts.length === 1) {
+            for (let i = 0; i < count; i++) {
+                out.push({ x: verts[0][0], y: verts[0][1], tx: 1, ty: 0, nx: 1, ny: 0, edge: edgeOffset || 0 });
+            }
+            return out;
+        }
+        const segs = [];
+        const segCount = closed ? verts.length : verts.length - 1;
+        const area = closed ? computeSignedArea(verts) : 0;
+        const normalSign = (closed && area < 0) ? -1 : 1;
+        let totalLen = 0;
+        for (let i = 0; i < segCount; i++) {
+            let p0 = verts[i];
+            let p1 = verts[(i + 1) % verts.length];
+            let dx = p1[0] - p0[0];
+            let dy = p1[1] - p0[1];
+            let len = Math.hypot(dx, dy);
+            if (len < 1e-8) continue;
+            let tx = dx / len;
+            let ty = dy / len;
+            let nx = ty * normalSign;
+            let ny = -tx * normalSign;
+            segs.push({ x0: p0[0], y0: p0[1], x1: p1[0], y1: p1[1], len, cumStart: totalLen, tx, ty, nx, ny, edge: (edgeOffset || 0) + i });
+            totalLen += len;
+        }
+        if (segs.length === 0 || totalLen < 1e-8) {
+            out.push({ x: verts[0][0], y: verts[0][1], tx: 1, ty: 0, nx: 1, ny: 0, edge: edgeOffset || 0 });
+            return out;
+        }
+        let sIdx = 0;
+        for (let i = 0; i < count; i++) {
+            let dist = closed
+                ? (i / count) * totalLen
+                : (count === 1 ? totalLen * 0.5 : (i / (count - 1)) * totalLen);
+            while (sIdx < segs.length - 1 && dist > segs[sIdx].cumStart + segs[sIdx].len) {
+                sIdx++;
+            }
+            let seg = segs[sIdx];
+            let localT = Math.max(0, Math.min(1, (dist - seg.cumStart) / seg.len));
+            let px = seg.x0 + (seg.x1 - seg.x0) * localT;
+            let py = seg.y0 + (seg.y1 - seg.y0) * localT;
+            let nx = seg.nx, ny = seg.ny;
+            if (!closed && Math.hypot(px, py) > 1e-4) {
+                if (px * nx + py * ny < 0) {
+                    nx = -nx;
+                    ny = -ny;
+                }
+            }
+            out.push({ x: px, y: py, tx: seg.tx, ty: seg.ty, nx, ny, edge: seg.edge });
+        }
+        return out;
+    }
+
+    function sampleComponents(components, totalCount) {
+        if (!components || components.length === 0 || totalCount <= 0) return [];
+        const lengths = components.map(comp => {
+            let v = comp.verts;
+            let n = comp.closed ? v.length : v.length - 1;
+            let len = 0;
+            for (let i = 0; i < n; i++) {
+                let a = v[i], b = v[(i + 1) % v.length];
+                len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+            }
+            return Math.max(len, 1e-6);
+        });
+        const sumLen = lengths.reduce((a, b) => a + b, 0);
+        const raw = lengths.map(l => (l / sumLen) * totalCount);
+        const counts = raw.map(r => Math.floor(r));
+        let assigned = counts.reduce((a, b) => a + b, 0);
+        const order = raw.map((r, i) => ({ i, rem: r - counts[i] })).sort((a, b) => b.rem - a.rem);
+        for (let k = 0; k < totalCount - assigned; k++) {
+            counts[order[k % order.length].i]++;
+        }
+        const result = [];
+        let edgeOffset = 0;
+        for (let i = 0; i < components.length; i++) {
+            if (counts[i] > 0) {
+                let pts = samplePolyline(components[i].verts, counts[i], components[i].closed, edgeOffset);
+                for (let j = 0; j < pts.length; j++) result.push(pts[j]);
+            }
+            edgeOffset += components[i].closed ? components[i].verts.length : Math.max(1, components[i].verts.length - 1);
+        }
+        return result;
+    }
+
+    function buildRegularPolygon(sides, startAngleRad) {
+        const verts = [];
+        const n = Math.max(3, Math.round(sides));
+        const base = startAngleRad || 0;
+        for (let i = 0; i < n; i++) {
+            let a = base + (i / n) * Math.PI * 2;
+            verts.push([Math.cos(a), Math.sin(a)]);
+        }
+        return verts;
+    }
+
+    function generateBasePoints(shapeKey, count, opts) {
+        const sides = opts.sides;
+        const innerRatio = opts.innerRatio;
+        const turns = opts.turns;
+        const arcAngle = opts.arcAngle;
+        const aspect = opts.aspect;
+
+        switch (shapeKey) {
+            case 'circle': {
+                const pts = [];
+                for (let i = 0; i < count; i++) {
+                    let a = (i / count) * Math.PI * 2;
+                    let c = Math.cos(a), s = Math.sin(a);
+                    pts.push({ x: c, y: s, tx: -s, ty: c, nx: c, ny: s, edge: 0 });
+                }
+                return pts;
+            }
+            case 'ellipse': {
+                const ry = Number.isFinite(aspect) && aspect > 0 ? aspect : 0.6;
+                const dense = [];
+                const M = 256;
+                for (let i = 0; i < M; i++) {
+                    let a = (i / M) * Math.PI * 2;
+                    dense.push([Math.cos(a), Math.sin(a) * ry]);
+                }
+                return samplePolyline(dense, count, true, 0);
+            }
+            case 'triangle':
+                return samplePolyline(buildRegularPolygon(3, 0), count, true, 0);
+            case 'square': {
+                const ry = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
+                const d = Math.SQRT1_2;
+                const verts = [[d, -d * ry], [d, d * ry], [-d, d * ry], [-d, -d * ry]];
+                return samplePolyline(normalizePolyPoints(verts, false), count, true, 0);
+            }
+            case 'diamond': {
+                const ry = Number.isFinite(aspect) && aspect > 0 ? aspect : 0.62;
+                const verts = [[1, 0], [0, ry], [-1, 0], [0, -ry]];
+                return samplePolyline(verts, count, true, 0);
+            }
+            case 'pentagon':
+                return samplePolyline(buildRegularPolygon(5, 0), count, true, 0);
+            case 'hexagon':
+                return samplePolyline(buildRegularPolygon(6, 0), count, true, 0);
+            case 'octagon':
+                return samplePolyline(buildRegularPolygon(8, 0), count, true, 0);
+            case 'polygon': {
+                const n = Number.isFinite(sides) && sides >= 3 ? Math.min(32, Math.round(sides)) : 5;
+                return samplePolyline(buildRegularPolygon(n, 0), count, true, 0);
+            }
+            case 'star':
+            case 'star4': {
+                const defaultN = (shapeKey === 'star4') ? 4 : 5;
+                const n = Number.isFinite(sides) && sides >= 3 ? Math.min(24, Math.round(sides)) : defaultN;
+                const defaultInner = (shapeKey === 'star4') ? 0.3 : 0.42;
+                const ir = Number.isFinite(innerRatio) ? Math.max(0.08, Math.min(0.95, innerRatio)) : defaultInner;
+                const verts = [];
+                for (let i = 0; i < n * 2; i++) {
+                    let a = (i / (n * 2)) * Math.PI * 2;
+                    let r = (i % 2 === 0) ? 1.0 : ir;
+                    verts.push([Math.cos(a) * r, Math.sin(a) * r]);
+                }
+                return samplePolyline(verts, count, true, 0);
+            }
+            case 'pentagram': {
+                const n = Number.isFinite(sides) && sides >= 5 ? Math.min(24, Math.round(sides)) : 5;
+                let step = Number.isFinite(opts.jump) && opts.jump >= 2 ? Math.round(opts.jump) : Math.floor((n - 1) / 2);
+                if (step >= n) step = 2;
+                const visited = new Array(n).fill(false);
+                const comps = [];
+                for (let start = 0; start < n; start++) {
+                    if (visited[start]) continue;
+                    const cycle = [];
+                    let cur = start;
+                    while (!visited[cur]) {
+                        visited[cur] = true;
+                        let a = (cur / n) * Math.PI * 2;
+                        cycle.push([Math.cos(a), Math.sin(a)]);
+                        cur = (cur + step) % n;
+                    }
+                    if (cycle.length >= 2) comps.push({ verts: cycle, closed: true });
+                }
+                return sampleComponents(comps, count);
+            }
+            case 'hexagram': {
+                const comps = [
+                    { verts: buildRegularPolygon(3, 0), closed: true },
+                    { verts: buildRegularPolygon(3, Math.PI / 3), closed: true }
+                ];
+                return sampleComponents(comps, count);
+            }
+            case 'heart': {
+                const M = 360;
+                const dense = [];
+                for (let i = 0; i < M; i++) {
+                    let t = (i / M) * Math.PI * 2;
+                    let hx = 16 * Math.pow(Math.sin(t), 3);
+                    let hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                    // 90度回転で正立・下向き先端になるよう、ローカル基準は先端を +X (0度) に配置
+                    dense.push([hy, -hx]);
+                }
+                return samplePolyline(normalizePolyPoints(dense, true), count, true, 0);
+            }
+            case 'cross':
+            case 'x': {
+                const rot = (shapeKey === 'x') ? Math.PI / 4 : 0;
+                const cosR = Math.cos(rot), sinR = Math.sin(rot);
+                const pts = [];
+                const hasCenter = (count % 2 === 1);
+                const rem = hasCenter ? count - 1 : count;
+                if (hasCenter) {
+                    pts.push({ x: 0, y: 0, tx: cosR, ty: sinR, nx: -sinR, ny: cosR, edge: 0 });
+                }
+                const arms = [
+                    [cosR, sinR],
+                    [-sinR, cosR],
+                    [-cosR, -sinR],
+                    [sinR, -cosR]
+                ];
+                const basePerArm = Math.floor(rem / 4);
+                const extra = rem % 4;
+                for (let a = 0; a < 4; a++) {
+                    const nArm = basePerArm + (a < extra ? 1 : 0);
+                    const ax = arms[a][0], ay = arms[a][1];
+                    for (let k = 1; k <= nArm; k++) {
+                        let r = hasCenter ? (k / nArm) : ((k - 0.5) / nArm);
+                        pts.push({ x: ax * r, y: ay * r, tx: ax, ty: ay, nx: -ay, ny: ax, edge: a });
+                    }
+                }
+                return pts;
+            }
+            case 'flower': {
+                const petals = Number.isFinite(sides) && sides >= 2 ? Math.min(20, Math.round(sides)) : 5;
+                const ir = Number.isFinite(innerRatio) ? Math.max(0.05, Math.min(0.9, innerRatio)) : 0.28;
+                const M = 360;
+                const dense = [];
+                for (let i = 0; i < M; i++) {
+                    let t = (i / M) * Math.PI * 2;
+                    let r = ir + (1 - ir) * Math.pow(0.5 + 0.5 * Math.cos(petals * t), 0.75);
+                    dense.push([Math.cos(t) * r, Math.sin(t) * r]);
+                }
+                return samplePolyline(dense, count, true, 0);
+            }
+            case 'butterfly': {
+                const M = 420;
+                const dense = [];
+                for (let i = 0; i < M; i++) {
+                    let t = (i / M) * Math.PI * 2;
+                    let r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t);
+                    dense.push([Math.cos(t) * r, Math.sin(t) * r]);
+                }
+                return samplePolyline(normalizePolyPoints(dense, true), count, true, 0);
+            }
+            case 'crescent': {
+                const tipAngle = 122 * Math.PI / 180;
+                const thickness = Number.isFinite(innerRatio) ? Math.max(0.15, Math.min(0.85, 1 - innerRatio)) : 0.58;
+                const innerApexX = 1 - thickness;
+                const ax = Math.cos(tipAngle), ay = Math.sin(tipAngle);
+                // 内側円弧: (cx, 0) を中心とし (ax, ay) と (innerApexX, 0) を通る円
+                const denom = 2 * (innerApexX - ax);
+                const cx = Math.abs(denom) > 1e-5 ? (innerApexX * innerApexX - ax * ax - ay * ay) / denom : -0.4;
+                const rIn = Math.abs(innerApexX - cx);
+                const innerTipAng = Math.atan2(ay, ax - cx);
+                const dense = [];
+                const M1 = 140, M2 = 140;
+                for (let i = 0; i <= M1; i++) {
+                    let a = -tipAngle + (2 * tipAngle) * (i / M1);
+                    dense.push([Math.cos(a), Math.sin(a)]);
+                }
+                for (let i = 1; i < M2; i++) {
+                    let a = innerTipAng - (2 * innerTipAng) * (i / M2);
+                    dense.push([cx + Math.cos(a) * rIn, Math.sin(a) * rIn]);
+                }
+                return samplePolyline(normalizePolyPoints(dense, false), count, true, 0);
+            }
+            case 'infinity': {
+                const yBoost = Number.isFinite(aspect) && aspect > 0 ? aspect * 2 : 1.3;
+                const M = 360;
+                const dense = [];
+                for (let i = 0; i < M; i++) {
+                    let t = (i / M) * Math.PI * 2;
+                    let s = Math.sin(t), c = Math.cos(t);
+                    let denom = 1 + s * s;
+                    dense.push([c / denom, (s * c / denom) * yBoost]);
+                }
+                return samplePolyline(normalizePolyPoints(dense, false), count, true, 0);
+            }
+            case 'spiral': {
+                const tCount = Number.isFinite(turns) && turns > 0 ? Math.min(10, turns) : 2;
+                const M = 360;
+                const dense = [];
+                for (let i = 0; i <= M; i++) {
+                    let u = i / M;
+                    let theta = u * tCount * Math.PI * 2;
+                    let r = 0.12 + 0.88 * u;
+                    dense.push([Math.cos(theta) * r, Math.sin(theta) * r]);
+                }
+                return samplePolyline(dense, count, false, 0);
+            }
+            case 'wave': {
+                const cycles = Number.isFinite(turns) && turns > 0 ? Math.min(12, turns) : 2;
+                const amp = Number.isFinite(aspect) && aspect > 0 ? aspect : 0.35;
+                const M = 260;
+                const dense = [];
+                for (let i = 0; i <= M; i++) {
+                    let u = -1 + 2 * (i / M);
+                    dense.push([u, Math.sin((i / M) * cycles * Math.PI * 2) * amp]);
+                }
+                return samplePolyline(dense, count, false, 0);
+            }
+            case 'arrow': {
+                const verts = [
+                    [1.0, 0.0],
+                    [0.12, 0.68],
+                    [0.12, 0.27],
+                    [-0.95, 0.27],
+                    [-0.95, -0.27],
+                    [0.12, -0.27],
+                    [0.12, -0.68]
+                ];
+                return samplePolyline(normalizePolyPoints(verts, false), count, true, 0);
+            }
+            case 'line': {
+                return samplePolyline([[-1, 0], [1, 0]], count, false, 0);
+            }
+            case 'arc': {
+                const deg = Number.isFinite(arcAngle) && arcAngle > 0 ? Math.min(360, arcAngle) : 180;
+                const half = (deg * Math.PI / 180) * 0.5;
+                const pts = [];
+                for (let i = 0; i < count; i++) {
+                    let t = (count === 1) ? 0.5 : (i / (count - 1));
+                    let a = -half + (2 * half) * t;
+                    let c = Math.cos(a), s = Math.sin(a);
+                    pts.push({ x: c, y: s, tx: -s, ty: c, nx: c, ny: s, edge: 0 });
+                }
+                return pts;
+            }
+            case 'grid': {
+                let cols = Number.isFinite(opts.cols) && opts.cols >= 1 ? Math.round(opts.cols) : Math.ceil(Math.sqrt(count));
+                let rows = Number.isFinite(opts.rows) && opts.rows >= 1 ? Math.round(opts.rows) : Math.ceil(count / cols);
+                const pts = [];
+                const ry = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
+                const maxScale = Math.SQRT1_2;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (pts.length >= count) break;
+                        let gx = (cols === 1) ? 0 : (-1 + 2 * (c / (cols - 1))) * maxScale;
+                        let gy = (rows === 1) ? 0 : (-1 + 2 * (r / (rows - 1))) * maxScale * ry;
+                        let len = Math.hypot(gx, gy);
+                        let nx = len > 1e-5 ? gx / len : 1;
+                        let ny = len > 1e-5 ? gy / len : 0;
+                        pts.push({ x: gx, y: gy, tx: -ny, ty: nx, nx, ny, edge: r });
+                    }
+                }
+                return pts;
+            }
+            default: {
+                // 未知の図形名は正五芒星にフォールバック
+                const verts = [];
+                for (let i = 0; i < 10; i++) {
+                    let a = (i / 10) * Math.PI * 2;
+                    let r = (i % 2 === 0) ? 1.0 : 0.42;
+                    verts.push([Math.cos(a) * r, Math.sin(a) * r]);
+                }
+                return samplePolyline(verts, count, true, 0);
+            }
+        }
+    }
+
+    function generateShapePoints(shapeKey, count, opts) {
+        const layers = Math.max(1, Math.min(12, Math.round(opts.layers || 1)));
+        const maxTotal = 500;
+        let all = [];
+        if (layers === 1) {
+            all = generateBasePoints(shapeKey, Math.max(1, Math.min(maxTotal, count)), opts);
+        } else {
+            for (let l = layers; l >= 1; l--) {
+                let s = l / layers;
+                let layerCount = Math.max(3, Math.round(count * s));
+                if (all.length + layerCount > maxTotal) layerCount = Math.max(0, maxTotal - all.length);
+                if (layerCount <= 0) break;
+                let layerPts = generateBasePoints(shapeKey, layerCount, opts);
+                for (let i = 0; i < layerPts.length; i++) {
+                    let pt = layerPts[i];
+                    all.push({ x: pt.x * s, y: pt.y * s, tx: pt.tx, ty: pt.ty, nx: pt.nx, ny: pt.ny, edge: pt.edge, layer: l - 1 });
+                }
+            }
+        }
+
+        // scaleX / scaleY / flipX / flipY / rotation / reverse 適用
+        const sx = (opts.scaleX || 1) * (opts.flipX ? -1 : 1);
+        const sy = (opts.scaleY || 1) * (opts.flipY ? -1 : 1);
+        const rotRad = (opts.shapeAngle || 0) * Math.PI / 180;
+        const cosR = Math.cos(rotRad), sinR = Math.sin(rotRad);
+        const flipSign = (sx * sy < 0) ? -1 : 1;
+
+        const transformed = all.map(pt => {
+            let x1 = pt.x * sx, y1 = pt.y * sy;
+            let rx = x1 * cosR - y1 * sinR;
+            let ry = x1 * sinR + y1 * cosR;
+
+            let tx1 = pt.tx * sx, ty1 = pt.ty * sy;
+            let tLen = Math.hypot(tx1, ty1) || 1;
+            let rtx = (tx1 / tLen) * cosR - (ty1 / tLen) * sinR;
+            let rty = (tx1 / tLen) * sinR + (ty1 / tLen) * cosR;
+
+            let nx1 = pt.nx * (sy === 0 ? 1 : (1 / sx)), ny1 = pt.ny * (sx === 0 ? 1 : (1 / sy));
+            if (!Number.isFinite(nx1) || !Number.isFinite(ny1)) { nx1 = pt.nx; ny1 = pt.ny; }
+            let nLen = Math.hypot(nx1, ny1) || 1;
+            let rnx = ((nx1 / nLen) * cosR - (ny1 / nLen) * sinR) * flipSign;
+            let rny = ((nx1 / nLen) * sinR + (ny1 / nLen) * cosR) * flipSign;
+
+            if (opts.reverse) {
+                rtx = -rtx;
+                rty = -rty;
+            }
+            return { x: rx, y: ry, tx: rtx, ty: rty, nx: rnx, ny: rny, edge: pt.edge || 0, layer: pt.layer || 0 };
+        });
+
+        if (opts.reverse) {
+            transformed.reverse();
+        }
+        return transformed;
+    }
+
+    function computeBulletKinematics(pt, idx, total, cfg) {
+        const effMode = cfg.effectiveMode;
+        const size = cfg.size;
+        const speed = cfg.speed;
+        const twistRad = (cfg.twist || 0) * Math.PI / 180;
+        const cosT = Math.cos(twistRad), sinT = Math.sin(twistRad);
+
+        const lx = pt.x * size;
+        const ly = pt.y * size;
+        const outLen = Math.hypot(pt.x, pt.y);
+        const outX = outLen > 1e-5 ? pt.x / outLen : Math.cos(cfg.shapeAngle * Math.PI / 180);
+        const outY = outLen > 1e-5 ? pt.y / outLen : Math.sin(cfg.shapeAngle * Math.PI / 180);
+        const outAngleDeg = Math.atan2(outY, outX) * 180 / Math.PI;
+
+        let lvx = 0, lvy = 0;
+        let logicalAngle = outAngleDeg;
+        let logicalSpeed = speed;
+
+        if (effMode === 'expand') {
+            // 形状維持の拡大展開: 速度ベクトルが正規化図形座標に比例
+            let vx0 = pt.x * speed;
+            let vy0 = pt.y * speed;
+            lvx = vx0 * cosT - vy0 * sinT;
+            lvy = vx0 * sinT + vy0 * cosT;
+            logicalSpeed = Math.hypot(lvx, lvy);
+            logicalAngle = logicalSpeed > 1e-5 ? (Math.atan2(lvy, lvx) * 180 / Math.PI) : (outAngleDeg + cfg.twist);
+        } else if (effMode === 'move') {
+            let mAng = cfg.moveAngle + cfg.twist;
+            let mRad = mAng * Math.PI / 180;
+            lvx = Math.cos(mRad) * speed;
+            lvy = Math.sin(mRad) * speed;
+            logicalAngle = mAng;
+            logicalSpeed = Math.abs(speed);
+            if (speed < 0) logicalAngle = mAng + 180;
+        } else if (effMode === 'place') {
+            lvx = 0;
+            lvy = 0;
+            logicalSpeed = 0;
+            logicalAngle = resolvePointDir(cfg.bulletDir === 'auto' ? 'outward' : cfg.bulletDir, pt, outAngleDeg, lx, ly, cfg);
+        } else if (effMode === 'outward') {
+            let ang = outAngleDeg + cfg.twist;
+            let rad = ang * Math.PI / 180;
+            lvx = Math.cos(rad) * speed;
+            lvy = Math.sin(rad) * speed;
+            logicalAngle = speed < 0 ? ang + 180 : ang;
+            logicalSpeed = Math.abs(speed);
+        } else if (effMode === 'inward') {
+            let ang = outAngleDeg + 180 + cfg.twist;
+            let rad = ang * Math.PI / 180;
+            lvx = Math.cos(rad) * speed;
+            lvy = Math.sin(rad) * speed;
+            logicalAngle = speed < 0 ? ang + 180 : ang;
+            logicalSpeed = Math.abs(speed);
+        } else if (effMode === 'normal') {
+            let nAng = Math.atan2(pt.ny, pt.nx) * 180 / Math.PI + cfg.twist;
+            let rad = nAng * Math.PI / 180;
+            lvx = Math.cos(rad) * speed;
+            lvy = Math.sin(rad) * speed;
+            logicalAngle = speed < 0 ? nAng + 180 : nAng;
+            logicalSpeed = Math.abs(speed);
+        } else if (effMode === 'tangent') {
+            let tAng = Math.atan2(pt.ty, pt.tx) * 180 / Math.PI + cfg.twist;
+            let rad = tAng * Math.PI / 180;
+            lvx = Math.cos(rad) * speed;
+            lvy = Math.sin(rad) * speed;
+            logicalAngle = speed < 0 ? tAng + 180 : tAng;
+            logicalSpeed = Math.abs(speed);
+        } else {
+            let rad = (outAngleDeg + cfg.twist) * Math.PI / 180;
+            lvx = Math.cos(rad) * speed;
+            lvy = Math.sin(rad) * speed;
+            logicalAngle = outAngleDeg + cfg.twist;
+            logicalSpeed = Math.abs(speed);
+        }
+
+        let spriteAngle = logicalAngle;
+        if (cfg.bulletDir && cfg.bulletDir !== 'auto') {
+            spriteAngle = resolvePointDir(cfg.bulletDir, pt, outAngleDeg, lx, ly, cfg);
+        }
+
+        return {
+            lx, ly, lvx, lvy,
+            logicalAngle,
+            logicalSpeed,
+            spriteAngle,
+            outAngleDeg
+        };
+    }
+
+    function resolvePointDir(dirSpec, pt, outAngleDeg, lx, ly, cfg) {
+        if (typeof dirSpec === 'number' && Number.isFinite(dirSpec)) return dirSpec;
+        switch (dirSpec) {
+            case 'outward': return outAngleDeg + (cfg.twist || 0);
+            case 'inward': return outAngleDeg + 180 + (cfg.twist || 0);
+            case 'tangent': return Math.atan2(pt.ty, pt.tx) * 180 / Math.PI + (cfg.twist || 0);
+            case 'normal': return Math.atan2(pt.ny, pt.nx) * 180 / Math.PI + (cfg.twist || 0);
+            case 'shape': return cfg.shapeAngle;
+            case 'move': return cfg.moveAngle;
+            case 'target': {
+                let sx = cfg.centerX + lx;
+                let sy = cfg.centerY + (cfg.isPlayerSide ? -ly : ly);
+                let tgt = cfg.target || (typeof player !== 'undefined' ? player : { x: sx, y: sy + 100 });
+                let dx = tgt.x - sx;
+                let dy = cfg.isPlayerSide ? (sy - tgt.y) : (tgt.y - sy);
+                return Math.atan2(dy, dx) * 180 / Math.PI;
+            }
+            default: {
+                let num = Number(dirSpec);
+                return Number.isFinite(num) ? num : outAngleDeg;
+            }
+        }
+    }
+
+    function spawnSingleShapeBullet(pt, idx, total, job, holdFreeze) {
+        const cfg = job.cfg;
+        let cx = cfg.centerX;
+        let cy = cfg.centerY;
+        if (job.follow) {
+            if (job.b && !job.b.isDestroyed) {
+                cx = job.b.x;
+                cy = job.b.y;
+            } else if (job.attacker) {
+                cx = job.attacker.x + (job.state && job.state.variables ? (job.state.variables.x_offset || 0) : 0);
+                cy = job.attacker.y + (job.state && job.state.variables ? (job.state.variables.y_offset || 0) : 0);
+            }
+        }
+        const kin = computeBulletKinematics(pt, idx, total, { ...cfg, centerX: cx, centerY: cy });
+        const spawnX = cx + kin.lx;
+        const spawnY = cy + (cfg.isPlayerSide ? -kin.ly : kin.ly);
+        const targetVx = kin.lvx;
+        const targetVy = cfg.isPlayerSide ? -kin.lvy : kin.lvy;
+        const vx = holdFreeze ? 0 : targetVx;
+        const vy = holdFreeze ? 0 : targetVy;
+        const initialSpeed = holdFreeze ? 0 : kin.logicalSpeed;
+
+        const newBullet = {
+            x: spawnX,
+            y: spawnY,
+            startX: spawnX,
+            startY: spawnY,
+            vx,
+            vy,
+            radius: cfg.bRadius,
+            hitRadius: cfg.bHitRadius !== undefined ? cfg.bHitRadius : ((cfg.isTrail || cfg.isLaser) ? undefined : cfg.bRadius),
+            bulletImage: cfg.bImg,
+            team: job.attacker ? job.attacker.team : 'enemy',
+            color: cfg.bColor,
+            bulletType: cfg.bulletType,
+            customDmg: 20,
+            isCustom: true,
+            blend: cfg.blend,
+            transparency: cfg.transparency,
+            update: null
+        };
+
+        if (cfg.isLaser) {
+            newBullet.isStretchedLaser = true;
+            newBullet.laserWidth = cfg.lWidth;
+            newBullet.laserLength = cfg.lLength;
+            newBullet.hitLength = cfg.lHitLength;
+            newBullet.laserOffset = cfg.lOffset;
+            newBullet.hitOffset = cfg.lHitOffset;
+            newBullet.laserAngle = kin.spriteAngle;
+            newBullet.warningTime = cfg.lWarnT;
+            newBullet.growTime = cfg.lGrowT;
+            newBullet.activeTime = cfg.lActT;
+            newBullet.shrinkTime = cfg.lShrinkT;
+            newBullet.warningWidth = cfg.lWarnW;
+            newBullet.warningImage = cfg.lWarnImg;
+            newBullet.originOrb = cfg.originOrb;
+            newBullet.laserElapsed = 0;
+            newBullet.laserWarningProgress = 0;
+            newBullet.laserWidthFactor = (cfg.lWarnT > 0) ? 0 : (cfg.lGrowT > 0 ? 0 : 1);
+            newBullet.isWarningLaser = (cfg.lWarnT > 0);
+            newBullet.isLaser = !(cfg.lWarnT > 0);
+        }
+        if (cfg.isTrail) {
+            newBullet.isTrail = true;
+            newBullet.growTime = cfg.tGrowT;
+            newBullet.keepTime = cfg.tKeepT;
+            newBullet.shrinkTime = cfg.tShrinkT;
+            newBullet.round = cfg.tRound;
+            newBullet.trailHistory = [];
+        }
+        if (cfg.isLife) {
+            newBullet.isLifeBullet = true;
+            newBullet.health = cfg.hpVal;
+            newBullet.maxHealth = cfg.hpVal;
+            newBullet.flashTimer = 0;
+        }
+        if (cfg.destroyResist) {
+            newBullet.destroyResist = true;
+        }
+        if (newBullet.blend === 'lighter') {
+            newBullet.additive = true;
+        }
+
+        const tgt = job.target || { x: spawnX, y: spawnY + 100 };
+        newBullet.threatWeight = job.computeThreat(spawnX, spawnY, vx, vy, tgt.x, tgt.y);
+
+        newBullet.bulletState = job.initBullet(job.cScript, initialSpeed, kin.logicalAngle, job.attacker, job.target, job.cFn);
+        newBullet.bulletState.id = job.state.id || null;
+        newBullet.bulletState.magicCircleScript = job.state.magicCircleScript || [];
+        newBullet.bulletState.bulletScript = job.cScript;
+        newBullet.bulletState.isPlayerSide = cfg.isPlayerSide;
+        if (typeof inheritEmitterVariablesToBullet === 'function') {
+            inheritEmitterVariablesToBullet(job.state, newBullet.bulletState);
+        }
+        const bVars = newBullet.bulletState.variables;
+        bVars.bulletType = cfg.bulletType;
+        if (cfg.isTrail) {
+            bVars.growTime = cfg.tGrowT;
+            bVars.keepTime = cfg.tKeepT;
+            bVars.shrinkTime = cfg.tShrinkT;
+            bVars.round = String(cfg.tRound);
+        }
+        if (cfg.isLaser) {
+            bVars.laserWidth = cfg.lWidth;
+            bVars.laserLength = cfg.lLength;
+            bVars.hitLength = cfg.lHitLength !== undefined ? cfg.lHitLength : '';
+            bVars.laserOffset = cfg.lOffset;
+            bVars.hitOffset = cfg.lHitOffset;
+            bVars.warningTime = cfg.lWarnT;
+            bVars.growTime = cfg.lGrowT;
+            bVars.activeTime = cfg.lActT;
+            bVars.shrinkTime = cfg.lShrinkT;
+            bVars.warningWidth = cfg.lWarnW;
+            bVars.warningImage = cfg.lWarnImg;
+            bVars.originOrb = cfg.originOrb;
+        }
+        bVars.color = cfg.bColor;
+        bVars.radius = cfg.bRadius;
+        bVars.hitRadius = cfg.bHitRadius !== undefined ? cfg.bHitRadius : ((cfg.isTrail || cfg.isLaser) ? '' : cfg.bRadius);
+        bVars.bulletImage = cfg.bImg;
+        bVars.speed = initialSpeed;
+        bVars.angle = kin.logicalAngle;
+        bVars.spriteAngle = kin.spriteAngle;
+        bVars.transparency = cfg.transparency;
+        bVars.alpha = cfg.transparency;
+        bVars.blend = cfg.blend;
+        bVars.additive = (cfg.blend === 'lighter');
+        if (cfg.isLife) {
+            bVars.health = cfg.hpVal;
+            bVars.maxHealth = cfg.hpVal;
+            bVars.hp = cfg.hpVal;
+        }
+        // 図形固有のメタ変数（bulletScriptから参照可能）
+        bVars.shapeIndex = idx;
+        bVars.shapeCount = total;
+        bVars.shapeProgress = total > 1 ? (idx / (total - 1)) : 0;
+        bVars.shapeEdge = pt.edge || 0;
+        bVars.shapeAngle = kin.outAngleDeg;
+        bVars.shapeX = pt.x;
+        bVars.shapeY = pt.y;
+        const isDrawDone = !job.drawGroup || !!job.drawGroup.done;
+        bVars.drawFrame = isDrawDone ? 0 : -1;
+        bVars.shapeFrame = isDrawDone ? 0 : -1;
+        bVars.drawSecond = isDrawDone ? 0 : -1;
+        bVars.drawDone = isDrawDone ? 1 : 0;
+        if (job.drawGroup) {
+            newBullet._shapeDrawGroup = job.drawGroup;
+        }
+
+        if (job.evaluatedCustomVars) {
+            const expandRatio = (cfg.effectiveMode === 'expand') ? Math.hypot(pt.x, pt.y) : 1;
+            for (let cvKey in job.evaluatedCustomVars) {
+                let cvVal = job.evaluatedCustomVars[cvKey];
+                if ((cvKey === 'accel' || cvKey === 'acceleration') && cfg.effectiveMode === 'expand') {
+                    let aNum = Number(cvVal);
+                    if (Number.isFinite(aNum)) cvVal = aNum * expandRatio;
+                }
+                if (holdFreeze && (cvKey === 'accel' || cvKey === 'acceleration')) {
+                    bVars[cvKey] = 0;
+                    newBullet[cvKey] = 0;
+                } else {
+                    bVars[cvKey] = cvVal;
+                    newBullet[cvKey] = cvVal;
+                }
+            }
+        }
+        newBullet.sharedEmitterState = job.state.sharedEmitterState || job.state;
+        if (job.hasScript) {
+            newBullet.update = (childB, childBDT) => {
+                job.runBullet(childB, childBDT, job.attacker, job.target);
+            };
+        } else {
+            newBullet.update = null;
+        }
+        if (typeof bullets !== 'undefined' && Array.isArray(bullets)) {
+            bullets.push(newBullet);
+        }
+        if (holdFreeze) {
+            const expandRatio = (cfg.effectiveMode === 'expand') ? Math.hypot(pt.x, pt.y) : 1;
+            let heldAccel = undefined;
+            let heldAcceleration = undefined;
+            if (job.evaluatedCustomVars) {
+                if (job.evaluatedCustomVars.accel !== undefined) {
+                    let aNum = Number(job.evaluatedCustomVars.accel);
+                    heldAccel = (cfg.effectiveMode === 'expand' && Number.isFinite(aNum)) ? (aNum * expandRatio) : job.evaluatedCustomVars.accel;
+                }
+                if (job.evaluatedCustomVars.acceleration !== undefined) {
+                    let aNum = Number(job.evaluatedCustomVars.acceleration);
+                    heldAcceleration = (cfg.effectiveMode === 'expand' && Number.isFinite(aNum)) ? (aNum * expandRatio) : job.evaluatedCustomVars.acceleration;
+                }
+            }
+            if (!job.heldBullets) job.heldBullets = [];
+            job.heldBullets.push({
+                bullet: newBullet,
+                vx: targetVx,
+                vy: targetVy,
+                speed: kin.logicalSpeed,
+                angle: kin.logicalAngle,
+                spriteAngle: kin.spriteAngle,
+                accel: heldAccel,
+                acceleration: heldAcceleration
+            });
+        }
+    }
+
+    function releaseHeldBullets(job) {
+        if (!job || !job.heldBullets || job.heldBullets.length === 0) return;
+        const tgt = job.target || { x: job.cfg.centerX, y: job.cfg.centerY + 100 };
+        for (let i = 0; i < job.heldBullets.length; i++) {
+            const item = job.heldBullets[i];
+            const b = item.bullet;
+            if (!b || b.isDestroyed || b._expired) continue;
+            b.vx = item.vx;
+            b.vy = item.vy;
+            b.threatWeight = job.computeThreat(b.x, b.y, b.vx, b.vy, tgt.x, tgt.y);
+            if (item.accel !== undefined) b.accel = item.accel;
+            if (item.acceleration !== undefined) b.acceleration = item.acceleration;
+            if (b.bulletState && b.bulletState.variables) {
+                b.bulletState.variables.speed = item.speed;
+                b.bulletState.variables.angle = item.angle;
+                b.bulletState.variables.spriteAngle = item.spriteAngle;
+                if (item.accel !== undefined) b.bulletState.variables.accel = item.accel;
+                if (item.acceleration !== undefined) b.bulletState.variables.acceleration = item.acceleration;
+            }
+        }
+        job.heldBullets.length = 0;
+    }
+
+    function tickDraws(state, frameStep) {
+        if (!state || !state.shapeDraws || state.shapeDraws.length === 0) return;
+        const stepF = Number.isFinite(frameStep) && frameStep > 0 ? frameStep : 1;
+        let writeIdx = 0;
+        for (let i = 0; i < state.shapeDraws.length; i++) {
+            const job = state.shapeDraws[i];
+            if (job.b && job.b.isDestroyed) {
+                if (job.drawGroup) job.drawGroup.done = true;
+                if (job.holdEnabled) releaseHeldBullets(job);
+                continue;
+            }
+            if (job.cursor < job.points.length) {
+                job.timer += stepF;
+                while (job.cursor < job.points.length && job.timer >= job.interval - 1e-6) {
+                    job.timer -= job.interval;
+                    for (let s = 0; s < job.step && job.cursor < job.points.length; s++) {
+                        spawnSingleShapeBullet(job.points[job.cursor], job.cursor, job.points.length, job, job.holdEnabled);
+                        job.cursor++;
+                    }
+                }
+                if (job.cursor >= job.points.length) {
+                    if (job.drawGroup) job.drawGroup.done = true;
+                    if (job.holdEnabled && job.holdRemaining <= 0) {
+                        releaseHeldBullets(job);
+                        continue;
+                    }
+                    if (job.holdEnabled && job.holdRemaining > 0) {
+                        state.shapeDraws[writeIdx++] = job;
+                    }
+                } else {
+                    state.shapeDraws[writeIdx++] = job;
+                }
+            } else if (job.holdEnabled) {
+                job.holdRemaining -= stepF;
+                if (job.holdRemaining <= 1e-6) {
+                    releaseHeldBullets(job);
+                } else {
+                    state.shapeDraws[writeIdx++] = job;
+                }
+            }
+        }
+        state.shapeDraws.length = writeIdx;
+    }
+
+    function executeShapeBlock(ctx) {
+        const bp = ctx.bp || {};
+        const state = ctx.state;
+        const vars = state.variables;
+        const isPlayerSide = !!ctx.isPlayerSide;
+        const canvas = ctx.canvas || { width: 768, height: 896 };
+
+        const shapeKey = resolveKeywordOrVar(bp.shape !== undefined ? bp.shape : (bp.form !== undefined ? bp.form : (bp.kind !== undefined ? bp.kind : bp.figure)), SHAPE_ALIASES, vars, 'star');
+        const mode = resolveKeywordOrVar(bp.mode !== undefined ? bp.mode : (bp.emitMode !== undefined ? bp.emitMode : (bp.pattern !== undefined ? bp.pattern : bp.spawnMode)), MODE_ALIASES, vars, 'expand');
+
+        const bulletType = resolveKeywordOrVar(bp.bulletType || bp.type || 'normal', { 'normal': 'normal', 'trail': 'trail', 'laser': 'laser', 'life': 'life' }, vars, 'normal');
+        const isTrail = (bulletType === 'trail');
+        const isLaser = (bulletType === 'laser');
+        const isLife = (bulletType === 'life');
+
+        // 中心座標の計算
+        const ox = Number(evalExpr(bp.offsetX !== undefined ? bp.offsetX : (bp.x !== undefined ? bp.x : '0'), vars)) || 0;
+        const oy = Number(evalExpr(bp.offsetY !== undefined ? bp.offsetY : (bp.y !== undefined ? bp.y : '0'), vars)) || 0;
+        const coordMode = bp.coordMode || ((bp.isAbsolute === 'true' || bp.isAbsolute === true) ? 'absolute' : 'relative');
+        let centerX, centerY;
+        if (coordMode === 'absolute') {
+            centerX = ox;
+            centerY = isPlayerSide ? (canvas.height - oy) : oy;
+        } else {
+            let baseX = vars.x !== undefined ? Number(vars.x) : ctx.baseAttX;
+            let baseY = vars.y !== undefined ? (isPlayerSide ? canvas.height - Number(vars.y) : Number(vars.y)) : ctx.baseAttY;
+            centerX = baseX + (vars.x_offset || 0) + ox;
+            centerY = baseY + (vars.y_offset || 0) + (isPlayerSide ? -oy : oy);
+        }
+
+        // 図形の向き・移動方向
+        const defaultAngle = (vars.angle !== undefined && Number.isFinite(Number(vars.angle))) ? Number(vars.angle) : 90;
+        const rawAngle = bp.angle !== undefined ? bp.angle : (bp.shapeAngle !== undefined ? bp.shapeAngle : (bp.rotation !== undefined ? bp.rotation : (bp.rot !== undefined ? bp.rot : (bp.facing !== undefined ? bp.facing : bp.dir))));
+        const shapeAngle = resolveAngleValue(rawAngle, defaultAngle, centerX, centerY, ctx.target, isPlayerSide, canvas, vars);
+
+        const rawMoveAngle = bp.moveAngle !== undefined ? bp.moveAngle : (bp.flyAngle !== undefined ? bp.flyAngle : bp.velocityAngle);
+        const moveAngle = resolveAngleValue(rawMoveAngle, shapeAngle, centerX, centerY, ctx.target, isPlayerSide, canvas, vars);
+
+        const rawTwist = bp.twist !== undefined ? bp.twist : (bp.angleOffset !== undefined ? bp.angleOffset : bp.spinAngle);
+        const twist = (rawTwist !== undefined && rawTwist !== '') ? (Number(evalExpr(rawTwist, vars)) || 0) : 0;
+
+        // 速度とサイズ
+        const rawSpeed = bp.speed;
+        const defaultSpeed = (mode === 'place' || isLaser) ? 0 : 180;
+        const speed = (rawSpeed !== undefined && rawSpeed !== '') ? Number(evalExpr(rawSpeed, vars)) : defaultSpeed;
+
+        const rawSize = bp.size !== undefined ? bp.size : (bp.scale !== undefined ? bp.scale : (bp.shapeRadius !== undefined ? bp.shapeRadius : bp.shapeSize));
+        const defaultSize = (mode === 'expand') ? 0 : 100;
+        const size = (rawSize !== undefined && rawSize !== '') ? Number(evalExpr(rawSize, vars)) : defaultSize;
+
+        // 弾数・詳細パラメータ
+        const rawCount = bp.count !== undefined && bp.count !== '' ? bp.count : bp.way;
+        const defaultCount = (shapeKey === 'star' || shapeKey === 'pentagram' || shapeKey === 'hexagram') ? 30 : ((shapeKey === 'heart' || shapeKey === 'butterfly' || shapeKey === 'flower') ? 32 : 24);
+        const count = Math.max(1, Math.min(500, Math.round(rawCount !== undefined && rawCount !== '' ? Number(evalExpr(rawCount, vars)) : defaultCount) || defaultCount));
+
+        const rawSides = bp.sides !== undefined ? bp.sides : (bp.corners !== undefined ? bp.corners : (bp.points !== undefined ? bp.points : (bp.petals !== undefined ? bp.petals : bp.n)));
+        const sides = (rawSides !== undefined && rawSides !== '') ? Number(evalExpr(rawSides, vars)) : NaN;
+        const rawInner = bp.innerRatio !== undefined ? bp.innerRatio : bp.inner;
+        const innerRatio = (rawInner !== undefined && rawInner !== '') ? Number(evalExpr(rawInner, vars)) : NaN;
+        const rawTurns = bp.turns !== undefined ? bp.turns : bp.cycles;
+        const turns = (rawTurns !== undefined && rawTurns !== '') ? Number(evalExpr(rawTurns, vars)) : NaN;
+        const rawArc = bp.arcAngle !== undefined ? bp.arcAngle : (bp.spread !== undefined ? bp.spread : bp.distance);
+        const arcAngle = (rawArc !== undefined && rawArc !== '') ? Number(evalExpr(rawArc, vars)) : NaN;
+        const rawAspect = bp.aspect;
+        const aspect = (rawAspect !== undefined && rawAspect !== '') ? Number(evalExpr(rawAspect, vars)) : NaN;
+        const rawScaleX = bp.scaleX;
+        const scaleX = (rawScaleX !== undefined && rawScaleX !== '') ? (Number(evalExpr(rawScaleX, vars)) || 1) : 1;
+        const rawScaleY = bp.scaleY;
+        const scaleY = (rawScaleY !== undefined && rawScaleY !== '') ? (Number(evalExpr(rawScaleY, vars)) || 1) : 1;
+        const flipX = resolveBool(bp.flipX, vars, false);
+        const flipY = resolveBool(bp.flipY, vars, false);
+        const reverse = resolveBool(bp.reverse !== undefined ? bp.reverse : bp.ccw, vars, false);
+        const fill = resolveBool(bp.fill, vars, false);
+        const rawLayers = bp.layers;
+        const layers = (rawLayers !== undefined && rawLayers !== '') ? Math.max(1, Math.round(Number(evalExpr(rawLayers, vars)) || 1)) : (fill ? 3 : 1);
+        const cols = (bp.cols !== undefined && bp.cols !== '') ? Number(evalExpr(bp.cols, vars)) : NaN;
+        const rows = (bp.rows !== undefined && bp.rows !== '') ? Number(evalExpr(bp.rows, vars)) : NaN;
+        const jump = (bp.jump !== undefined && bp.jump !== '') ? Number(evalExpr(bp.jump, vars)) : NaN;
+
+        // 弾の向き (bulletDir / spriteDir)
+        let rawBulletDir = bp.bulletDir !== undefined ? bp.bulletDir : (bp.spriteDir !== undefined ? bp.spriteDir : bp.bulletAngleMode);
+        let bulletDir = 'auto';
+        if (rawBulletDir !== undefined && rawBulletDir !== '') {
+            let sDir = stripQuotes(rawBulletDir);
+            let lowDir = sDir.toLowerCase();
+            if (BULLET_DIR_ALIASES[sDir] !== undefined) bulletDir = BULLET_DIR_ALIASES[sDir];
+            else if (BULLET_DIR_ALIASES[lowDir] !== undefined) bulletDir = BULLET_DIR_ALIASES[lowDir];
+            else {
+                let dNum = Number(evalExpr(rawBulletDir, vars));
+                bulletDir = Number.isFinite(dNum) ? dNum : 'auto';
+            }
+        }
+
+        // drawモード時の各弾の挙動
+        let effectiveMode = mode;
+        if (mode === 'draw') {
+            const rawDrawMode = bp.drawMode;
+            if (rawDrawMode !== undefined && rawDrawMode !== '' && stripQuotes(rawDrawMode).toLowerCase() !== 'auto') {
+                effectiveMode = resolveKeywordOrVar(rawDrawMode, MODE_ALIASES, vars, 'place');
+                if (effectiveMode === 'draw') effectiveMode = (speed === 0 ? 'place' : 'move');
+            } else {
+                effectiveMode = (speed === 0) ? 'place' : 'move';
+            }
+        }
+
+        // 見た目・判定パラメータ
+        const bColor = ctx.resolveColor(bp.color || '#ff3366', vars) || '#ff3366';
+        const bRadius = Number(evalExpr(bp.radius || (isTrail ? '8' : '6'), vars)) || 6;
+        let bHitRadius = bp.hitRadius !== undefined && bp.hitRadius !== '' ? Number(evalExpr(bp.hitRadius, vars)) : undefined;
+        if (bHitRadius !== undefined && Number.isFinite(bHitRadius) && bHitRadius < 0.1) bHitRadius = 0;
+        const bImg = (typeof resolveBulletImageParam === 'function')
+            ? resolveBulletImageParam(bp.bulletImage || bp.image || 'none', vars)
+            : (bp.bulletImage || bp.image || 'none');
+        const blend = (bp.blend === 'lighter' || bp.blend === 'true' || bp.blend === true || bp.additive === 'true' || bp.additive === true || bp.blendMode === 'lighter' || (vars && (vars.blend === 'lighter' || vars.additive === true || vars.additive === 'true'))) ? 'lighter' : 'source-over';
+        const transparency = Number(evalExpr(bp.transparency !== undefined ? bp.transparency : (bp.alpha !== undefined ? bp.alpha : (bp.opacity !== undefined ? bp.opacity : '0')), vars)) || 0;
+        const destroyResist = (bp.destroyResist === 'true' || bp.destroyResist === true || bp.resist === 'true' || bp.resist === true);
+
+        // レーザー・トレイル・耐久弾
+        let lWidth = 20, lLength = 1200, lHitLength = undefined, lOffset = 0, lHitOffset = 0;
+        let lWarnT = 1.0, lGrowT = 0.15, lActT = 1.5, lShrinkT = 0.2, lWarnW = 4, lWarnImg = 'whitesimple', originOrb = true;
+        if (isLaser) {
+            let rawLW = bp.laserWidth !== undefined ? bp.laserWidth : bp.width;
+            lWidth = (rawLW !== undefined && rawLW !== '') ? Number(evalExpr(rawLW, vars)) : (bp.radius ? bRadius * 2 : 20);
+            if (!Number.isFinite(lWidth) || lWidth <= 0) lWidth = 20;
+            let rawLL = bp.laserLength !== undefined ? bp.laserLength : bp.length;
+            lLength = (rawLL !== undefined && rawLL !== '') ? Number(evalExpr(rawLL, vars)) : 1200;
+            if (!Number.isFinite(lLength) || lLength < 0) lLength = 1200;
+            if (bp.hitLength !== undefined && bp.hitLength !== '') {
+                let hl = Number(evalExpr(bp.hitLength, vars));
+                if (Number.isFinite(hl)) lHitLength = hl < 0.1 ? 0 : hl;
+            }
+            if (bp.laserOffset !== undefined && bp.laserOffset !== '') lOffset = Number(evalExpr(bp.laserOffset, vars)) || 0;
+            if (bp.hitOffset !== undefined && bp.hitOffset !== '') lHitOffset = Number(evalExpr(bp.hitOffset, vars)) || 0;
+            lWarnT = (bp.warningTime !== undefined && bp.warningTime !== '') ? Math.max(0, Number(evalExpr(bp.warningTime, vars)) || 0) : 1.0;
+            lGrowT = (bp.growTime !== undefined && bp.growTime !== '') ? Math.max(0, Number(evalExpr(bp.growTime, vars)) || 0) : 0.15;
+            lActT = (bp.activeTime !== undefined && bp.activeTime !== '') ? Math.max(0, Number(evalExpr(bp.activeTime, vars)) || 0) : 1.5;
+            lShrinkT = (bp.shrinkTime !== undefined && bp.shrinkTime !== '') ? Math.max(0, Number(evalExpr(bp.shrinkTime, vars)) || 0) : 0.2;
+            lWarnW = (bp.warningWidth !== undefined && bp.warningWidth !== '') ? Math.max(1, Number(evalExpr(bp.warningWidth, vars)) || 4) : 4;
+            if (bp.warningImage !== undefined && bp.warningImage !== '') {
+                lWarnImg = (typeof resolveBulletImageParam === 'function') ? resolveBulletImageParam(bp.warningImage, vars) : bp.warningImage;
+            }
+            originOrb = (bp.originOrb !== 'false' && bp.originOrb !== false);
+        }
+        const tGrowT = (bp.growTime !== undefined && bp.growTime !== '') ? Number(evalExpr(bp.growTime, vars)) : 0.2;
+        const tKeepT = (bp.keepTime !== undefined && bp.keepTime !== '') ? Number(evalExpr(bp.keepTime, vars)) : 0.3;
+        const tShrinkT = (bp.shrinkTime !== undefined && bp.shrinkTime !== '') ? Number(evalExpr(bp.shrinkTime, vars)) : 0.5;
+        const tRound = (bp.round !== undefined) ? (bp.round === 'true' || bp.round === true) : true;
+        const hpVal = isLife ? (Number(evalExpr(bp.health !== undefined ? bp.health : (bp.hp !== undefined ? bp.hp : '200'), vars)) || 200) : 200;
+
+        // 自作変数を事前評価
+        let evaluatedCustomVars = null;
+        let cVarsSrc = (bp.customVars && typeof bp.customVars === 'object') ? bp.customVars : bp;
+        if (cVarsSrc && typeof cVarsSrc === 'object') {
+            for (let cvKey in cVarsSrc) {
+                if (SHAPE_NON_CUSTOM_KEYS.has(cvKey)) continue;
+                let cvRaw = cVarsSrc[cvKey];
+                if (cvRaw === undefined || cvRaw === null || typeof cvRaw === 'object') continue;
+                if (!evaluatedCustomVars) evaluatedCustomVars = {};
+                evaluatedCustomVars[cvKey] = evalExpr(cvRaw, vars);
+            }
+        }
+
+        // 子弾スクリプトの解決
+        const isFromBullet = !!ctx.b;
+        const defaultScript = isFromBullet ? (state.magicCircleScript || []) : (state.bulletScript || []);
+        const defaultFn = isFromBullet
+            ? ((window.compiledDanmaku && state.id) ? (window.compiledDanmaku[state.id + '_magic'] || null) : null)
+            : ((window.compiledDanmaku && state.id) ? (window.compiledDanmaku[state.id + '_bullet'] || null) : null);
+        const cScript = (ctx.children && ctx.children.length > 0) ? ctx.children : defaultScript;
+        const cFn = (ctx.children && ctx.children.length > 0) ? (ctx.compiledFn || null) : defaultFn;
+        const hasScript = (cScript && cScript.length > 0) || !!cFn;
+
+        const points = generateShapePoints(shapeKey, count, {
+            sides, innerRatio, turns, arcAngle, aspect,
+            scaleX, scaleY, flipX, flipY,
+            shapeAngle, reverse, layers, cols, rows, jump
+        });
+
+        const rawHold = bp.hold !== undefined ? bp.hold : (bp.holdFrames !== undefined ? bp.holdFrames : (bp.waitLaunch !== undefined ? bp.waitLaunch : (bp.holdUntilDone !== undefined ? bp.holdUntilDone : bp.freezeUntilDone)));
+        let holdEnabled = false;
+        let holdRemaining = 0;
+        if (rawHold !== undefined && rawHold !== null && rawHold !== '') {
+            let sHold = stripQuotes(rawHold).toLowerCase();
+            if (sHold === 'true' || rawHold === true || sHold === 'yes') {
+                holdEnabled = true;
+                holdRemaining = 0;
+            } else if (sHold === 'false' || rawHold === false || sHold === 'no') {
+                holdEnabled = false;
+                holdRemaining = 0;
+            } else {
+                let hNum = Number(evalExpr(rawHold, vars));
+                if (Number.isFinite(hNum) && hNum > 0) {
+                    holdEnabled = true;
+                    holdRemaining = hNum;
+                }
+            }
+        }
+
+        const drawGroup = { done: (mode !== 'draw') };
+
+        const job = {
+            points,
+            cursor: 0,
+            timer: 0,
+            interval: Math.max(1, Number(evalExpr(bp.interval !== undefined ? bp.interval : (bp.drawInterval !== undefined ? bp.drawInterval : '1'), vars)) || 1),
+            step: Math.max(1, Math.round(Number(evalExpr(bp.step !== undefined ? bp.step : (bp.drawStep !== undefined ? bp.drawStep : '1'), vars)) || 1)),
+            follow: resolveBool(bp.follow, vars, false),
+            holdEnabled,
+            holdRemaining,
+            heldBullets: [],
+            drawGroup,
+            state,
+            b: ctx.b,
+            attacker: ctx.attacker,
+            target: ctx.target,
+            cScript,
+            cFn,
+            hasScript,
+            evaluatedCustomVars,
+            initBullet: ctx.initBullet,
+            runBullet: ctx.runBullet,
+            computeThreat: ctx.computeThreat,
+            cfg: {
+                effectiveMode,
+                size,
+                speed,
+                shapeAngle,
+                moveAngle,
+                twist,
+                bulletDir,
+                centerX,
+                centerY,
+                isPlayerSide,
+                target: ctx.target,
+                bulletType,
+                isTrail,
+                isLaser,
+                isLife,
+                bColor,
+                bRadius,
+                bHitRadius,
+                bImg,
+                blend,
+                transparency,
+                destroyResist,
+                lWidth, lLength, lHitLength, lOffset, lHitOffset,
+                lWarnT, lGrowT, lActT, lShrinkT, lWarnW, lWarnImg, originOrb,
+                tGrowT, tKeepT, tShrinkT, tRound, hpVal
+            }
+        };
+
+        if (mode === 'draw' && points.length > 0) {
+            const shouldFreeze = job.holdEnabled && (job.points.length > job.step || job.holdRemaining > 0);
+            // 最初の1ステップ分は即座に出し、残りを毎フレーム描画キューへ積む
+            for (let s = 0; s < job.step && job.cursor < job.points.length; s++) {
+                spawnSingleShapeBullet(job.points[job.cursor], job.cursor, job.points.length, job, shouldFreeze);
+                job.cursor++;
+            }
+            if (job.cursor >= job.points.length) {
+                job.drawGroup.done = true;
+            }
+            if (job.cursor < job.points.length || (shouldFreeze && job.holdRemaining > 0)) {
+                if (!state.shapeDraws) state.shapeDraws = [];
+                state.shapeDraws.push(job);
+                const shouldWait = resolveBool(bp.wait, vars, false);
+                if (shouldWait) {
+                    const remainingTicks = Math.ceil((job.points.length - job.cursor) / job.step);
+                    const totalWaitFrames = remainingTicks * job.interval + (job.holdEnabled ? job.holdRemaining : 0);
+                    state.waitTimer = Math.max(1 / 60, totalWaitFrames / 60);
+                    return { brokeToWait: true };
+                }
+            }
+            return { brokeToWait: false };
+        }
+
+        // 一括発射
+        for (let i = 0; i < points.length; i++) {
+            spawnSingleShapeBullet(points[i], i, points.length, job);
+        }
+        return { brokeToWait: false };
+    }
+
+    return {
+        SHAPE_ALIASES,
+        MODE_ALIASES,
+        DIR_KEYWORDS,
+        BULLET_DIR_ALIASES,
+        generateShapePoints,
+        executeShapeBlock,
+        tickDraws
+    };
+})();
+
 
 function splitFuncCallArgsStr(str) {
     const s = String(str || '').trim();
@@ -299,6 +1584,11 @@ function stepEmitter(c, state, attacker, target, dt) {
                 });
             }
 
+            // --- 図形の一筆書き/順番描画キュー（drawモード）を毎フレーム進行 ---
+            if (state.shapeDraws && state.shapeDraws.length > 0 && window.DanmakuShapes) {
+                window.DanmakuShapes.tickDraws(state, _frameStep);
+            }
+
 
             
             // コアの現在位置、ターゲットの現在位置、および距離情報を毎フレーム同期
@@ -409,7 +1699,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 for (let thread of state.parallelThreads) {
                     syncParallelThreadState(state, thread);
                     stepEmitter(c, thread, attacker, target, dt);
-                    if (!thread.finished) allFinished = false;
+                    if (!thread.finished || (thread.shapeDraws && thread.shapeDraws.length > 0)) allFinished = false;
                 }
                 state.finished = allFinished;
                 return;
@@ -1093,6 +2383,31 @@ function stepEmitter(c, state, attacker, target, dt) {
                             }
                             
                             bullets.push(newBullet);
+                        }
+                        break;
+                    }
+                    case 'shape': {
+                        let bp = (typeof p !== 'undefined' ? (p.params || p) : (block.params || block));
+                        let _isFromBullet = (typeof b !== 'undefined' && b !== null);
+                        let _shapeRes = window.DanmakuShapes.executeShapeBlock({
+                            bp,
+                            children: block.children,
+                            compiledFn: block.compiledFn,
+                            state,
+                            b: _isFromBullet ? b : null,
+                            attacker,
+                            target,
+                            baseAttX: attacker.x,
+                            baseAttY: attacker.y,
+                            isPlayerSide,
+                            canvas,
+                            resolveColor: (v, vs) => resolveColorParam(v, vs),
+                            initBullet: (s, spd, ang, att, tgt, fn) => initBulletState(s, spd, ang, att, tgt, fn),
+                            runBullet: (cb, cdt, att, tgt) => runCustomBulletScript(cb, cdt, att, tgt),
+                            computeThreat: (sx, sy, vx, vy, tx, ty) => computeBulletThreatWeight(sx, sy, vx, vy, tx, ty)
+                        });
+                        if (_shapeRes && _shapeRes.brokeToWait) {
+                            brokeToWait = true;
                         }
                         break;
                     }
@@ -2126,16 +3441,19 @@ function stepEmitter(c, state, attacker, target, dt) {
             return !!(
                 b && b.bulletState && !b._expired &&
                 !b.isLaser && !b.isWarningLaser && !b.isBombPiece &&
-                b.hitRadius !== 0 &&
+                // 当たり判定0でも見た目(radius)で接触判定する。従来動作に戻すには window.touchExcludeZeroHitRadius = true
+                !(window.touchExcludeZeroHitRadius && b.hitRadius === 0) &&
                 Number.isFinite(b.x) && Number.isFinite(b.y)
             );
         }
 
         function getBulletTouchRadius(b) {
-            let radius = Number(b && b.hitRadius);
-            if (!Number.isFinite(radius) || radius <= 0) radius = Number(b && b.radius);
-            if (!Number.isFinite(radius) || radius <= 0) radius = 4;
-            return radius;
+            // 見た目(radius)と当たり判定(hitRadius)の大きい方で判定。tweenで見た目だけ拡大した弾も触れる
+            const hr = Number(b && b.hitRadius);
+            const vr = Number(b && b.radius);
+            let radius = Math.max(Number.isFinite(hr) ? hr : 0, Number.isFinite(vr) ? vr : 0);
+            if (b && b.hitRadius === undefined && radius <= 0) radius = 4;
+            return radius > 0 ? radius : -1;
         }
 
         window.needsBulletTouchDetection = false;
@@ -2233,7 +3551,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 b.pendingTouchColors = null;
                 if (canTouchOtherBullet(b)) {
                     b._cachedRadius = getBulletTouchRadius(b);
-                    candidates.push(b);
+                    if (b._cachedRadius > 0) candidates.push(b);
                 }
             }
 
@@ -2267,6 +3585,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 const ar = a._cachedRadius;
                 const aTeam = a.team;
                 const aId = a._candidateId;
+                if (ar > 32) continue; // 大きい弾は別処理
 
                 const col = Math.floor(ax / cellSize);
                 const row = Math.floor(ay / cellSize);
@@ -2283,6 +3602,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                             const b = cellBullets[j];
                             // aId < b._candidateId で重複判定を完全に防ぐ
                             if (aId >= b._candidateId || aTeam !== b.team) continue;
+                            if (b._cachedRadius > 32) continue; // 大きい弾は別処理
 
                             const rr = ar + b._cachedRadius;
                             const dx = ax - b.x;
@@ -2294,6 +3614,27 @@ function stepEmitter(c, state, attacker, target, dt) {
                                 (b.pendingTouchColors || (b.pendingTouchColors = [])).push(String(a.color || '').trim().toLowerCase());
                             }
                         }
+                    }
+                }
+            }
+
+            // 半径が大きい弾(拡大tween等)はグリッド範囲外にも届くため全候補と総当たり
+            for (let i = 0; i < len; i++) {
+                const a = candidates[i];
+                const ar = a._cachedRadius;
+                if (ar <= 32) continue;
+                for (let j = 0; j < len; j++) {
+                    const b = candidates[j];
+                    if (b === a || a.team !== b.team) continue;
+                    if (b._cachedRadius > 32 && j < i) continue;
+                    const rr = ar + b._cachedRadius;
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    if (dx * dx + dy * dy <= rr * rr) {
+                        if (!a.pendingTouchBullet) a.pendingTouchBullet = b;
+                        if (!b.pendingTouchBullet) b.pendingTouchBullet = a;
+                        (a.pendingTouchColors || (a.pendingTouchColors = [])).push(String(b.color || '').trim().toLowerCase());
+                        (b.pendingTouchColors || (b.pendingTouchColors = [])).push(String(a.color || '').trim().toLowerCase());
                     }
                 }
             }
@@ -2314,7 +3655,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             let state = b.bulletState;
             if (!state) return;
             if (!b._origUpdate && b.update) b._origUpdate = b.update;
-            if (!b.isDestroyed && state.finished && (!state.tweens || state.tweens.length === 0)) {
+            if (!b.isDestroyed && state.finished && (!state.tweens || state.tweens.length === 0) && (!state.shapeDraws || state.shapeDraws.length === 0)) {
                 if (!b.health || b.health <= 0) {
                     b.update = null;
                 }
@@ -2452,6 +3793,9 @@ function stepEmitter(c, state, attacker, target, dt) {
                 }
                 tweens.length = writeIdx;
             }
+            if (state.shapeDraws && state.shapeDraws.length > 0 && window.DanmakuShapes) {
+                window.DanmakuShapes.tickDraws(state, _frameStep);
+            }
             const _t1 = performance.now(); // tween完了
             if (window.bulletDebugCount === undefined) window.bulletDebugCount = 0;
             if (b.bulletDebugId === undefined) {
@@ -2540,6 +3884,23 @@ function stepEmitter(c, state, attacker, target, dt) {
             state.variables.timer += dt;
             state.variables.second = (Number(state.variables.second) || 0) + dt;
             state.variables.frame = (Number(state.variables.frame) || 0) + _frameStep;
+            if (b._shapeDrawGroup) {
+                if (b._shapeDrawGroup.done) {
+                    const prevDF = Number(state.variables.drawFrame);
+                    const nextDF = (prevDF < 0 || isNaN(prevDF)) ? _frameStep : (prevDF + _frameStep);
+                    const prevDS = Number(state.variables.drawSecond);
+                    const nextDS = (prevDS < 0 || isNaN(prevDS)) ? dt : (prevDS + dt);
+                    state.variables.drawFrame = nextDF;
+                    state.variables.shapeFrame = nextDF;
+                    state.variables.drawSecond = nextDS;
+                    state.variables.drawDone = 1;
+                } else {
+                    state.variables.drawFrame = -1;
+                    state.variables.shapeFrame = -1;
+                    state.variables.drawSecond = -1;
+                    state.variables.drawDone = 0;
+                }
+            }
             if (window.currentCardSecond !== undefined) {
                 state.variables.cardSecond = window.currentCardSecond;
                 state.variables.cardFrame = window.currentCardFrame || 0;
@@ -3234,6 +4595,30 @@ function stepEmitter(c, state, attacker, target, dt) {
                                     }
                                     
                                     bullets.push(newBullet);
+                                }
+                                break;
+                            }
+                            case 'shape': {
+                                let bp = (typeof p !== 'undefined' ? (p.params || p) : (block.params || block));
+                                let _shapeRes = window.DanmakuShapes.executeShapeBlock({
+                                    bp,
+                                    children: block.children,
+                                    compiledFn: block.compiledFn,
+                                    state,
+                                    b,
+                                    attacker,
+                                    target,
+                                    baseAttX: (b ? b.x : attacker.x),
+                                    baseAttY: (b ? b.y : attacker.y),
+                                    isPlayerSide,
+                                    canvas,
+                                    resolveColor: (v, vs) => resolveColorParam(v, vs),
+                                    initBullet: (s, spd, ang, att, tgt, fn) => initBulletState(s, spd, ang, att, tgt, fn),
+                                    runBullet: (cb, cdt, att, tgt) => runCustomBulletScript(cb, cdt, att, tgt),
+                                    computeThreat: (sx, sy, vx, vy, tx, ty) => computeBulletThreatWeight(sx, sy, vx, vy, tx, ty)
+                                });
+                                if (_shapeRes && _shapeRes.brokeToWait) {
+                                    brokeToWait = true;
                                 }
                                 break;
                             }
@@ -4676,6 +6061,7 @@ function stepEmitter(c, state, attacker, target, dt) {
                 case 'spawn_beam_ring_resist':
                 case 'tween_var_wait':
                 case 'spawn_magic_circle':
+                case 'shape':
                     return 2;
                 default:
                     return 0;
@@ -5047,7 +6433,8 @@ function stepEmitter(c, state, attacker, target, dt) {
             'speed_scale_fast': ['effect', 'delay'],
             'bounce': [],
             'bounce_all': [],
-            'advance': ['distance']
+            'advance': ['distance'],
+            'shape': ['shape', 'mode', 'count', 'size', 'angle', 'moveAngle', 'speed', 'color', 'bulletType', 'bulletImage', 'radius', 'hitRadius', 'offsetX', 'offsetY', 'coordMode', 'twist', 'sides', 'innerRatio', 'turns', 'arcAngle', 'aspect', 'layers', 'fill', 'reverse', 'interval', 'step', 'drawMode', 'hold', 'wait', 'follow', 'bulletDir', 'destroyResist', 'blend', 'transparency']
         };
 
         const BLOCK_TYPE_MAP = {
@@ -5070,7 +6457,7 @@ function stepEmitter(c, state, attacker, target, dt) {
             'homing': 'h', 'speed_add': 'sa', 'speed_set': 'ss',
             'angle_add': 'aa', 'angle_set': 'as', 'color_set': 'cs',
             'speed_scale_slow': 'sls', 'speed_scale_fast': 'ssf', 'bounce': 'b', 'bounce_all': 'ball',
-            'advance': 'ad'
+            'advance': 'ad', 'shape': 'sh'
         };
 
         const BLOCK_TYPE_REVERSE_MAP = {};

@@ -105,6 +105,9 @@
                         <option value="frame">フレーム数 (frame)</option>
                         <option value="cardSecond">カード開始からの秒数 (cardSecond)</option>
                         <option value="cardFrame">カード開始からのフレーム数 (cardFrame)</option>
+                        <option value="drawFrame">一筆書き完了からのフレーム数 (drawFrame / 描画中は-1)</option>
+                        <option value="drawSecond">一筆書き完了からの秒数 (drawSecond / 描画中は-1)</option>
+                        <option value="drawDone">一筆書き完了フラグ (drawDone: 0/1)</option>
                         <option value="isBounced">壁接触フラグ (isBounced)</option>
                         <option value="isTouchWall">wall trigger (isTouchWall)</option>
                         <option value="touchingWall">wall touching (touchingWall)</option>
@@ -343,6 +346,7 @@
                             <button class="palette-btn color-motion" id="palette-btn-move-owner" onclick="customCardMakerAddBlock('move_owner')">位置を指定する</button>
                             <button class="palette-btn color-motion" id="palette-btn-moving" onclick="customCardMakerAddBlock('moving')" style="border-color: #00ffcc; color: #80ffee; font-weight: bold;">座標指定移動 (moving)</button>
                             <button class="palette-btn color-action" id="palette-btn-bullet" onclick="customCardMakerAddBlock('bullet')" style="border: 1.5px solid #00ffcc; font-weight: bold; color: #00ffcc;">汎用弾 bullet(...)</button>
+                            <button class="palette-btn color-action" id="palette-btn-shape" onclick="customCardMakerAddBlock('shape')" style="border: 1.5px solid #66e0ff; font-weight: bold; color: #66e0ff;">図形弾 shape(...)</button>
                             <button class="palette-btn color-action" id="palette-btn-play-sound" onclick="customCardMakerAddBlock('play_sound')">サウンドを鳴らす</button>
                             <button class="palette-btn color-motion" id="palette-btn-homing" onclick="customCardMakerAddBlock('homing')">相手を追尾する</button>
                             <button class="palette-btn color-motion" id="palette-btn-speed-add" onclick="customCardMakerAddBlock('speed_add')">speed += value</button>

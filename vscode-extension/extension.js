@@ -57,6 +57,9 @@ const SOUND_EFFECTS = [
 ];
 
 const DSL_FUNCTIONS = [
+    { name: 'bullet', snippet: 'bullet({ "type": "normal", "image": "${1:none}", "speed": ${2:200}, "angle": ${3:angle}, "radius": ${4:8}, "color": "${5:#ff3344}" })', detail: '汎用弾発射' },
+    { name: 'shape', snippet: 'shape({ "shape": "${1|star,heart,pentagram,hexagram,butterfly,flower,crescent,circle,triangle,square,diamond,pentagon,hexagon,polygon,arrow,cross,x,infinity,spiral,wave,line,arc,grid|}", "mode": "${2|expand,move,place,outward,inward,normal,tangent,draw|}", "angle": ${3:angle}, "speed": ${4:180}, "count": ${5:30}, "image": "${6:none}", "color": "${7:#ff3366}" })', detail: '図形弾幕（形・出し方・向き指定）' },
+    { name: 'spawnShape', snippet: 'spawnShape({ "shape": "${1:star}", "mode": "${2:expand}", "angle": ${3:angle}, "speed": ${4:180}, "count": ${5:30} })', detail: '図形弾幕（shapeのエイリアス）' },
     { name: 'spawnRing', snippet: 'spawnRing("normal", "#ff3344", 170, angle, 16, 0, 0, 20, "ohuda", "relative", 6)', detail: '全方位リング弾' },
     { name: 'spawnWay', snippet: 'spawnWay("normal", "#ff3344", 180, angle, 3, 30, 0, 0, 20, "star", "relative", 6)', detail: 'Way弾 (扇状弾)' },
     { name: 'spawnStraight', snippet: 'spawnStraight("normal", "#ff3344", 200, angle, 0, 0, 20, "kome", "relative", 6)', detail: '直線単発弾' },

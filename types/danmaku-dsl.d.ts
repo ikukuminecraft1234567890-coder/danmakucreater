@@ -31,6 +31,8 @@ export interface BulletOptions {
     bulletType?: BulletType | 'life';
     color?: string;
     speed?: number | string;
+    accel?: number | string;
+    acceleration?: number | string;
     angle?: number | string;
     radius?: number | string;
     hitRadius?: number | string;
@@ -73,6 +75,90 @@ export interface BulletOptions {
  * 統合版 汎用弾を発射します。
  */
 declare function bullet(options: BulletOptions): void;
+
+declare type ShapeName =
+    | 'circle' | 'ellipse' | 'triangle' | 'square' | 'diamond'
+    | 'pentagon' | 'hexagon' | 'octagon' | 'polygon'
+    | 'star' | 'star4' | 'pentagram' | 'hexagram'
+    | 'heart' | 'cross' | 'x' | 'flower' | 'butterfly'
+    | 'crescent' | 'infinity' | 'spiral' | 'wave'
+    | 'arrow' | 'line' | 'arc' | 'grid'
+    | string;
+
+declare type ShapeEmitMode =
+    | 'expand' | 'move' | 'place' | 'outward' | 'inward' | 'normal' | 'tangent' | 'draw'
+    | string;
+
+declare type ShapeDirection = number | string | 'player' | 'target' | 'aim' | 'up' | 'down' | 'left' | 'right';
+declare type ShapeBulletDir = 'auto' | 'outward' | 'inward' | 'tangent' | 'normal' | 'shape' | 'move' | 'target' | number | string;
+
+export interface ShapeOptions extends BulletOptions {
+    /** 図形の種類 ('star' | 'pentagram' | 'hexagram' | 'heart' | 'butterfly' | 'flower' | 'crescent' | 'circle' | 'triangle' | 'square' | 'polygon' | 'arrow' 等) */
+    shape?: ShapeName;
+    /** 出し方 ('expand' | 'move' | 'place' | 'outward' | 'inward' | 'normal' | 'tangent' | 'draw') */
+    mode?: ShapeEmitMode;
+    /** 弾数 (デフォルト: 図形に応じて 24〜32) */
+    count?: number | string;
+    /** 図形の半径(px)。expand時はデフォルト0、それ以外はデフォルト100 */
+    size?: number | string;
+    /** 図形自体の向き（度数法または 'player' | 'up' | 'down' | 'left' | 'right'） */
+    angle?: ShapeDirection;
+    /** moveモード時に図形全体が飛ぶ方向（省略時は angle と同じ） */
+    moveAngle?: ShapeDirection;
+    /** 発射角度に加えるひねり角度（度） */
+    twist?: number | string;
+    /** 各弾の向き / スプライト向き ('auto' | 'outward' | 'inward' | 'tangent' | 'normal' | 'shape' | 'target' | 数値) */
+    bulletDir?: ShapeBulletDir;
+    /** 多角形の角数・星の頂点数・花の花びら数 */
+    sides?: number | string;
+    /** 星や花の凹み比率 (0.1〜0.95) */
+    innerRatio?: number | string;
+    /** 渦巻きの巻数・サイン波の波数 */
+    turns?: number | string;
+    /** 円弧 (arc) の開き角（度） */
+    arcAngle?: number | string;
+    /** 縦横比 (ellipse / square / diamond / wave / infinity / grid) */
+    aspect?: number | string;
+    /** X/Y方向の倍率・反転 */
+    scaleX?: number | string;
+    scaleY?: number | string;
+    flipX?: boolean | string;
+    flipY?: boolean | string;
+    /** 同心多重レイヤー数 */
+    layers?: number | string;
+    /** trueで内側を同心レイヤーで埋める */
+    fill?: boolean | string;
+    /** 逆回りにする */
+    reverse?: boolean | string;
+    /** drawモード: 何フレームごとに描画するか (デフォルト: 1) */
+    interval?: number | string;
+    /** drawモード: 1回に出す弾数 (デフォルト: 1) */
+    step?: number | string;
+    /** drawモード: 描画した弾の飛び方 ('auto' | 'place' | 'move' | 'expand' | 'outward' | 'inward' | 'normal' | 'tangent') */
+    drawMode?: ShapeEmitMode | 'auto';
+    /** drawモード: trueで描き終わるまで速度0にし完了時に一斉発射。数値Nを指定すると描き終わり後さらにNフレーム停止してから発射 */
+    hold?: boolean | number | string;
+    /** drawモード: 描画完了までスクリプトを待機するか */
+    wait?: boolean | string;
+    /** drawモード: 発射元の移動に追従するか */
+    follow?: boolean | string;
+}
+
+/**
+ * 特定の図形（星・ハート・多角形・蝶・三日月など）を好みの出し方と向きで発射します。
+ */
+declare function shape(options: ShapeOptions): void;
+declare function shape(
+    shapeName: ShapeName,
+    mode?: ShapeEmitMode,
+    angle?: ShapeDirection,
+    speed?: number | string,
+    count?: number | string,
+    size?: number | string,
+    image?: BulletImage | string,
+    color?: string
+): void;
+declare function spawnShape(options: ShapeOptions): void;
 
 declare function spawnRing(
     bulletType: BulletType,
@@ -333,6 +419,14 @@ declare let y_offset: number;
 declare let second: number;
 /** 経過フレーム数 */
 declare let frame: number;
+/** 一筆書き(draw)完了からの経過フレーム数（描画中は -1、完了後は全弾同時に 1, 2, 3...） */
+declare const drawFrame: number;
+/** drawFrame のエイリアス */
+declare const shapeFrame: number;
+/** 一筆書き(draw)完了からの経過秒数（描画中は -1） */
+declare const drawSecond: number;
+/** 一筆書き(draw)完了フラグ（描画中: 0 / 完了後: 1） */
+declare const drawDone: number;
 /** 弾画像の回転角度 */
 declare let spriteAngle: number;
 

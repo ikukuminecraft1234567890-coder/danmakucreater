@@ -1625,6 +1625,57 @@ if (frame == 1800..3000) {
     angle += n
 }
     `
+},{
+    difficulty: "HARD",
+    name: "「吹雪の下の世界」",
+    desc: "オリジナルの弾幕パターン。 スペル名 (Name) カスタムz 説明文 (Description)",
+    bg: "pyramid_sanctum",
+    hp: 2500,
+    duration: 150,
+    maxMisses: 2,
+    x_offset: 0,
+    y_offset: 200,
+    despawnTime: 3,
+    emitterScript: `
+while (true) {
+    for (let i = 0; i < 5; i++) {
+        bullet({ "type": "normal", "image": "bluebig2", "speed": 100, "angle": random(0,360), "radius": 40, "hitRadius": 30, "way": 12, "blend": "lighter", "accel": 1.5 })
+        for (let i = 0; i < 40; i++) {
+            bullet({ "type": "normal", "image": "bluebig", "speed": 50, "angle": random(0,360), "radius": 12, "hitRadius": 5, "x": random(-80,80), "y": random(-80,80), "way": 2, "accel": 1 })
+            playSound("shot")
+            wf(1)
+        }
+    }
+    for (let i = 0; i < 10; i++) {
+        bullet({ "type": "normal", "image": "bluebig", "speed": 50, "angle": random(0,360), "radius": 12, "hitRadius": 5, "x": random(-80,80), "y": random(-80,80), "way": 2, "accel": 1 })
+        playSound("shot")
+        wf(1)
+    }
+    bullet({ "type": "normal", "speed": 0, "angle": 0, "radius": 30, "hitRadius": 0, "color": "#ffffff", "destroyResist": true, "blend": "lighter", "transparency": 100 })
+    wf(300)
+}
+    `,
+    bulletScript: `
+if (color == #ffffff) {
+    once {
+        tween("radius", 0, 1200, "frames", 60)
+        tween("transparency", 0, 100, "frames", 60)
+        wf(90)
+        y = -9999
+    }
+}
+if (color != #ffffff) {
+    if (touchColor == #ffffff) {
+        speed = 0
+        accel = 0.5
+        angle = random(0,360)
+        once {
+            playSound("change")
+        }
+    }
+}
+    `,
+    magicCircleScript: ``
 }
 ];
 
