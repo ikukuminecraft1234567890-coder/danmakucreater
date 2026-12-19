@@ -3486,6 +3486,9 @@ function applyAbilityEffect(cardId, owner) {
         let fpsDisplay = 60;
         let fpsFrameCount = 0;
         let fpsAccumTime = 0;
+        const FIXED_FPS = 60;
+        const FIXED_DT = 1 / FIXED_FPS;
+        const FRAME_TOLERANCE = 0.001; // 60Hz等の微小ジッター吸収用 (1ms)
 
 
         function startGameLoop() {
@@ -3503,8 +3506,8 @@ function applyAbilityEffect(cardId, owner) {
             if (!lastTime) lastTime = timestamp;
             let dt = (timestamp - lastTime) / 1000;
             lastTime = timestamp;
+            if (dt < 0) dt = 0;
             if (dt > 0.1) dt = 0.1;
-            window.currentDt = dt;
 
             // ポーズ中はシミュレーション更新を停止し描画状態を維持
             if (window.isGamePaused) {
@@ -3515,7 +3518,21 @@ function applyAbilityEffect(cardId, owner) {
                 return;
             }
 
-            // FPS計測
+            timeAccumulator += dt;
+            if (timeAccumulator > 0.1) {
+                timeAccumulator = 0.1;
+            }
+
+            // 60FPS固定: 75Hz/120Hz/144Hz等でも次フレーム時刻に達するまで更新・描画をスキップ
+            if (timeAccumulator < FIXED_DT - FRAME_TOLERANCE) {
+                fpsAccumTime += dt;
+                startGameLoop();
+                return;
+            }
+
+            window.currentDt = FIXED_DT;
+
+            // FPS計測（実際に更新・描画したフレーム数ベース）
             fpsFrameCount++;
             fpsAccumTime += dt;
             if (fpsAccumTime >= 0.5) {
@@ -3527,12 +3544,6 @@ function applyAbilityEffect(cardId, owner) {
 
             let tStart = performance.now();
 
-            timeAccumulator += dt;
-            if (timeAccumulator > 0.1) {
-                timeAccumulator = 0.1;
-            }
-            const FIXED_DT = 1 / 60;
-
             // 毎フレーム入力を更新（ゲームパッド ＆ キーコンフィグ）
             updateInputState();
             window.perfInput = performance.now() - tStart;
@@ -3540,7 +3551,7 @@ function applyAbilityEffect(cardId, owner) {
             let tSimStart = performance.now();
             let stepCount = 0;
             let ended = false;
-            while (timeAccumulator >= FIXED_DT && stepCount < 1) {
+            while (timeAccumulator >= FIXED_DT - FRAME_TOLERANCE && stepCount < 1) {
                 let res = tickSimulation(FIXED_DT);
                 timeAccumulator -= FIXED_DT;
                 stepCount++;
