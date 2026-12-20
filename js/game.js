@@ -10391,21 +10391,25 @@ function calculateAutoDodge(player, bullets, canvas, dt) {
                         // 触れている弾が複数ある場合は、いずれかの色が一致すればtrue
                         const otherExpr = (leftRaw === 'touchColor') ? rightExpr : leftExpr;
                         const eqOp = (m[2] === '==');
-                        stringResultFn = new Function('__v',
-                            'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
+                        const touchBody =
                             'let other = String(' + otherExpr + ').trim().toLowerCase();' +
                             'let list = (Array.isArray(__v.touchColors) && __v.touchColors.length) ? __v.touchColors : [String(__v.touchColor || "").trim().toLowerCase()];' +
                             'let any = list.indexOf(other) !== -1;' +
-                            'return ' + (eqOp ? 'any' : '!any') + ';'
+                            'return ' + (eqOp ? 'any' : '!any') + ';';
+                        stringResultFn = new Function('__v',
+                            'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
+                            touchBody
                         );
-                    } else
-                    stringResultFn = new Function('__v',
-                        'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
-                        'let left = ' + leftExpr + ';' +
-                        'let right = ' + rightExpr + ';' +
-                        'return ' + (m[2] === '==' ? 'String(left).trim().toLowerCase() === String(right).trim().toLowerCase()' : 'String(left).trim().toLowerCase() !== String(right).trim().toLowerCase()') + ';'
-                    );
-                    stringResultFn.__sourceCode = `(String(${leftExpr}).trim().toLowerCase() ${m[2] === '==' ? '===' : '!=='} String(${rightExpr}).trim().toLowerCase())`;
+                        stringResultFn.__sourceCode = '((function(){' + touchBody + '})())';
+                    } else {
+                        stringResultFn = new Function('__v',
+                            'const __g = (typeof window !== "undefined" && window.cardSharedVars) ? window.cardSharedVars : {};' +
+                            'let left = ' + leftExpr + ';' +
+                            'let right = ' + rightExpr + ';' +
+                            'return ' + (m[2] === '==' ? 'String(left).trim().toLowerCase() === String(right).trim().toLowerCase()' : 'String(left).trim().toLowerCase() !== String(right).trim().toLowerCase()') + ';'
+                        );
+                        stringResultFn.__sourceCode = `(String(${leftExpr}).trim().toLowerCase() ${m[2] === '==' ? '===' : '!=='} String(${rightExpr}).trim().toLowerCase())`;
+                    }
                 }
             }
 
